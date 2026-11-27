@@ -1,33 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
-import { CommandPalette } from './components/CommandPalette';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Skills } from './sections/Skills';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
-import { VaptReport } from './sections/VaptReport';
-import { Blog } from './sections/Blog';
 import { Achievements } from './sections/Achievements';
-import { Certifications } from './sections/Certifications';
-import { Education } from './sections/Education';
-import { Research } from './sections/Research';
-import { TerminalSection } from './sections/TerminalSection';
-import { GithubSection } from './sections/GithubSection';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 import { NotFound } from './components/NotFound';
-import { RecruiterDossierModal } from './components/RecruiterDossierModal';
-import { ExecutiveOnePagerModal } from './components/ExecutiveOnePagerModal';
 import { OperatorModeProvider } from './context/OperatorModeContext';
 import { SoundProvider } from './context/SoundContext';
 
 export const App: React.FC = () => {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [isDossierOpen, setIsDossierOpen] = useState(false);
-  const [isOnePagerOpen, setIsOnePagerOpen] = useState(false);
   const [isNotFound, setIsNotFound] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -40,13 +27,6 @@ export const App: React.FC = () => {
       setIsNotFound(true);
     }
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        setIsCommandPaletteOpen(prev => !prev);
-      }
-    };
-
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollTop;
       const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -56,10 +36,8 @@ export const App: React.FC = () => {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
@@ -86,29 +64,17 @@ export const App: React.FC = () => {
           />
 
           {/* Minimal Navigation Bar */}
-          <Navbar 
-            onOpenResumeModal={() => setIsResumeModalOpen(true)} 
-            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-            onOpenDossier={() => setIsDossierOpen(true)}
-            onOpenOnePager={() => setIsOnePagerOpen(true)}
-          />
+          <Navbar onOpenResumeModal={() => setIsResumeModalOpen(true)} />
 
-          {/* Main Content Area */}
+          {/* Main Content Area — 7 Core Sections */}
           <main className="flex-1">
-            <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
+            <Hero />
             <About />
-            <Projects />
-            <Research />
             <Skills />
             <Experience />
+            <Projects />
             <Achievements />
-            <Certifications />
-            <Education />
-            <VaptReport />
-            <Blog />
-            <TerminalSection />
-            <GithubSection />
-            <Contact />
+            <Contact onOpenResumeModal={() => setIsResumeModalOpen(true)} />
           </main>
 
           {/* Footer */}
@@ -118,28 +84,6 @@ export const App: React.FC = () => {
           <ResumeModal
             isOpen={isResumeModalOpen}
             onClose={() => setIsResumeModalOpen(false)}
-          />
-
-          {/* Global Command Palette (Ctrl+K / Cmd+K) */}
-          <CommandPalette
-            isOpen={isCommandPaletteOpen}
-            onClose={() => setIsCommandPaletteOpen(false)}
-            onOpenResumeModal={() => setIsResumeModalOpen(true)}
-          />
-
-          {/* Recruiter 60-Second Dossier Modal */}
-          <RecruiterDossierModal
-            isOpen={isDossierOpen}
-            onClose={() => setIsDossierOpen(false)}
-            onOpenResumeModal={() => setIsResumeModalOpen(true)}
-            onOpenOnePager={() => setIsOnePagerOpen(true)}
-          />
-
-          {/* Executive Recruiter Printable One-Pager (A4) */}
-          <ExecutiveOnePagerModal
-            isOpen={isOnePagerOpen}
-            onClose={() => setIsOnePagerOpen(false)}
-            onOpenResumeModal={() => setIsResumeModalOpen(true)}
           />
         </div>
       </OperatorModeProvider>

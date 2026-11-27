@@ -9,8 +9,8 @@
   }
 
   body {
-    background-color: #FDFBF7;
-    color: #0A1128;
+    background-color: #F5F3EE;
+    color: #172B26;
   }
 }
 
@@ -21,16 +21,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FDFBF7;
+  background: #F5F3EE;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5C8B4;
+  background: #C9C5BA;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1B4D3E;
+  background: #315C48;
 }
 
 /* Clean Editorial Glass and Cards */

@@ -1,38 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Menu, 
-  X, 
-  ArrowUpRight, 
-  FileText,
-  Search,
-  ShieldCheck
-} from 'lucide-react';
-import { personalData } from '../data/personal';
+import { Menu, X, FileText, ArrowUpRight } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
 
 interface NavbarProps {
   onOpenResumeModal?: () => void;
-  onOpenCommandPalette?: () => void;
-  onOpenDossier?: () => void;
-  onOpenOnePager?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ 
-  onOpenResumeModal, 
-  onOpenCommandPalette 
-}) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('home');
   const { playModalOpen, playClick } = useSound();
 
   const navLinks = [
-    { label: 'Home', href: '#hero', id: 'hero' },
+    { label: 'Home', href: '#home', id: 'home' },
     { label: 'About', href: '#about', id: 'about' },
-    { label: 'Projects', href: '#projects', id: 'projects' },
-    { label: 'Research', href: '#research', id: 'research' },
     { label: 'Skills', href: '#skills', id: 'skills' },
     { label: 'Experience', href: '#experience', id: 'experience' },
+    { label: 'Projects', href: '#projects', id: 'projects' },
+    { label: 'Achievements', href: '#achievements', id: 'achievements' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -40,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
 
-      const sectionIds = ['hero', 'about', 'projects', 'research', 'skills', 'experience', 'contact'];
+      const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'achievements', 'contact'];
       const scrollPos = window.scrollY + 160;
 
       for (const sectionId of sectionIds) {
@@ -72,34 +58,30 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      <div className={`w-full transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-cream/90 backdrop-blur-md border-b border-navy/10 py-3 shadow-soft' 
-          : 'bg-transparent py-5'
-      }`}>
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
-          
+      <div
+        className={`w-full transition-all duration-300 ${
+          isScrolled
+            ? 'bg-cream/95 backdrop-blur-md border-b border-navy/10 py-3 shadow-soft'
+            : 'bg-transparent py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
           {/* Brand Moniker */}
-          <a 
-            href="#hero" 
+          <a
+            href="#home"
             onClick={() => playClick && playClick()}
-            className="flex items-center gap-2.5 group"
+            className="flex items-center gap-2.5 group shrink-0"
           >
-            <div className="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-bold text-sm shadow-sm transition-transform duration-300 group-hover:scale-105">
-              S
+            <div className="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center font-editorial font-bold text-sm shadow-sm transition-transform duration-300 group-hover:scale-105">
+              R
             </div>
-            <div className="flex flex-col">
-              <span className="font-sans font-bold text-sm tracking-tight text-navy group-hover:text-forest transition-colors">
-                Sri Ragav Surya
-              </span>
-              <span className="text-[10px] tracking-wider uppercase text-navy/70 font-semibold">
-                Security Researcher
-              </span>
-            </div>
+            <span className="font-sans font-bold text-sm tracking-widest uppercase text-navy group-hover:text-forest transition-colors">
+              RAGAV
+            </span>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full bg-navy/[0.03] border border-navy/[0.06]">
+          <nav className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/80 border border-navy/10 shadow-soft-sm">
             {navLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -107,10 +89,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.label}
                   href={item.href}
                   onClick={() => playClick && playClick()}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-normal transition-all duration-200 ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-forest text-cream shadow-sm font-semibold'
-                      : 'text-navy/70 hover:text-navy hover:bg-navy/[0.04]'
+                      : 'text-navy/75 hover:text-navy hover:bg-navy/[0.04]'
                   }`}
                 >
                   {item.label}
@@ -119,23 +101,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Right Action: Clean Resume Button & Command Palette */}
-          <div className="hidden sm:flex items-center gap-3">
-            {onOpenCommandPalette && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (playClick) playClick();
-                  onOpenCommandPalette();
-                }}
-                className="p-2 rounded-full text-navy/60 hover:text-navy hover:bg-navy/[0.05] transition-colors"
-                title="Command Menu (Ctrl+K)"
-                aria-label="Open command palette"
-              >
-                <Search className="w-4 h-4" />
-              </button>
-            )}
-
+          {/* Right Action: Clean Resume Button */}
+          <div className="hidden lg:flex items-center shrink-0">
             <button
               type="button"
               onClick={handleResumeClick}
@@ -147,8 +114,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile / Tablet Menu Toggle Button */}
+          <div className="flex lg:hidden items-center gap-2">
             <button
               type="button"
               onClick={handleResumeClick}
@@ -170,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-cream/98 backdrop-blur-xl border-b border-navy/10 px-6 py-6 shadow-soft-lg animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden bg-cream/98 backdrop-blur-xl border-b border-navy/10 px-6 py-6 shadow-soft-lg animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col gap-1.5">
             {navLinks.map((item) => (
               <a
@@ -189,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t border-navy/10 flex flex-col gap-2">
+            <div className="pt-3 mt-2 border-t border-navy/10">
               <button
                 type="button"
                 onClick={(e) => {
@@ -199,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest text-cream text-sm font-semibold shadow-sm"
               >
                 <FileText className="w-4 h-4" />
-                <span>View Full Resume</span>
+                <span>Resume</span>
               </button>
             </div>
           </nav>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Heart } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { useSound } from '../context/SoundContext';
 
@@ -12,43 +12,40 @@ export const Footer: React.FC = () => {
   };
 
   const navLinks = [
-    { label: 'Home', href: '#hero' },
+    { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Research', href: '#research' },
     { label: 'Skills', href: '#skills' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Achievements', href: '#achievements' },
     { label: 'Contact', href: '#contact' },
   ];
 
   return (
-    <footer className="bg-cream border-t border-navy/10 text-navy py-16 relative overflow-hidden">
+    <footer className="bg-cream border-t border-navy/10 text-navy py-14 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        
-        {/* Main Footer Layout */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-navy/10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-navy/10">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-bold text-sm">
-                S
+              <div className="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center font-editorial font-bold text-sm">
+                R
               </div>
               <h2 className="font-editorial text-2xl font-bold text-navy">
-                Sri Ragav Surya
+                Sri Ragav Surya A.
               </h2>
             </div>
-            <p className="font-sans text-xs sm:text-sm text-navy/60 max-w-md">
-              Cybersecurity Professional & Security Researcher specializing in Web VAPT, SOC telemetry, and forensic investigation.
+            <p className="font-sans text-xs sm:text-sm text-muted max-w-md">
+              Cybersecurity Engineer | VAPT | Python Automation
             </p>
           </div>
 
-          {/* Social Links & Back to Top */}
           <div className="flex items-center gap-3">
             <a
               href={personalData.github}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playClick && playClick()}
-              className="w-10 h-10 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy/70 hover:text-forest hover:border-forest/40 transition-all shadow-soft-sm"
+              className="w-10 h-10 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy/75 hover:text-forest hover:border-forest/40 transition-all shadow-soft-sm"
               aria-label="GitHub Profile"
             >
               <Github className="w-4 h-4" />
@@ -59,7 +56,7 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playClick && playClick()}
-              className="w-10 h-10 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy/70 hover:text-forest hover:border-forest/40 transition-all shadow-soft-sm"
+              className="w-10 h-10 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy/75 hover:text-forest hover:border-forest/40 transition-all shadow-soft-sm"
               aria-label="LinkedIn Profile"
             >
               <Linkedin className="w-4 h-4" />
@@ -68,7 +65,7 @@ export const Footer: React.FC = () => {
             <a
               href={`mailto:${personalData.email}`}
               onClick={() => playClick && playClick()}
-              className="w-10 h-10 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy/70 hover:text-forest hover:border-forest/40 transition-all shadow-soft-sm"
+              className="w-10 h-10 rounded-full bg-white border border-navy/10 flex items-center justify-center text-navy/75 hover:text-forest hover:border-forest/40 transition-all shadow-soft-sm"
               aria-label="Email"
             >
               <Mail className="w-4 h-4" />
@@ -85,9 +82,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Navigation Quick Links & Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-navy/70">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-muted">
+          <div className="flex flex-wrap items-center gap-5">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -99,9 +95,8 @@ export const Footer: React.FC = () => {
             ))}
           </div>
 
-          <p>© {new Date().getFullYear()} Sri Ragav Surya. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Sri Ragav Surya A. All rights reserved.</p>
         </div>
-
       </div>
     </footer>
   );
