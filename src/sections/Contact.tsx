@@ -25,6 +25,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const { playClick, playModalOpen } = useSound();
 
   const handleCopyEmail = () => {
@@ -50,24 +51,43 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     setIsSubmitting(true);
+    setSubmitSuccess(false);
+    setSubmitError(null);
 
-    const mailtoSubject = encodeURIComponent(`[Portfolio Inquiry] ${formData.subject}`);
-    const mailtoBody = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    const mailtoUrl = `mailto:${personalData.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personalData.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          _subject: `[Portfolio Inquiry] ${formData.subject}`,
+          message: formData.message,
+          _template: 'table',
+        }),
+      });
 
-    setTimeout(() => {
-      setIsSubmitting(false);
+      if (!response.ok) {
+        throw new Error('Submission service returned an error.');
+      }
+
       setSubmitSuccess(true);
-      window.location.href = mailtoUrl;
       setFormData({ name: '', email: '', subject: '', message: '' });
       setErrors({});
-    }, 300);
+    } catch {
+      setSubmitError(
+        `Direct submission could not complete. You can email me directly at ${personalData.email}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -197,13 +217,20 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
               Send a Direct Message
             </h3>
             <p className="text-xs sm:text-sm text-muted mb-6">
-              Submits directly to your default mail client addressed to {personalData.email}.
+              Messages are delivered directly to {personalData.email}.
             </p>
 
             {submitSuccess && (
               <div className="mb-6 p-4 rounded-2xl bg-forest/[0.08] border border-forest/20 flex items-center gap-2.5 text-sm text-forest font-medium">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Mail draft prepared! Check your email client to send.</span>
+                <span>Message sent successfully! Thank you for reaching out.</span>
+              </div>
+            )}
+
+            {submitError && (
+              <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-sm text-red-800 font-medium">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{submitError}</span>
               </div>
             )}
 
