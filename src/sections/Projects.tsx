@@ -209,18 +209,20 @@ export const Projects: React.FC = () => {
                 className="group rounded-3xl bg-white border border-navy/10 overflow-hidden shadow-soft hover:shadow-card-hover hover:border-forest/30 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  {/* Screenshot / Preview */}
+                  {/* Compact Screenshot / Preview */}
                   <div
                     onClick={() => handleOpenModal(project)}
-                    className="relative aspect-[16/9] overflow-hidden bg-beige-100 cursor-pointer border-b border-navy/10"
+                    className="relative h-36 sm:h-40 overflow-hidden bg-cream/70 cursor-pointer border-b border-navy/10 flex items-center justify-center"
                   >
                     <img
                       src={imgSrc}
                       alt={project.title}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                        imgSrc.includes('/cards/') ? 'object-contain p-3' : 'object-cover object-top'
+                      }`}
                       loading="lazy"
                     />
-                    <span className="absolute top-3 left-3 text-[11px] font-semibold text-navy bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-navy/10 shadow-sm">
+                    <span className="absolute top-2.5 left-2.5 text-[11px] font-semibold text-navy bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-navy/10 shadow-sm">
                       0{index + 1} • {project.category}
                     </span>
                   </div>
@@ -315,11 +317,15 @@ export const Projects: React.FC = () => {
 
             {/* Body */}
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="rounded-2xl overflow-hidden border border-navy/10 bg-white">
+              <div className="rounded-2xl overflow-hidden border border-navy/10 bg-cream/60 flex items-center justify-center">
                 <img
                   src={PROJECT_IMAGES[selectedProject.id] || '/projects/project-1.png'}
                   alt={selectedProject.title}
-                  className="w-full max-h-64 object-cover object-top"
+                  className={`w-full max-h-48 ${
+                    (PROJECT_IMAGES[selectedProject.id] || '').includes('/cards/')
+                      ? 'object-contain p-3'
+                      : 'object-cover object-top'
+                  }`}
                 />
               </div>
 

@@ -203,14 +203,18 @@ export const Labs: React.FC = () => {
 
             {/* Right: Lab Visual / Evidence Preview */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-navy/10 bg-beige-100 shadow-soft-sm">
+              <div className="rounded-2xl overflow-hidden border border-navy/10 bg-cream/60 shadow-soft-sm">
                 <img
                   src={activeLab.evidenceImage}
                   alt={activeLab.evidenceCaption}
-                  className="w-full aspect-[4/3] object-cover object-top"
+                  className={`w-full h-44 sm:h-48 ${
+                    activeLab.evidenceImage.includes('/cards/')
+                      ? 'object-contain p-3'
+                      : 'object-cover object-top'
+                  }`}
                   loading="lazy"
                 />
-                <div className="p-4 bg-white border-t border-navy/10">
+                <div className="p-3.5 bg-white border-t border-navy/10">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-forest font-semibold block">
                     Lab Environment Preview
                   </span>
