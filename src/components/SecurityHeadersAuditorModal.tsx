@@ -248,20 +248,20 @@ export const SecurityHeadersAuditorModal: React.FC<SecurityHeadersAuditorModalPr
           <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
             <button
               onClick={() => setSelectedProfileKey('current-portfolio')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
                 selectedProfileKey === 'current-portfolio'
-                  ? 'bg-purple-600 text-white font-bold border border-purple-400 shadow-neon-purple'
-                  : 'bg-white/5 border border-white/10 text-slate-300 hover:text-white'
+                  ? 'bg-forest text-cream font-bold border border-forest shadow-soft-sm'
+                  : 'bg-white border border-navy/15 text-navy/75 hover:text-navy'
               }`}
             >
               Current Portfolio
             </button>
             <button
               onClick={() => setSelectedProfileKey('vulnerable-benchmark')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
                 selectedProfileKey === 'vulnerable-benchmark'
-                  ? 'bg-red-600/30 text-red-300 font-bold border border-red-500/50'
-                  : 'bg-white/5 border border-white/10 text-slate-300 hover:text-white'
+                  ? 'bg-red-50 text-red-800 font-bold border border-red-200'
+                  : 'bg-white border border-navy/15 text-navy/75 hover:text-navy'
               }`}
             >
               Vulnerable Comparison
@@ -269,10 +269,10 @@ export const SecurityHeadersAuditorModal: React.FC<SecurityHeadersAuditorModalPr
             <button
               onClick={handleRescan}
               disabled={isScanning}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors"
+              className="p-2 rounded-full bg-white hover:bg-beige-50 text-navy/70 hover:text-navy border border-navy/15 transition-colors"
               title="Rescan"
             >
-              <RefreshCw className={`w-4 h-4 ${isScanning ? 'animate-spin text-purple-400' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isScanning ? 'animate-spin text-forest' : ''}`} />
             </button>
           </div>
         </div>
@@ -282,33 +282,33 @@ export const SecurityHeadersAuditorModal: React.FC<SecurityHeadersAuditorModalPr
           {currentProfile.headers.map((h, idx) => (
             <div
               key={idx}
-              className={`p-4 rounded-xl border transition-all ${
+              className={`p-4 rounded-2xl border transition-all shadow-soft-sm ${
                 h.status === 'pass' 
-                  ? 'bg-emerald-950/15 border-emerald-500/30' 
+                  ? 'bg-white border-forest/20' 
                   : h.status === 'warn'
-                  ? 'bg-amber-950/15 border-amber-500/30'
-                  : 'bg-red-950/20 border-red-500/40'
+                  ? 'bg-amber-50/50 border-amber-200'
+                  : 'bg-red-50/50 border-red-200'
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2">
                   {h.status === 'pass' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-forest shrink-0" />
                   ) : h.status === 'warn' ? (
-                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+                    <XCircle className="w-4 h-4 text-red-700 shrink-0" />
                   )}
-                  <span className="font-mono font-bold text-sm text-white">{h.name}</span>
+                  <span className="font-mono font-bold text-sm text-navy">{h.name}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${
-                    h.importance === 'Critical' ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-white/10 text-slate-300'
+                  <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full uppercase font-bold ${
+                    h.importance === 'Critical' ? 'bg-red-50 text-red-800 border border-red-200' : 'bg-beige-50 text-navy/80 border border-navy/10'
                   }`}>
                     {h.importance}
                   </span>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${
-                    h.status === 'pass' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'
+                  <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full uppercase font-bold ${
+                    h.status === 'pass' ? 'bg-forest/[0.08] text-forest border border-forest/20' : 'bg-red-50 text-red-800 border border-red-200'
                   }`}>
                     {h.status.toUpperCase()}
                   </span>
@@ -316,49 +316,49 @@ export const SecurityHeadersAuditorModal: React.FC<SecurityHeadersAuditorModalPr
               </div>
 
               {/* Detected Value */}
-              <div className="mb-2 p-2 rounded-lg bg-black/60 border border-white/5 font-mono text-xs text-slate-300 overflow-x-auto whitespace-pre">
-                <span className="text-slate-500">Detected: </span>
-                <span className={h.status === 'pass' ? 'text-emerald-300' : 'text-red-300 font-semibold'}>
+              <div className="mb-2 p-2.5 rounded-xl bg-beige-50 border border-navy/10 font-mono text-xs text-navy/80 overflow-x-auto whitespace-pre">
+                <span className="text-navy/60">Detected: </span>
+                <span className={h.status === 'pass' ? 'text-forest font-semibold' : 'text-red-700 font-semibold'}>
                   {h.value}
                 </span>
               </div>
 
               {/* Security Impact & Remediation */}
-              <div className="text-xs font-mono text-slate-300 space-y-1">
-                <p><strong className="text-purple-300">Security Impact:</strong> {h.impact}</p>
-                <p><strong className="text-cyber-green">Remediation Directive:</strong> <code className="text-slate-200 bg-white/5 px-1 py-0.5 rounded">{h.recommended}</code></p>
+              <div className="text-xs font-sans text-navy/80 space-y-1">
+                <p><strong className="text-navy font-semibold">Security Impact:</strong> {h.impact}</p>
+                <p><strong className="text-forest font-semibold">Remediation Directive:</strong> <code className="text-navy bg-beige-50 px-1.5 py-0.5 rounded border border-navy/10 font-mono text-[11px]">{h.recommended}</code></p>
               </div>
             </div>
           ))}
 
           {/* Hardening Blueprint Accordion */}
-          <div className="mt-6 p-4 rounded-xl bg-purple-950/20 border border-purple-500/30 flex items-center justify-between">
+          <div className="mt-6 p-4 rounded-2xl bg-white border border-navy/10 shadow-soft-sm flex items-center justify-between">
             <div>
-              <span className="text-xs font-mono font-bold text-white block">
+              <span className="text-xs font-mono font-bold text-navy block">
                 Download / Copy Complete Hardening Policy (vercel.json)
               </span>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-[11px] font-sans text-navy/65">
                 Production-grade zero-trust headers configuration for Node.js / Vercel edge reverse proxies.
               </span>
             </div>
             <button
               onClick={copyVercelConfig}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-purple-600 hover:bg-purple-500 text-white font-bold transition-colors shadow-neon-purple shrink-0 ml-4"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-forest hover:bg-forest-900 text-cream transition-colors shadow-soft-sm shrink-0 ml-4"
             >
-              {copiedSnippet ? <Check className="w-3.5 h-3.5 text-cyber-green" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedSnippet ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedSnippet ? 'Copied' : 'Copy vercel.json'}</span>
             </button>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="bg-[#120722] px-6 py-3.5 border-t border-white/10 flex items-center justify-between font-mono text-xs">
-          <span className="text-slate-400 text-[11px]">
+        <div className="bg-white px-6 py-3.5 border-t border-navy/10 flex items-center justify-between font-sans text-xs">
+          <span className="text-navy/60 text-[11px]">
             Audited per OWASP Secure Headers Project & Mozilla Observatory Guidelines
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold transition-colors shadow-neon-purple"
+            className="px-5 py-2 rounded-full bg-forest hover:bg-forest-900 text-cream font-semibold transition-colors shadow-soft-sm"
           >
             Close Auditor
           </button>

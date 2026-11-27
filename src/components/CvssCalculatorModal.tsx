@@ -109,20 +109,20 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
     const roundedScore = Math.ceil(Math.round(baseScore * 100000) / 10000) / 10;
 
     let severity = 'None';
-    let severityStyle = 'bg-slate-500/20 text-slate-300 border-slate-500/40';
+    let severityStyle = 'bg-beige-50 text-navy/70 border-navy/15';
 
     if (roundedScore >= 9.0) {
       severity = 'Critical';
-      severityStyle = 'bg-red-500/20 text-red-400 border-red-500/50';
+      severityStyle = 'bg-red-50 text-red-800 border-red-200';
     } else if (roundedScore >= 7.0) {
       severity = 'High';
-      severityStyle = 'bg-orange-500/20 text-orange-400 border-orange-500/50';
+      severityStyle = 'bg-orange-50 text-orange-800 border-orange-200';
     } else if (roundedScore >= 4.0) {
       severity = 'Medium';
-      severityStyle = 'bg-amber-500/20 text-amber-300 border-amber-500/50';
+      severityStyle = 'bg-amber-50 text-amber-800 border-amber-200';
     } else if (roundedScore >= 0.1) {
       severity = 'Low';
-      severityStyle = 'bg-blue-500/20 text-blue-300 border-blue-500/50';
+      severityStyle = 'bg-blue-50 text-blue-800 border-blue-200';
     }
 
     const vectorString = `CVSS:3.1/AV:${cvss.av}/AC:${cvss.ac}/PR:${cvss.pr}/UI:${cvss.ui}/S:${cvss.s}/C:${cvss.c}/I:${cvss.i}/A:${cvss.a}`;
@@ -182,26 +182,26 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
         </div>
 
         {/* Real-Time Score Dashboard Ribbon */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-purple-950/40 via-black/60 to-purple-950/40 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-4 sm:p-6 bg-beige-50 border-b border-navy/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className={`px-4 py-3 rounded-2xl border flex flex-col items-center justify-center min-w-[100px] shadow-lg ${calculation.severityStyle}`}>
+            <div className={`px-4 py-3 rounded-2xl border flex flex-col items-center justify-center min-w-[100px] shadow-soft-sm ${calculation.severityStyle}`}>
               <span className="text-3xl font-extrabold font-mono tracking-tight">{calculation.score}</span>
               <span className="text-[10px] font-mono uppercase font-bold tracking-wider">{calculation.severity}</span>
             </div>
             <div>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-0.5">
+              <span className="text-[10px] font-mono text-navy/60 font-bold uppercase tracking-widest block mb-0.5">
                 GENERATED CVSS 3.1 VECTOR STRING
               </span>
               <div className="flex items-center gap-2">
-                <code className="text-xs sm:text-sm font-mono text-purple-300 bg-black/60 px-2.5 py-1.5 rounded-lg border border-purple-500/30 select-all">
+                <code className="text-xs sm:text-sm font-mono text-forest font-semibold bg-white px-2.5 py-1.5 rounded-lg border border-navy/15 select-all">
                   {calculation.vectorString}
                 </code>
                 <button
                   onClick={handleCopyVector}
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors shrink-0"
+                  className="p-1.5 rounded-lg bg-white hover:bg-beige-50 text-navy/70 hover:text-navy border border-navy/15 transition-colors shrink-0"
                   title="Copy vector string"
                 >
-                  {copied ? <Check className="w-4 h-4 text-cyber-green" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-forest" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
             </div>
@@ -209,19 +209,19 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
 
           {/* Quick Presets */}
           <div className="flex flex-wrap items-center gap-1.5 self-start md:self-center">
-            <span className="text-[10px] font-mono text-slate-400 uppercase mr-1">Load Preset:</span>
+            <span className="text-[10px] font-mono text-navy/60 font-semibold uppercase mr-1">Load Preset:</span>
             {Object.entries(PRESETS).map(([key, p]) => (
               <button
                 key={key}
                 onClick={() => applyPreset(key)}
-                className="px-2 py-1 rounded text-[10px] font-mono bg-white/5 hover:bg-purple-600/20 text-slate-300 hover:text-purple-300 border border-white/10 hover:border-purple-500/40 transition-colors"
+                className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-white hover:bg-forest/[0.08] text-navy/80 hover:text-forest border border-navy/15 hover:border-forest/40 transition-colors"
               >
                 {key.toUpperCase()}
               </button>
             ))}
             <button
               onClick={() => setCvss(DEFAULT_STATE)}
-              className="p-1 rounded text-slate-400 hover:text-white"
+              className="p-1.5 rounded-full text-navy/60 hover:text-navy hover:bg-white transition-colors"
               title="Reset"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -234,15 +234,15 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
           
           {/* Group 1: Exploitability Metrics */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-purple-400 mb-3 flex items-center gap-1.5">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-forest mb-3 flex items-center gap-1.5">
               <span>1. Exploitability Metrics</span>
-              <span className="text-[10px] text-slate-500 font-normal">(Subscore: {calculation.exploitabilityScore})</span>
+              <span className="text-[10px] text-navy/60 font-normal">(Subscore: {calculation.exploitabilityScore})</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
               {/* Attack Vector (AV) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Attack Vector (AV)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Attack Vector (AV)</span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {[
                     { id: 'N', label: 'Network (N)', desc: 'Remotely exploitable' },
@@ -253,10 +253,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, av: opt.id as AttackVector }))}
-                      className={`p-2 rounded-lg text-left text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-left text-xs font-mono transition-all ${
                         cvss.av === opt.id 
-                          ? 'bg-purple-600 text-white font-bold border border-purple-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                       title={opt.desc}
                     >
@@ -267,8 +267,8 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
               </div>
 
               {/* Attack Complexity (AC) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Attack Complexity (AC)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Attack Complexity (AC)</span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
                     { id: 'L', label: 'Low (L)', desc: 'No specialized conditions' },
@@ -277,10 +277,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, ac: opt.id as AttackComplexity }))}
-                      className={`p-2 rounded-lg text-left text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-left text-xs font-mono transition-all ${
                         cvss.ac === opt.id 
-                          ? 'bg-purple-600 text-white font-bold border border-purple-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                       title={opt.desc}
                     >
@@ -291,8 +291,8 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
               </div>
 
               {/* Privileges Required (PR) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Privileges Required (PR)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Privileges Required (PR)</span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
                     { id: 'N', label: 'None (N)' },
@@ -302,10 +302,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, pr: opt.id as PrivilegesRequired }))}
-                      className={`p-2 rounded-lg text-center text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-center text-xs font-mono transition-all ${
                         cvss.pr === opt.id 
-                          ? 'bg-purple-600 text-white font-bold border border-purple-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                     >
                       {opt.label}
@@ -315,8 +315,8 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
               </div>
 
               {/* User Interaction (UI) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">User Interaction (UI)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">User Interaction (UI)</span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
                     { id: 'N', label: 'None (N)', desc: 'Zero victim interaction' },
@@ -325,10 +325,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, ui: opt.id as UserInteraction }))}
-                      className={`p-2 rounded-lg text-left text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-left text-xs font-mono transition-all ${
                         cvss.ui === opt.id 
-                          ? 'bg-purple-600 text-white font-bold border border-purple-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                       title={opt.desc}
                     >
@@ -343,15 +343,15 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
 
           {/* Group 2: Scope & Impact Metrics */}
           <div>
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-cyber-blue mb-3 flex items-center gap-1.5">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-forest mb-3 flex items-center gap-1.5">
               <span>2. Scope & Impact Metrics</span>
-              <span className="text-[10px] text-slate-500 font-normal">(Impact Subscore: {calculation.impactSubScore})</span>
+              <span className="text-[10px] text-navy/60 font-normal">(Impact Subscore: {calculation.impactSubScore})</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
               {/* Scope (S) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Scope (S)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Scope (S)</span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
                     { id: 'U', label: 'Unchanged (U)', desc: 'Affects only vulnerable component' },
@@ -360,10 +360,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, s: opt.id as Scope }))}
-                      className={`p-2 rounded-lg text-left text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-left text-xs font-mono transition-all ${
                         cvss.s === opt.id 
-                          ? 'bg-indigo-600 text-white font-bold border border-indigo-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                       title={opt.desc}
                     >
@@ -374,8 +374,8 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
               </div>
 
               {/* Confidentiality Impact (C) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Confidentiality (C)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Confidentiality (C)</span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
                     { id: 'N', label: 'None' },
@@ -385,10 +385,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, c: opt.id as Impact }))}
-                      className={`p-2 rounded-lg text-center text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-center text-xs font-mono transition-all ${
                         cvss.c === opt.id 
-                          ? 'bg-indigo-600 text-white font-bold border border-indigo-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                     >
                       {opt.label}
@@ -398,8 +398,8 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
               </div>
 
               {/* Integrity Impact (I) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Integrity (I)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Integrity (I)</span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
                     { id: 'N', label: 'None' },
@@ -409,10 +409,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, i: opt.id as Impact }))}
-                      className={`p-2 rounded-lg text-center text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-center text-xs font-mono transition-all ${
                         cvss.i === opt.id 
-                          ? 'bg-indigo-600 text-white font-bold border border-indigo-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                     >
                       {opt.label}
@@ -422,8 +422,8 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
               </div>
 
               {/* Availability Impact (A) */}
-              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                <span className="text-xs font-mono font-bold text-slate-200 block">Availability (A)</span>
+              <div className="p-3.5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm space-y-2">
+                <span className="text-xs font-mono font-bold text-navy block">Availability (A)</span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
                     { id: 'N', label: 'None' },
@@ -433,10 +433,10 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
                     <button
                       key={opt.id}
                       onClick={() => setCvss(prev => ({ ...prev, a: opt.id as Impact }))}
-                      className={`p-2 rounded-lg text-center text-xs font-mono transition-all ${
+                      className={`p-2 rounded-xl text-center text-xs font-mono transition-all ${
                         cvss.a === opt.id 
-                          ? 'bg-indigo-600 text-white font-bold border border-indigo-400 shadow-sm' 
-                          : 'bg-black/40 text-slate-400 hover:text-white border border-white/5'
+                          ? 'bg-forest text-cream font-bold border border-forest shadow-sm' 
+                          : 'bg-beige-50 text-navy/75 hover:text-navy border border-navy/10'
                       }`}
                     >
                       {opt.label}
@@ -451,13 +451,13 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
         </div>
 
         {/* Footer */}
-        <div className="bg-[#120722] px-6 py-3.5 border-t border-white/10 flex items-center justify-between font-mono text-xs">
-          <span className="text-slate-400 text-[11px]">
+        <div className="bg-white px-6 py-3.5 border-t border-navy/10 flex items-center justify-between font-sans text-xs">
+          <span className="text-navy/60 text-[11px]">
             National Vulnerability Database (NVD) & FIRST.org CVSS v3.1 standard
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold transition-colors shadow-neon-purple"
+            className="px-5 py-2 rounded-full bg-forest hover:bg-forest-900 text-cream font-semibold transition-colors shadow-soft-sm"
           >
             Close Calculator
           </button>
