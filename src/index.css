@@ -5,38 +5,56 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 
   body {
-    background-color: #080B12;
-    color: #F8FAFC;
+    background-color: #FDFBF7;
+    color: #0A1128;
   }
 }
 
-/* Custom Cyber Scrollbars */
+/* Custom Minimal Editorial Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080B12;
+  background: #FDFBF7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 4px;
+  background: #D5C8B4;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00FF9C;
+  background: #1B4D3E;
 }
 
-/* Glassmorphism helpers */
+/* Clean Editorial Glass and Cards */
+.editorial-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(10, 17, 40, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(10, 17, 40, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  border-color: rgba(27, 77, 62, 0.3);
+  box-shadow: 0 16px 36px -6px rgba(10, 17, 40, 0.08);
+}
+
+.editorial-card-warm {
+  background: #FAF8F3;
+  border: 1px solid #EFE8DA;
+  box-shadow: 0 4px 20px -2px rgba(10, 17, 40, 0.03);
+}
+
 .glass-panel {
-  background: rgba(16, 23, 34, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(30, 41, 59, 0.8);
+  background: rgba(253, 251, 247, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(10, 17, 40, 0.08);
 }

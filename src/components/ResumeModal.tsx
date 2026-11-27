@@ -42,40 +42,40 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#110720] border border-white/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-navy/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-4xl max-h-[92vh] bg-cream border border-navy/15 rounded-3xl shadow-2xl flex flex-col overflow-hidden font-sans text-navy">
         
         {/* Modal Top Bar */}
-        <div className="bg-[#110720]/98 backdrop-blur px-6 py-4 border-b border-white/10 flex items-center justify-between select-none shrink-0">
+        <div className="bg-white px-6 py-4 border-b border-navy/10 flex items-center justify-between select-none shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-400">
-              <FileText className="w-5 h-5" />
+            <div className="p-2.5 rounded-xl bg-forest/[0.08] text-forest">
+              <FileText className="w-5 h-5 text-forest" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-white">
+              <h3 className="font-editorial font-bold text-lg text-navy">
                 Official Resume Document
               </h3>
-              <p className="text-xs font-mono text-slate-400">
-                SRI RAGAV SURYA A • PDF Format Verified (159 KB)
+              <p className="text-xs font-sans text-navy/60">
+                SRI RAGAV SURYA • PDF Format Verified (159 KB)
               </p>
             </div>
           </div>
 
           <div className="flex items-center space-x-2">
             {/* View Mode Switcher */}
-            <div className="hidden sm:flex items-center bg-white/5 p-1 rounded-lg border border-white/10 text-xs font-mono mr-2">
+            <div className="hidden sm:flex items-center bg-beige-50 p-1 rounded-full border border-navy/10 text-xs font-sans mr-2">
               <button
                 onClick={() => setActiveTab('pdf')}
-                className={`px-3 py-1 rounded-md transition-colors ${
-                  activeTab === 'pdf' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold' : 'text-slate-300 hover:text-white'
+                className={`px-3 py-1 rounded-full font-medium transition-colors ${
+                  activeTab === 'pdf' ? 'bg-forest text-cream font-bold' : 'text-navy/70 hover:text-navy'
                 }`}
               >
                 PDF View
               </button>
               <button
                 onClick={() => setActiveTab('structured')}
-                className={`px-3 py-1 rounded-md transition-colors ${
-                  activeTab === 'structured' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold' : 'text-slate-300 hover:text-white'
+                className={`px-3 py-1 rounded-full font-medium transition-colors ${
+                  activeTab === 'structured' ? 'bg-forest text-cream font-bold' : 'text-navy/70 hover:text-navy'
                 }`}
               >
                 Structured Text
@@ -84,7 +84,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={handleDownload}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-90 transition-all shadow-neon-purple"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-forest text-cream hover:bg-forest-900 transition-all shadow-sm"
               title="Download PDF"
             >
               <Download className="w-3.5 h-3.5" />
@@ -93,7 +93,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={handleOpenNewTab}
-              className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-purple-300 transition-colors"
+              className="p-2 rounded-full bg-white border border-navy/10 text-navy/70 hover:text-navy transition-colors"
               title="Open in new tab"
             >
               <ExternalLink className="w-4 h-4" />
@@ -101,7 +101,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={onClose}
-              className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-full bg-white border border-navy/10 text-navy/60 hover:text-navy transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

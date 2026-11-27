@@ -73,76 +73,76 @@ export const App: React.FC = () => {
 
   return (
     <SoundProvider>
-    <OperatorModeProvider>
-    <div className="min-h-screen bg-[#110720] text-slate-100 flex flex-col font-sans selection:bg-purple-500/30 selection:text-purple-300">
-      {/* Top Cyber Scroll Progress Bar */}
-      <div 
-        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-purple-500 via-cyber-blue to-cyber-green z-50 transition-all duration-75 shadow-neon-purple pointer-events-none"
-        style={{ width: `${scrollProgress}%` }}
-        role="progressbar"
-        aria-valuenow={Math.round(scrollProgress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      />
+      <OperatorModeProvider>
+        <div className="min-h-screen bg-cream text-navy flex flex-col font-sans selection:bg-forest/15 selection:text-forest">
+          {/* Top Editorial Scroll Progress Bar */}
+          <div 
+            className="fixed top-0 left-0 h-1 bg-forest z-50 transition-all duration-75 pointer-events-none"
+            style={{ width: `${scrollProgress}%` }}
+            role="progressbar"
+            aria-valuenow={Math.round(scrollProgress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          />
 
-      {/* Fixed Header with Integrated SOC Telemetry HUD & Navigation Bar */}
-      <Navbar 
-        onOpenResumeModal={() => setIsResumeModalOpen(true)} 
-        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-        onOpenDossier={() => setIsDossierOpen(true)}
-        onOpenOnePager={() => setIsOnePagerOpen(true)}
-      />
+          {/* Minimal Navigation Bar */}
+          <Navbar 
+            onOpenResumeModal={() => setIsResumeModalOpen(true)} 
+            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+            onOpenDossier={() => setIsDossierOpen(true)}
+            onOpenOnePager={() => setIsOnePagerOpen(true)}
+          />
 
-      {/* Main Content Area */}
-      <main className="flex-1">
-        <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <VaptReport />
-        <Blog />
-        <Achievements />
-        <Certifications />
-        <Education />
-        <Research />
-        <TerminalSection />
-        <GithubSection />
-        <Contact />
-      </main>
+          {/* Main Content Area */}
+          <main className="flex-1">
+            <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
+            <About />
+            <Projects />
+            <Research />
+            <Skills />
+            <Experience />
+            <Achievements />
+            <Certifications />
+            <Education />
+            <VaptReport />
+            <Blog />
+            <TerminalSection />
+            <GithubSection />
+            <Contact />
+          </main>
 
-      {/* Footer */}
-      <Footer />
+          {/* Footer */}
+          <Footer />
 
-      {/* Official Resume Viewer / Download Modal */}
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
+          {/* Official Resume Viewer / Download Modal */}
+          <ResumeModal
+            isOpen={isResumeModalOpen}
+            onClose={() => setIsResumeModalOpen(false)}
+          />
 
-      {/* Global Command Palette (Ctrl+K / Cmd+K) */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        onOpenResumeModal={() => setIsResumeModalOpen(true)}
-      />
+          {/* Global Command Palette (Ctrl+K / Cmd+K) */}
+          <CommandPalette
+            isOpen={isCommandPaletteOpen}
+            onClose={() => setIsCommandPaletteOpen(false)}
+            onOpenResumeModal={() => setIsResumeModalOpen(true)}
+          />
 
-      {/* Recruiter 60-Second Dossier Modal */}
-      <RecruiterDossierModal
-        isOpen={isDossierOpen}
-        onClose={() => setIsDossierOpen(false)}
-        onOpenResumeModal={() => setIsResumeModalOpen(true)}
-        onOpenOnePager={() => setIsOnePagerOpen(true)}
-      />
+          {/* Recruiter 60-Second Dossier Modal */}
+          <RecruiterDossierModal
+            isOpen={isDossierOpen}
+            onClose={() => setIsDossierOpen(false)}
+            onOpenResumeModal={() => setIsResumeModalOpen(true)}
+            onOpenOnePager={() => setIsOnePagerOpen(true)}
+          />
 
-      {/* Executive Recruiter Printable One-Pager (A4) */}
-      <ExecutiveOnePagerModal
-        isOpen={isOnePagerOpen}
-        onClose={() => setIsOnePagerOpen(false)}
-        onOpenResumeModal={() => setIsResumeModalOpen(true)}
-      />
-    </div>
-    </OperatorModeProvider>
+          {/* Executive Recruiter Printable One-Pager (A4) */}
+          <ExecutiveOnePagerModal
+            isOpen={isOnePagerOpen}
+            onClose={() => setIsOnePagerOpen(false)}
+            onOpenResumeModal={() => setIsResumeModalOpen(true)}
+          />
+        </div>
+      </OperatorModeProvider>
     </SoundProvider>
   );
 };

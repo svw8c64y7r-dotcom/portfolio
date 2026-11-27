@@ -32,6 +32,34 @@ export const projectsData: Project[] = [
     ]
   },
   {
+    id: 'cybertwin-ai',
+    title: 'CyberTwin AI',
+    category: 'AI Security / Attack Emulation',
+    tag: 'Autonomous Security Emulation',
+    year: '2026',
+    description: 'Autonomous security twin and threat simulation framework that analyzes attack graphs, maps system attack surfaces to MITRE ATT&CK, and simulates adversarial privilege escalation paths using constrained language models.',
+    technologies: ['Python', 'LangChain', 'FastAPI', 'NetworkX', 'MITRE ATT&CK Matrix', 'Docker'],
+    problemStatement: 'Static risk assessments struggle to visualize multi-stage adversarial pivot chains and complex privilege escalation pathways in modern cloud-hybrid topologies.',
+    implementationDetails: [
+      'Graph-based attack surface topology modeling using NetworkX to map interconnected assets',
+      'Automated MITRE ATT&CK technique mapping against discovered host and service configurations',
+      'Constrained LLM agent evaluating probable lateral movement and privilege escalation attack vectors',
+      'Attack scenario emulation generating reproducible attack path graphs and blast-radius heatmaps',
+      'Automated risk mitigation recommendations tied directly to NIST SP 800-53 controls',
+      'Modular REST API exposing threat modeling outputs for integration with CI/CD and SIEM pipelines'
+    ],
+    resultsOrStatus: 'Operational threat modeling prototype producing automated attack simulation reports and actionable defense prioritizations.',
+    githubUrl: 'https://github.com/svw8c64y7r-dotcom/CyberTwin-AI',
+    isLabWork: false,
+    highlights: [
+      'Attack Graph Modeling',
+      'MITRE ATT&CK Mapping',
+      'Adversarial Path Simulation',
+      'Blast Radius Assessment',
+      'Automated Risk Remediation'
+    ]
+  },
+  {
     id: 'epoteck-fullstack',
     title: 'Epoteck Full-Stack Website',
     category: 'Software Engineering / Application Security',
@@ -61,7 +89,7 @@ export const projectsData: Project[] = [
     id: 'owasp-top-10-assessment',
     title: 'OWASP Top 10 Web Application Security Assessment',
     category: 'Web Application Security / VAPT',
-    tag: 'Practical VAPT Exercise',
+    tag: 'Practical VAPT Assessment',
     year: '2025 – 2026',
     description: 'Practical security assessment methodology and vulnerability verification against standard web application security flaw classifications.',
     technologies: ['Burp Suite', 'Nmap', 'Dirb / Gobuster', 'Browser DevTools', 'OWASP Testing Guide'],

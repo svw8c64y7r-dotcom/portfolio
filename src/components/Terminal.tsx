@@ -821,9 +821,9 @@ sub 4096R/0x8870726999SURYA
   const quickCommands = ['help', 'about', 'skills', 'projects', 'vapt', 'blog', 'nmap', 'cve', 'experience', 'achievements', 'mitre', 'soc', 'contact', 'resume', 'clear'];
 
   return (
-    <div className={`w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#0e061a]/95 backdrop-blur-md font-mono transition-all duration-300 ${isMaximized ? 'fixed inset-4 z-50 flex flex-col h-[calc(100vh-2rem)]' : 'h-[520px] flex flex-col'}`}>
+    <div className={`w-full rounded-2xl overflow-hidden border border-navy-800 shadow-soft-xl bg-navy-950 font-mono transition-all duration-300 ${isMaximized ? 'fixed inset-4 z-50 flex flex-col h-[calc(100vh-2rem)]' : 'h-[520px] flex flex-col'}`}>
       {/* Terminal Titlebar */}
-      <div className="bg-white/5 px-4 py-3 border-b border-white/10 flex items-center justify-between select-none">
+      <div className="bg-navy-900/90 px-4 py-3 border-b border-navy-800 flex items-center justify-between select-none">
         <div className="flex items-center space-x-2">
           <div className="flex space-x-1.5">
             <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block cursor-pointer hover:opacity-80" onClick={() => setHistory([])} title="Clear terminal" />
@@ -831,10 +831,10 @@ sub 4096R/0x8870726999SURYA
             <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block cursor-pointer hover:opacity-80" onClick={() => handleExecute('status')} title="System status" />
           </div>
           <div className="flex items-center space-x-2 pl-3 text-xs text-slate-300 font-mono">
-            <TerminalIcon className="w-3.5 h-3.5 text-purple-400" />
-            <span className="font-semibold text-slate-200">ragav@cybersecurity:~</span>
-            <span className="hidden sm:inline-block text-[10px] text-cyber-green px-1.5 py-0.2 rounded bg-cyber-green/10 border border-cyber-green/30">
-              SSH // TLS-1.3
+            <TerminalIcon className="w-3.5 h-3.5 text-forest-300" />
+            <span className="font-semibold text-slate-200">ragav@security-workstation:~</span>
+            <span className="hidden sm:inline-block text-[10px] text-forest-300 px-2 py-0.5 rounded-full bg-forest-900/60 border border-forest-700/50">
+              SESSION ACTIVE
             </span>
           </div>
         </div>
@@ -842,17 +842,17 @@ sub 4096R/0x8870726999SURYA
         <div className="flex items-center space-x-2 text-slate-400">
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className={`p-1 transition-colors text-xs flex items-center gap-1 ${soundEnabled ? 'text-cyber-green' : 'text-slate-500 hover:text-slate-300'}`}
+            className={`p-1 transition-colors text-xs flex items-center gap-1 ${soundEnabled ? 'text-forest-300' : 'text-slate-500 hover:text-slate-300'}`}
             title={soundEnabled ? 'Mute audio feedback' : 'Enable audio feedback'}
           >
             {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
           </button>
           <button 
             onClick={handleCopyHistory}
-            className="p-1 hover:text-purple-300 transition-colors text-xs flex items-center gap-1"
+            className="p-1 hover:text-forest-300 transition-colors text-xs flex items-center gap-1"
             title="Copy command history"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-cyber-green" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-forest-300" /> : <Copy className="w-3.5 h-3.5" />}
           </button>
           <button 
             onClick={() => setIsMaximized(!isMaximized)} 
@@ -873,13 +873,13 @@ sub 4096R/0x8870726999SURYA
         {history.map((item) => (
           <div key={item.id} className="space-y-1.5">
             <div className="flex items-center space-x-2 text-slate-400">
-              <span className="text-purple-400 font-bold">ragav@cybersecurity</span>
+              <span className="text-forest-300 font-bold">ragav@security</span>
               <span className="text-slate-500">:</span>
-              <span className="text-cyber-blue font-semibold">~$</span>
+              <span className="text-lime-accent font-semibold">~$</span>
               <span className="text-slate-100 font-semibold">{item.command}</span>
               <span className="text-[10px] text-slate-600 ml-auto hidden sm:inline">{item.timestamp}</span>
             </div>
-            <div className="pl-2 border-l border-white/10 py-0.5">
+            <div className="pl-2 border-l border-forest-800/40 py-0.5">
               {item.output}
             </div>
           </div>
@@ -887,9 +887,9 @@ sub 4096R/0x8870726999SURYA
 
         {/* Active Command Input Line */}
         <div className="flex items-center space-x-2 pt-1">
-          <span className="text-purple-400 font-bold">ragav@cybersecurity</span>
+          <span className="text-forest-300 font-bold">ragav@security</span>
           <span className="text-slate-500">:</span>
-          <span className="text-cyber-blue font-semibold">~$</span>
+          <span className="text-lime-accent font-semibold">~$</span>
           <div className="flex-1 relative flex items-center">
             <input
               ref={inputRef}
@@ -897,7 +897,7 @@ sub 4096R/0x8870726999SURYA
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent outline-none border-none text-slate-100 font-mono text-xs md:text-sm caret-purple-400"
+              className="w-full bg-transparent outline-none border-none text-slate-100 font-mono text-xs md:text-sm caret-forest-400"
               placeholder="Type command ('help', 'projects', 'mitre', 'resume')..."
               autoComplete="off"
               spellCheck="false"
@@ -905,7 +905,7 @@ sub 4096R/0x8870726999SURYA
           </div>
           <button 
             onClick={() => handleExecute()}
-            className="text-slate-400 hover:text-purple-300 px-1.5 py-0.5"
+            className="text-slate-400 hover:text-forest-300 px-1.5 py-0.5"
             title="Execute Command"
           >
             <CornerDownLeft className="w-3.5 h-3.5" />
@@ -914,13 +914,13 @@ sub 4096R/0x8870726999SURYA
       </div>
 
       {/* Quick Command Chips */}
-      <div className="p-2.5 bg-black/60 border-t border-white/10 flex items-center gap-1.5 overflow-x-auto text-[11px] select-none scrollbar-none">
-        <span className="text-slate-500 font-semibold text-[10px] px-1 uppercase tracking-wider shrink-0">Quick Cmds:</span>
+      <div className="p-2.5 bg-navy-900 border-t border-navy-800 flex items-center gap-1.5 overflow-x-auto text-[11px] select-none scrollbar-none">
+        <span className="text-slate-500 font-semibold text-[10px] px-1 uppercase tracking-wider shrink-0">Commands:</span>
         {quickCommands.map(cmd => (
           <button
             key={cmd}
             onClick={() => handleExecute(cmd)}
-            className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300 hover:text-purple-300 hover:border-purple-500/40 active:scale-95 transition-all shrink-0 font-mono"
+            className="px-2.5 py-1 rounded-md bg-navy-800/80 border border-navy-700/60 text-slate-300 hover:text-forest-300 hover:border-forest-600 active:scale-95 transition-all shrink-0 font-mono text-[11px]"
           >
             {cmd}
           </button>

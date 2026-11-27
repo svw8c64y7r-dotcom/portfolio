@@ -3,148 +3,144 @@ import {
   Briefcase, 
   Calendar, 
   MapPin, 
-  ShieldCheck, 
   CheckCircle2, 
-  Wrench, 
-  Building2,
-  FileText,
-  Users,
-  ExternalLink
+  Building2, 
+  ShieldCheck, 
+  ArrowUpRight 
 } from 'lucide-react';
 import { experienceData } from '../data/experience';
+import { useSound } from '../context/SoundContext';
 
 export const Experience: React.FC = () => {
-  const pitowingsCards = [
+  const { playClick } = useSound();
+
+  const keyFocusAreas = [
     {
-      id: 1,
-      title: "Manual Web VAPT & Security Testing",
-      description: "Performed rigorous manual testing and Vulnerability Assessment and Penetration Testing (VAPT) on production web applications using industry-grade frameworks.",
-      icon: "/cards/card-1.png"
+      title: 'Production Web VAPT',
+      desc: 'Executed systematic manual security assessments across production web applications, identifying injection flaws, access control weaknesses, and parameter manipulation vulnerabilities.'
     },
     {
-      id: 2,
-      title: "OWASP Top 10 & Business Logic Auditing",
-      description: "Employed Burp Suite, Nmap, and Dirb to discover OWASP Top 10 injection weaknesses, authentication bypasses, and complex business logic flaws.",
-      icon: "/cards/card-2.png"
+      title: 'OWASP Top 10 Testing',
+      desc: 'Tested endpoints against the OWASP Top 10 benchmark using Burp Suite Professional, Nmap, and Gobuster to detect BOLA, IDOR, and authentication boundary bypasses.'
     },
     {
-      id: 3,
-      title: "Risk Classification & PoC Preparation",
-      description: "Authored comprehensive security assessment reports, classifying technical findings with standard risk ratings and reproducible Proof of Concepts (PoCs).",
-      icon: "/cards/card-3.png"
+      title: 'Risk Scoring & PoC Deliverables',
+      desc: 'Authored structured technical reports with verified Proof-of-Concept steps, CVSS 3.1 severity scores, and risk classifications for executive stakeholders.'
     },
     {
-      id: 4,
-      title: "Remediation & Developer Collaboration",
-      description: "Formulated prioritized remediation recommendations and communicated technical risk findings directly to engineering teams to facilitate rapid patch verification.",
-      icon: "/cards/card-4.png"
+      title: 'Developer Remediation Advisory',
+      desc: 'Collaborated directly with engineering teams to explain root causes, recommend mitigation patterns, and verify code-level remediation patches.'
     }
   ];
 
   return (
-    <section id="experience" className="py-20 bg-[#110720] relative border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="py-24 bg-cream border-t border-navy/10 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono mb-3">
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>INDUSTRY WORK EXPERIENCE</span>
+        <div className="flex flex-col items-start mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+            <span>Career History</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-white tracking-tight">
-            Work Experience
+          <h2 className="font-editorial text-4xl sm:text-5xl font-bold text-navy tracking-tight">
+            Professional Experience
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl font-mono">
-            Direct industry tenure conducting manual web vulnerability assessments, penetration testing, and developer remediation.
+          <p className="font-sans text-base sm:text-lg text-navy/70 mt-3 max-w-2xl">
+            Hands-on cybersecurity engineering experience conducting manual web penetration testing and remediation advisory.
           </p>
         </div>
 
-        {/* Primary Role Overview Card */}
-        <div className="mb-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-950 via-purple-950/70 to-slate-950 border-t-4 border-purple-600 border-x border-b border-white/10 shadow-2xl backdrop-blur-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-display font-bold text-2xl text-white">
-                  Cyber Security Engineer
-                </h3>
-                <span className="px-3 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-mono">
-                  Full-Time Industrial Role
-                </span>
-              </div>
-              <div className="flex items-center gap-4 text-xs sm:text-sm text-slate-300 font-mono mt-1.5 flex-wrap">
-                <span className="text-purple-400 font-bold flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4" />
-                  Pitowings
-                </span>
-                <span className="text-slate-400 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5" />
-                  India
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300 self-start sm:self-center">
-              <Calendar className="w-3.5 h-3.5 text-purple-400" />
-              <span>February 2025 – May 2025</span>
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-cyber-green" />
-              <span>Key Responsibilities & Deliverables:</span>
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {experienceData[0].responsibilities.map((resp, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/5 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-cyber-green shrink-0 mt-0.5" />
-                  <span>{resp}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-1 mr-1">
-              <Wrench className="w-3.5 h-3.5 text-purple-400" />
-              <span>Toolchain:</span>
-            </span>
-            {experienceData[0].toolsUsed.map((tool, tIdx) => (
-              <span key={tIdx} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-slate-200">
-                {tool}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Template-Styled Signature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {pitowingsCards.map((card) => (
-            <div
-              key={card.id}
-              className="bg-gradient-to-r from-slate-950 via-purple-950/60 to-slate-950 backdrop-blur-sm rounded-xl p-6 border-t-4 border-purple-600 border-x border-b border-white/10 hover:shadow-2xl hover:shadow-purple-900/40 flex items-center gap-5 transition-all duration-300 group"
-            >
-              <div className="shrink-0 w-24 h-24 flex items-center justify-center p-2 rounded-xl bg-black/40 border border-white/10 group-hover:scale-105 transition-transform">
-                <img
-                  src={card.icon}
-                  alt={card.title}
-                  className="w-full h-full object-contain"
-                />
-              </div>
+        {/* Minimal Professional Timeline Container */}
+        <div className="max-w-4xl mx-auto">
+          
+          {/* Main Experience Card: Pitowings */}
+          <div className="p-8 sm:p-10 rounded-3xl bg-white border border-navy/10 shadow-soft relative overflow-hidden">
+            
+            {/* Top Role Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-navy/10">
               <div>
-                <h3 className="text-lg font-bold font-display text-white mb-1.5 group-hover:text-purple-300 transition-colors">
-                  {card.title}
-                </h3>
-                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
-                  {card.description}
-                </p>
-                <span className="text-purple-400 font-mono font-medium text-xs flex items-center gap-1 group-hover:text-purple-300">
-                  <span>AUDITED IN PRODUCTION</span>
-                  <span>→</span>
-                </span>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-navy">
+                    Cyber Security Engineer
+                  </h3>
+                  <span className="px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold">
+                    Full-Time Role
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-4 text-xs sm:text-sm text-navy/60 font-sans mt-2 flex-wrap">
+                  <span className="flex items-center gap-1.5 font-bold text-navy">
+                    <Building2 className="w-4 h-4 text-forest" />
+                    Pitowings
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    India
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-beige-50 border border-navy/10 text-xs font-mono text-navy/70 self-start sm:self-center">
+                <Calendar className="w-3.5 h-3.5 text-forest" />
+                <span>February 2025 – May 2025</span>
               </div>
             </div>
-          ))}
+
+            {/* Core Responsibilities & Deliverables Grid */}
+            <div className="mt-8">
+              <h4 className="text-xs uppercase tracking-wider font-bold text-navy/70 mb-4">
+                Key Contributions & Scope of Work
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {keyFocusAreas.map((area, idx) => (
+                  <div 
+                    key={idx}
+                    className="p-5 rounded-2xl bg-beige-50/70 border border-navy/10 hover:border-forest/30 hover:bg-white transition-all duration-200"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <CheckCircle2 className="w-4 h-4 text-forest shrink-0" />
+                      <h5 className="font-sans font-bold text-sm text-navy">
+                        {area.title}
+                      </h5>
+                    </div>
+                    <p className="font-sans text-xs text-navy/70 leading-relaxed pl-6">
+                      {area.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Tooling and Methodology Pills */}
+            <div className="mt-8 pt-6 border-t border-navy/10 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-navy/70 mr-2">
+                  Tooling:
+                </span>
+                {['Burp Suite Professional', 'Nmap', 'Dirb / Gobuster', 'Kali Linux', 'CVSS 3.1', 'OWASP WSTG'].map(tool => (
+                  <span
+                    key={tool}
+                    className="px-2.5 py-1 rounded-md text-xs font-mono font-medium text-navy/75 bg-white border border-navy/10 shadow-soft-sm"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href="#projects"
+                onClick={() => playClick && playClick()}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-forest-900 transition-colors"
+              >
+                <span>View VAPT Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+          </div>
+
         </div>
 
       </div>

@@ -152,30 +152,30 @@ export const CvssCalculatorModal: React.FC<CvssCalculatorModalProps> = ({ isOpen
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c0517] border border-purple-500/30 rounded-2xl shadow-2xl overflow-hidden font-sans flex flex-col text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-navy/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-4xl max-h-[92vh] bg-cream border border-navy/15 rounded-3xl shadow-2xl overflow-hidden font-sans flex flex-col text-navy">
         
         {/* Header */}
-        <div className="bg-[#120722] px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div className="bg-white px-6 py-4 border-b border-navy/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-400">
+            <div className="p-2 rounded-xl bg-forest/[0.08] text-forest">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-white text-base sm:text-lg flex items-center gap-2">
+              <h3 className="font-editorial font-bold text-navy text-base sm:text-lg flex items-center gap-2">
                 <span>Interactive CVSS 3.1 Calculator</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-forest/[0.08] text-forest font-bold">
                   FIRST.ORG SPECIFICATION
                 </span>
               </h3>
-              <p className="text-xs font-mono text-slate-400">
+              <p className="text-xs font-sans text-navy/60">
                 Common Vulnerability Scoring System v3.1 Base Metric Simulator
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded-full bg-beige-50 hover:bg-white text-navy/60 hover:text-navy transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

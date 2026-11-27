@@ -192,55 +192,55 @@ export const SecurityHeadersAuditorModal: React.FC<SecurityHeadersAuditorModalPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c0517] border border-purple-500/30 rounded-2xl shadow-2xl overflow-hidden font-sans flex flex-col text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-navy/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-4xl max-h-[92vh] bg-cream border border-navy/15 rounded-3xl shadow-2xl overflow-hidden font-sans flex flex-col text-navy">
         
         {/* Header */}
-        <div className="bg-[#120722] px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div className="bg-white px-6 py-4 border-b border-navy/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-cyber-blue/15 border border-cyber-blue/30 text-cyber-blue">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="p-2 rounded-xl bg-forest/[0.08] text-forest">
+              <ShieldCheck className="w-5 h-5 text-forest" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-white text-base sm:text-lg flex items-center gap-2">
+              <h3 className="font-editorial font-bold text-navy text-base sm:text-lg flex items-center gap-2">
                 <span>Security Headers & CSP Diagnostic Auditor</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-blue/20 text-cyber-blue border border-cyber-blue/40 font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-forest/[0.08] text-forest font-bold">
                   OWASP SECRECS
                 </span>
               </h3>
-              <p className="text-xs font-mono text-slate-400">
+              <p className="text-xs font-sans text-navy/60">
                 Automated HTTP Response Security Header & Defense-in-Depth Inspection
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded-full bg-beige-50 hover:bg-white text-navy/60 hover:text-navy transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Target Profile Bar */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-purple-950/40 via-black/60 to-purple-950/40 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-4 sm:p-6 bg-beige-50 border-b border-navy/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className={`px-4 py-3 rounded-2xl border flex flex-col items-center justify-center min-w-[90px] shadow-lg ${getGradeStyle(currentProfile.grade)}`}>
+            <div className={`px-4 py-3 rounded-2xl border flex flex-col items-center justify-center min-w-[90px] shadow-sm bg-white ${getGradeStyle(currentProfile.grade)}`}>
               <span className="text-3xl font-extrabold font-mono tracking-tight">{currentProfile.grade}</span>
               <span className="text-[10px] font-mono uppercase font-bold tracking-wider">{currentProfile.score} / 100</span>
             </div>
             <div>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-0.5">
+              <span className="text-[10px] font-mono text-navy/50 uppercase tracking-widest block mb-0.5 font-bold">
                 AUDITED TARGET ENDPOINT
               </span>
-              <div className="text-sm sm:text-base font-bold font-mono text-white flex items-center gap-2">
+              <div className="text-sm sm:text-base font-bold font-mono text-navy flex items-center gap-2">
                 <span>{currentProfile.target}</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mt-0.5">
-                <span className="text-emerald-400">● {currentProfile.headers.filter(h => h.status === 'pass').length} Passed</span>
+              <div className="flex items-center gap-2 text-xs font-sans text-navy/70 mt-0.5">
+                <span className="text-forest font-semibold">● {currentProfile.headers.filter(h => h.status === 'pass').length} Passed</span>
                 <span>•</span>
-                <span className="text-amber-400">▲ {currentProfile.headers.filter(h => h.status === 'warn').length} Warnings</span>
+                <span className="text-amber-700 font-semibold">▲ {currentProfile.headers.filter(h => h.status === 'warn').length} Warnings</span>
                 <span>•</span>
-                <span className="text-red-400">✕ {currentProfile.headers.filter(h => h.status === 'fail').length} Failed</span>
+                <span className="text-coral font-semibold">✕ {currentProfile.headers.filter(h => h.status === 'fail').length} Failed</span>
               </div>
             </div>
           </div>

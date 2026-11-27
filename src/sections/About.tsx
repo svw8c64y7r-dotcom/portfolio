@@ -1,185 +1,222 @@
 import React from 'react';
 import { 
-  UserCheck, 
-  Target, 
-  Terminal, 
-  ShieldAlert, 
-  Code2, 
-  FileSearch, 
-  Scale, 
-  MapPin, 
-  Mail, 
-  Phone, 
-  GraduationCap,
-  Calendar,
-  CheckCircle2
+  GraduationCap, 
+  Briefcase, 
+  Award, 
+  ShieldCheck, 
+  CheckCircle2, 
+  ArrowUpRight,
+  Terminal,
+  Cpu,
+  Search,
+  Lock
 } from 'lucide-react';
 import { personalData } from '../data/personal';
+import { useSound } from '../context/SoundContext';
 
 export const About: React.FC = () => {
-  const careerInterests = [
-    { title: 'Web Application VAPT', desc: 'Manual penetration testing, OWASP Top 10 remediation, business logic auditing.' },
-    { title: 'Security Operations & SOC', desc: 'Alert triage, Wazuh SIEM telemetry, anomaly detection, incident response.' },
-    { title: 'Digital Forensics & DFIR', desc: 'Memory analysis with Volatility 3, disk triage with Autopsy, PCAP analysis.' },
-    { title: 'GRC & Risk Assessment', desc: 'ISO/IEC 27001 policies, GDPR/CCPA compliance, security posture audits.' }
-  ];
+  const { playClick } = useSound();
 
-  const technicalPillars = [
-    { name: 'Offensive Security', detail: 'Burp Suite, Nmap, Gobuster, SQLi, XSS, Auth Flaws' },
-    { name: 'Defensive Security', detail: 'Wireshark, Wazuh SIEM, Traffic Analysis, Threat Triage' },
-    { name: 'Digital Forensics', detail: 'Volatility 3, Autopsy, Windows Event Logs, PCAP Forensics' },
-    { name: 'Secure Development', detail: 'Python, Java, Spring Framework, REST APIs, Automation' }
-  ];
-
-  const journeyMilestones = [
+  const professionalInterests = [
     {
-      year: '2022 – 2025',
-      title: 'B.Sc. Information Security & Digital Forensics',
-      organization: 'Karunya Institute of Technology & Science',
-      desc: 'Graduated with strong foundations in networking, OS security, cryptography, and digital forensics principles.'
+      title: 'Web Application VAPT',
+      desc: 'Manual penetration testing, OWASP Top 10 auditing, authorization boundary testing, and technical remediation.',
+      icon: Lock,
     },
     {
-      year: 'Feb 2025 – May 2025',
+      title: 'Threat Detection & SOC',
+      desc: 'Telemetry ingestion, Wazuh SIEM rule tuning, anomaly baseline analysis, and MITRE ATT&CK technique mapping.',
+      icon: ShieldCheck,
+    },
+    {
+      title: 'Digital Forensics (DFIR)',
+      desc: 'Memory dump analysis with Volatility 3, disk artifact reconstruction in Autopsy, and packet inspection in Wireshark.',
+      icon: Search,
+    },
+    {
+      title: 'Security Automation',
+      desc: 'Building Python security tools, crawler engines, and threat modeling pipelines to accelerate offensive and defensive workflows.',
+      icon: Terminal,
+    },
+  ];
+
+  const visualTimeline = [
+    {
+      period: '2025 – 2027 (Current)',
+      title: 'M.Sc. Information Security & Digital Forensics',
+      organization: 'Karunya Institute of Technology & Sciences',
+      highlight: 'CGPA: 8.3 / 10',
+      description: 'Specializing in volatile memory forensics, advanced web application security testing, and automated vulnerability scanning research.'
+    },
+    {
+      period: 'Feb 2025 – May 2025',
       title: 'Cyber Security Engineer',
       organization: 'Pitowings',
-      desc: 'Executed practical VAPT assessments on production web applications, drafted risk reports, and coordinated remediation.'
+      highlight: 'Practical VAPT Role',
+      description: 'Conducted manual vulnerability assessments against web platforms using Burp Suite and Nmap, delivered remediation roadmaps, and validated fixes.'
     },
     {
-      year: '2025 – 2027 (Current)',
-      title: 'M.Sc. Information Security & Digital Forensics',
-      organization: 'Karunya Institute of Technology & Science',
-      desc: 'Advancing research in enterprise threat detection, volatile memory forensics, and automated vulnerability scanning.'
+      period: '2022 – 2025',
+      title: 'B.Sc. Information Security & Digital Forensics',
+      organization: 'Karunya Institute of Technology & Sciences',
+      highlight: 'First Class Honors',
+      description: 'Solidified core competencies in operating system internals, cryptographic systems, network protocol analysis, and incident triage.'
+    }
+  ];
+
+  const highlightedAchievements = [
+    {
+      title: '4th Place — International CTF',
+      issuer: 'Competitive Capture The Flag',
+      detail: 'Ranked 4th globally across multi-discipline challenges including Web Exploitation, Cryptography, and Reverse Engineering.'
+    },
+    {
+      title: 'Top 50 — DEFCON CTF',
+      issuer: 'Global Competitive Standing',
+      detail: 'Qualified among the top 50 teams worldwide solving advanced binary exploitation and vulnerability discovery scenarios.'
+    },
+    {
+      title: 'ISO/IEC 27001 & NIST Alignment',
+      issuer: 'GRC Standards',
+      detail: 'Proficient in aligning security controls with ISO 27001 information security standards and NIST SP 800-115 testing methodologies.'
     }
   ];
 
   return (
-    <section id="about" className="py-20 bg-[#110720] relative border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-24 bg-cream border-t border-navy/10 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono mb-3">
-            <UserCheck className="w-3.5 h-3.5" />
-            <span>OPERATOR PROFILE & BACKGROUND</span>
+        <div className="flex flex-col items-start mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+            <span>About Me</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-white tracking-tight">
-            About Me
+          <h2 className="font-editorial text-4xl sm:text-5xl font-bold text-navy tracking-tight">
+            Background & Research Focus
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl font-mono">
-            Bridging offensive testing, defensive operations, digital investigation, and secure software development.
+          <p className="font-sans text-base sm:text-lg text-navy/70 mt-3 max-w-2xl">
+            Bridging technical vulnerability discovery, defensive operations, digital evidence recovery, and pragmatic security engineering.
           </p>
         </div>
 
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Content Layout: 2 Columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* Left Column: Core Narrative & Profile */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Left Column: Short Introduction & Professional Interests */}
+          <div className="lg:col-span-6 flex flex-col gap-8">
             
-            {/* Primary Bio Card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/10 border border-white/10 shadow-xl relative overflow-hidden backdrop-blur-md">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl pointer-events-none" />
-              
-              <h3 className="text-xl font-bold font-display text-slate-100 mb-4 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-400" />
-                Professional Summary
+            {/* Narrative Card */}
+            <div className="p-8 rounded-3xl bg-white border border-navy/10 shadow-soft">
+              <h3 className="font-editorial text-2xl font-bold text-navy mb-4">
+                The Security Mindset
               </h3>
-
-              <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-4 font-sans text-sm sm:text-base text-navy/75 leading-relaxed">
                 <p>
-                  I am a cybersecurity graduate pursuing an <span className="text-purple-300 font-semibold">M.Sc. in Information Security and Digital Forensics</span> at Karunya Institute of Technology and Science.
-                </p>
-                <p>
-                  My interests span offensive security, defensive security, digital forensics, vulnerability assessment, security research and governance, risk and compliance.
+                  I am a security professional and researcher currently pursuing my{' '}
+                  <strong className="text-navy font-semibold">M.Sc. in Information Security and Digital Forensics</strong>{' '}
+                  at Karunya Institute of Technology and Sciences.
                 </p>
                 <p>
-                  I have practical experience in web application security testing, penetration testing and vulnerability assessment using tools such as <span className="text-cyber-blue font-semibold">Burp Suite, Nmap, Wireshark and Kali Linux</span>.
+                  My work focuses on identifying vulnerabilities before attackers do, understanding adversary mechanics through hands-on laboratory investigation, and designing automated security tools that reduce manual testing overhead.
                 </p>
                 <p>
-                  My cybersecurity journey also includes competitive Capture The Flag challenges, security laboratories and hands-on technical projects.
+                  From engineering custom Python web scanners to triaging Wazuh SIEM telemetry and parsing volatile memory dumps, I take an evidence-based approach to every security challenge.
                 </p>
-                <p>
-                  Alongside cybersecurity, I have development experience in <span className="text-cyber-green font-semibold">Java, Python and full-stack application development</span>.
-                </p>
-                <p className="border-l-2 border-purple-500 pl-3 text-slate-200 italic font-mono text-xs sm:text-sm pt-1">
-                  &ldquo;I continuously work on improving my technical capabilities and applying security principles to real-world environments.&rdquo;
-                </p>
-              </div>
-
-              {/* Verified Contact Coordinates Bar */}
-              <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-slate-300">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-purple-400 shrink-0" />
-                  <span>Coimbatore, TN, India</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-cyber-blue shrink-0" />
-                  <a href={`mailto:${personalData.email}`} className="truncate hover:text-cyber-blue">{personalData.email}</a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-cyber-green shrink-0" />
-                  <span>{personalData.phone}</span>
-                </div>
               </div>
             </div>
 
-            {/* Career & Technical Interests */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/10 border border-white/10">
-              <h3 className="text-lg font-bold font-display text-slate-100 mb-4 flex items-center gap-2">
-                <Target className="w-4 h-4 text-purple-400" />
-                <span>Primary Career & Technical Focus</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {careerInterests.map((interest, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl bg-black/40 border border-white/10 hover:border-purple-500/40 transition-colors">
-                    <div className="text-sm font-bold text-purple-300 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-cyber-green" />
-                      <span>{interest.title}</span>
+            {/* Professional Interests Grid */}
+            <div>
+              <h4 className="text-xs uppercase tracking-wider text-navy/70 font-bold mb-4">
+                Core Professional Interests
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {professionalInterests.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div 
+                      key={item.title}
+                      className="p-5 rounded-2xl bg-white/70 border border-navy/10 hover:border-forest/30 hover:bg-white transition-all duration-200 shadow-soft-sm"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-forest/[0.08] text-forest flex items-center justify-center mb-3">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h5 className="font-sans font-bold text-sm text-navy mb-1.5">
+                        {item.title}
+                      </h5>
+                      <p className="font-sans text-xs text-navy/65 leading-relaxed">
+                        {item.desc}
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1 leading-snug">
-                      {interest.desc}
+                  );
+                })}
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Column: Visual Timeline & Highlighted Achievements */}
+          <div className="lg:col-span-6 flex flex-col gap-8">
+            
+            {/* Visual Timeline */}
+            <div className="p-8 rounded-3xl bg-white border border-navy/10 shadow-soft">
+              <h3 className="font-editorial text-2xl font-bold text-navy mb-6">
+                Milestones & Experience
+              </h3>
+
+              <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-navy/10">
+                {visualTimeline.map((item, idx) => (
+                  <div key={item.title} className="relative group">
+                    {/* Timeline Node */}
+                    <div className="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-forest ring-4 ring-white" />
+                    
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-xs font-semibold text-forest bg-forest/[0.08] px-2.5 py-0.5 rounded-full">
+                        {item.period}
+                      </span>
+                      <span className="text-xs text-navy/50 font-medium">
+                        {item.highlight}
+                      </span>
+                    </div>
+
+                    <h4 className="font-sans font-bold text-base text-navy">
+                      {item.title}
+                    </h4>
+                    <p className="font-sans text-xs font-medium text-navy/60 mb-1.5">
+                      {item.organization}
+                    </p>
+                    <p className="font-sans text-xs sm:text-sm text-navy/70 leading-relaxed">
+                      {item.description}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
 
-          </div>
+            {/* Highlighted Achievements Card */}
+            <div className="p-8 rounded-3xl bg-beige-100 border border-navy/10 shadow-soft">
+              <h4 className="font-sans font-bold text-sm uppercase tracking-wider text-navy/60 mb-4 flex items-center gap-2">
+                <Award className="w-4 h-4 text-forest" />
+                <span>Highlighted Achievements</span>
+              </h4>
 
-          {/* Right Column: Template Illustration & Professional Timeline */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Visual Skill Matrix from Template */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/10 border border-white/10 flex flex-col items-center">
-              <div className="text-center mb-4">
-                <h4 className="text-sm font-bold font-display text-white">
-                  Security Ecosystem & Tooling Stack
-                </h4>
-                <p className="text-xs text-slate-400 font-mono mt-0.5">
-                  End-to-end tooling across testing, forensics, and automation
-                </p>
-              </div>
-              <img
-                src="/assets/illustration.png"
-                alt="Security Skills Illustration"
-                className="w-full max-w-sm object-contain drop-shadow-xl"
-              />
-            </div>
-
-            {/* Milestone Timeline */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/10 border border-white/10">
-              <h3 className="text-lg font-bold font-display text-slate-100 mb-4 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-purple-400" />
-                <span>Milestone Journey</span>
-              </h3>
-              <div className="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-white/10">
-                {journeyMilestones.map((m, idx) => (
-                  <div key={idx} className="relative">
-                    <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-purple-500 border-2 border-[#110720] ring-4 ring-purple-500/20" />
-                    <div className="text-[11px] font-mono text-purple-400 font-bold">{m.year}</div>
-                    <div className="text-sm font-bold text-slate-100">{m.title}</div>
-                    <div className="text-xs text-cyber-blue">{m.organization}</div>
-                    <p className="text-xs text-slate-400 mt-1 leading-snug">{m.desc}</p>
+              <div className="space-y-4">
+                {highlightedAchievements.map((ach) => (
+                  <div 
+                    key={ach.title}
+                    className="p-4 rounded-xl bg-white border border-navy/10"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-sans font-bold text-sm text-navy">
+                        {ach.title}
+                      </span>
+                      <span className="text-[11px] font-semibold text-forest bg-forest/[0.08] px-2 py-0.5 rounded-md">
+                        {ach.issuer}
+                      </span>
+                    </div>
+                    <p className="font-sans text-xs text-navy/70 leading-relaxed">
+                      {ach.detail}
+                    </p>
                   </div>
                 ))}
               </div>

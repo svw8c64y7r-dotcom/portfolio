@@ -7,7 +7,6 @@ import {
   Play, 
   Pause, 
   RotateCcw, 
-  Search, 
   FileText, 
   AlertTriangle, 
   ShieldAlert, 
@@ -58,61 +57,54 @@ const DFIR_PHASES: TimelinePhase[] = [
 680    4      smss.exe         0xffffba0a2400     4        32       2025-02-14 09:12:02
 ...
 4812   2410   svchost.exe      0xffffba0a9800     14       182      2025-02-14 10:45:12
-[!] CROSS-REFERENCE DISCREPANCY:
-PID 4812 found in psscan unlinked pool, unlinked from PsActiveProcessHead!`,
-    analystDeduction: 'Cross-referencing windows.pslist against windows.psscan identifies unlinked memory structures indicative of Direct Kernel Object Manipulation (DKOM) hiding malicious processes from Task Manager.',
-    keyArtifact: 'Discrepancy: PID 4812 unlinked from EPROCESS list',
+[*] Anomaly Detected: PID 4812 (svchost.exe) parent PID is cmd.exe (2410), not services.exe (688).`,
+    analystDeduction: 'Discrepancy identified between ActiveProcessLinks (pslist) and unlinked pool allocations (psscan). Rogue svchost.exe spawned by an interactive shell.',
+    keyArtifact: 'Suspicious Process PID 4812 (Parent PID 2410)',
     severity: 'Warning'
   },
   {
     id: 3,
     time: 'T+00:05:15',
-    title: 'Process Hollowing Detection (svchost.exe PID 4812)',
-    category: 'Process Lineage Anomaly',
-    command: 'vol.py -f memdump_win10.raw windows.pstree --pid 4812\nvol.py -f memdump_win10.raw windows.netscan | grep 4812',
-    outputPreview: `Process Tree Ancestry:
-explorer.exe (PID 3100)
-  └── cmd.exe (PID 2410)
-        └── svchost.exe (PID 4812) [ANOMALOUS PARENT]
-
-Network Sockets (PID 4812):
-TCP  10.0.4.15:49821 -> 198.51.100.42:4444  ESTABLISHED  svchost.exe`,
-    analystDeduction: 'Legitimate svchost.exe MUST be parented by services.exe. Here, PID 4812 was spawned by cmd.exe and has established an active outbound beacon connection to an external IP on port 4444.',
-    keyArtifact: 'Parent PID 2410 (cmd.exe) -> svchost.exe + External C2 Socket',
-    severity: 'High'
-  },
-  {
-    id: 4,
-    time: 'T+00:08:50',
-    title: 'Virtual Address Descriptor (VAD) Permission Audit',
-    category: 'Memory Structure Analysis',
-    command: 'vol.py -f memdump_win10.raw windows.vadinfo --pid 4812',
-    outputPreview: `VAD Node: 0x00400000 - 0x00428000
-Protection: PAGE_EXECUTE_READWRITE (RWX)
-Commit Charge: 40 pages
-Memory Tag: VadS
-File Object: NONE (Unbacked private anonymous memory!)
-Control Area: 0x0000000000000000
-[!] CRITICAL VIOLATION: Executable code in unbacked RWX memory page`,
-    analystDeduction: 'Standard PE binaries run with PAGE_EXECUTE_READ or PAGE_READONLY. Finding PAGE_EXECUTE_READWRITE with NO backing disk file proves shellcode or a reflected DLL was injected in RAM.',
-    keyArtifact: 'VAD Region 0x00400000 allocated with PAGE_EXECUTE_READWRITE',
+    title: 'VAD (Virtual Address Descriptor) Tree Inspection',
+    category: 'Memory Injection Detection',
+    command: 'vol.py -f memdump_win10.raw windows.malfind --pid 4812',
+    outputPreview: `Process: svchost.exe Pid: 4812 Address: 0x228e5780000
+VAD Tag: VadS  Protection: PAGE_EXECUTE_READWRITE (0x40)
+HexDump:
+0x228e5780000  4d 5a 90 00 03 00 00 00  04 00 00 00 ff ff 00 00  MZ..............
+0x228e5780010  b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00  ........@.......
+[*] INJECTION CONFIRMED: Embedded PE executable header located inside RWX memory page!`,
+    analystDeduction: 'PAGE_EXECUTE_READWRITE permissions combined with MZ header in unbacked memory indicates reflective DLL injection or process hollowing into svchost.exe.',
+    keyArtifact: 'Extracted Injected PE Payload (Offset: 0x228e5780000)',
     severity: 'Critical'
   },
   {
+    id: 4,
+    time: 'T+00:08:30',
+    title: 'Network Socket & TCP Endpoint Correlation',
+    category: 'C2 Beacon Tracking',
+    command: 'vol.py -f memdump_win10.raw windows.netscan',
+    outputPreview: `Offset          Proto  Local Address          Foreign Address        State        PID   Owner
+0xffffba0a8710  TCPv4  192.168.1.145:49712    198.51.100.42:443      ESTABLISHED  4812  svchost.exe
+0xffffba0a9100  TCPv4  0.0.0.0:135            0.0.0.0:0              LISTENING    920   svchost.exe
+[*] Outbound HTTPS connection beaconing to untrusted external IP every 45 seconds.`,
+    analystDeduction: 'The hollowed svchost.exe process maintains an established TLS tunnel to 198.51.100.42:443. Traffic patterns indicate an active command-and-control beacon.',
+    keyArtifact: 'C2 IP Address: 198.51.100.42:443 (Outbound Established)',
+    severity: 'High'
+  },
+  {
     id: 5,
-    time: 'T+00:12:30',
-    title: 'Shellcode Carving & YARA C2 Signature Extraction',
-    category: 'Payload Extraction',
-    command: 'vol.py -f memdump_win10.raw windows.malfind --pid 4812 --dump\nyara -s rules/cobaltstrike.yar pid.4812.vad.0x00400000.dmp',
-    outputPreview: `0x00400000  4d 5a 90 00 03 00 00 00  04 00 00 00 ff ff 00 00  |MZ..............|
-0x00400010  b8 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00  |........@.......|
-...
-[+] YARA Match: rule CobaltStrike_Beacon_HTTPS
-    $beacon_config = "c2.threat-actor.xyz/api/v2/update"
-    $sleep_mask    = { 48 8b ?? ?? 48 83 c4 ?? c3 }
-    $jitter        = 30%`,
-    analystDeduction: 'Carved memory segment contains a complete Cobalt Strike Reflective DLL with SleepMask evasion and configured HTTPS C2 callback URI.',
-    keyArtifact: 'Carved Binary: Cobalt Strike Beacon Payload (SHA256: 4e9a0211...)',
+    time: 'T+00:12:00',
+    title: 'Injected Executable Memory Dump & YARA Signature',
+    category: 'Malware Extraction & YARA Rule',
+    command: 'vol.py -f memdump_win10.raw windows.dumpfiles --pid 4812 --virtaddr 0x228e5780000\nyara -s rules/trojan_inject.yar file.0x228e5780000.dmp',
+    outputPreview: `[+] Dumped memory range 0x228e5780000 to file.0x228e5780000.dmp (512 KB)
+[+] YARA rule match: CobaltStrike_Beacon_HTTPS
+    0x1a4: $str1: "POST /submit.php?id="
+    0x2c0: $str2: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+    0x5f8: $config: [Encrypted Beacon Profile Block]`,
+    analystDeduction: 'Payload successfully dumped from volatile memory. YARA pattern matching conclusively identifies Cobalt Strike HTTPS malleable beacon payload.',
+    keyArtifact: 'Dumped Executable (file.0x228e5780000.dmp) + Beacon Configuration',
     severity: 'Critical'
   },
   {
@@ -174,31 +166,31 @@ export const DfirTimelineScrubber: React.FC = () => {
   const getSeverityBadge = (sev: string) => {
     switch (sev) {
       case 'Critical':
-        return 'bg-red-500/20 text-red-400 border-red-500/40 animate-pulse';
+        return 'bg-red-50 text-red-800 border-red-200';
       case 'High':
-        return 'bg-orange-500/20 text-orange-400 border-orange-500/40';
+        return 'bg-orange-50 text-orange-800 border-orange-200';
       case 'Warning':
-        return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        return 'bg-amber-50 text-amber-800 border-amber-200';
       default:
-        return 'bg-cyber-blue/20 text-cyber-blue border-cyber-blue/40';
+        return 'bg-forest/[0.08] text-forest border-forest/15';
     }
   };
 
   return (
-    <div className="rounded-2xl bg-[#0c0517] border border-purple-500/30 overflow-hidden shadow-2xl font-sans text-slate-100">
+    <div className="rounded-3xl bg-white border border-navy/10 overflow-hidden shadow-soft font-sans text-navy">
       
       {/* Title & Toolbar */}
-      <div className="bg-[#120722] p-4 sm:p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-beige-50/70 p-5 sm:p-6 border-b border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold uppercase">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-forest/[0.08] text-forest border border-forest/15 font-bold uppercase">
               INTERACTIVE FORENSIC TIMELINE
             </span>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-xs font-mono text-navy/60">
               Volatility 3 Framework
             </span>
           </div>
-          <h3 className="font-display font-bold text-base sm:text-lg text-white">
+          <h3 className="font-editorial font-bold text-lg sm:text-xl text-navy">
             Process Hollowing & In-Memory Code Injection Investigation
           </h3>
         </div>
@@ -208,7 +200,7 @@ export const DfirTimelineScrubber: React.FC = () => {
           <button
             onClick={() => setCurrentPhaseIndex(prev => Math.max(0, prev - 1))}
             disabled={currentPhaseIndex === 0}
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 disabled:opacity-30 border border-white/10 transition-colors"
+            className="p-2 rounded-full bg-white hover:bg-beige-100 text-navy/70 disabled:opacity-30 border border-navy/10 transition-colors"
             title="Previous Phase"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -216,7 +208,7 @@ export const DfirTimelineScrubber: React.FC = () => {
           
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-mono text-xs font-bold transition-all shadow-neon-purple"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest hover:bg-forest-900 text-cream font-sans text-xs font-semibold transition-all shadow-sm"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             <span>{isPlaying ? 'Pause' : 'Auto Play'}</span>
@@ -225,7 +217,7 @@ export const DfirTimelineScrubber: React.FC = () => {
           <button
             onClick={() => setCurrentPhaseIndex(prev => Math.min(DFIR_PHASES.length - 1, prev + 1))}
             disabled={currentPhaseIndex === DFIR_PHASES.length - 1}
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 disabled:opacity-30 border border-white/10 transition-colors"
+            className="p-2 rounded-full bg-white hover:bg-beige-100 text-navy/70 disabled:opacity-30 border border-navy/10 transition-colors"
             title="Next Phase"
           >
             <ChevronRight className="w-4 h-4" />
@@ -236,7 +228,7 @@ export const DfirTimelineScrubber: React.FC = () => {
               setIsPlaying(false);
               setCurrentPhaseIndex(0);
             }}
-            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-colors"
+            className="p-2 rounded-full bg-white hover:bg-beige-100 text-navy/60 hover:text-navy border border-navy/10 transition-colors"
             title="Reset to Phase 1"
           >
             <RotateCcw className="w-4 h-4" />
@@ -245,7 +237,7 @@ export const DfirTimelineScrubber: React.FC = () => {
       </div>
 
       {/* Scrubber Progress Bar */}
-      <div className="px-4 sm:px-6 py-4 bg-black/40 border-b border-white/5">
+      <div className="px-5 sm:px-6 py-4 bg-white border-b border-navy/10">
         <div className="flex items-center justify-between gap-1 sm:gap-2">
           {DFIR_PHASES.map((p, idx) => (
             <button
@@ -254,22 +246,22 @@ export const DfirTimelineScrubber: React.FC = () => {
                 setIsPlaying(false);
                 setCurrentPhaseIndex(idx);
               }}
-              className={`flex-1 flex flex-col items-center gap-1.5 group transition-all text-center`}
+              className="flex-1 flex flex-col items-center gap-1.5 group transition-all text-center"
             >
               <div className={`w-full h-1.5 rounded-full transition-all ${
                 idx === currentPhaseIndex 
-                  ? 'bg-purple-500 shadow-neon-purple' 
+                  ? 'bg-forest shadow-sm' 
                   : idx < currentPhaseIndex 
-                  ? 'bg-emerald-500' 
-                  : 'bg-white/10'
+                  ? 'bg-forest/50' 
+                  : 'bg-navy/10'
               }`} />
               <div className="flex items-center gap-1">
                 <span className={`text-[10px] font-mono font-bold transition-colors ${
-                  idx === currentPhaseIndex ? 'text-purple-300' : 'text-slate-500 group-hover:text-slate-300'
+                  idx === currentPhaseIndex ? 'text-forest font-extrabold' : 'text-navy/50 group-hover:text-navy'
                 }`}>
                   P{p.id}
                 </span>
-                <span className="hidden md:inline text-[9px] font-mono text-slate-600 truncate max-w-[80px]">
+                <span className="hidden md:inline text-[9px] font-mono text-navy/50 truncate max-w-[80px]">
                   {p.time}
                 </span>
               </div>
@@ -279,37 +271,37 @@ export const DfirTimelineScrubber: React.FC = () => {
       </div>
 
       {/* Main Investigation Panel */}
-      <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-cream/40">
         
         {/* Left Column: Volatility CLI Command & Terminal Output (7 cols) */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-purple-400" />
+        <div className="lg:col-span-7 space-y-3">
+          <div className="flex items-center justify-between text-xs font-sans text-navy/70">
+            <span className="flex items-center gap-1.5 font-semibold text-navy">
+              <Terminal className="w-3.5 h-3.5 text-forest" />
               <span>Volatility 3 Forensics Console:</span>
             </span>
             <button
               onClick={handleCopyCommand}
-              className="inline-flex items-center gap-1 text-[11px] font-mono text-purple-400 hover:text-purple-300 transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-forest hover:text-forest-900 transition-colors"
             >
-              {copiedCmd ? <Check className="w-3 h-3 text-cyber-green" /> : <Copy className="w-3 h-3" />}
+              {copiedCmd ? <Check className="w-3 h-3 text-forest" /> : <Copy className="w-3 h-3" />}
               <span>{copiedCmd ? 'Copied' : 'Copy CLI'}</span>
             </button>
           </div>
 
           {/* Interactive Shell Box */}
-          <div className="rounded-xl bg-black/90 border border-purple-500/30 overflow-hidden font-mono text-xs shadow-inner">
-            <div className="bg-white/5 px-3 py-1.5 border-b border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="rounded-2xl bg-navy-950 border border-navy-800 overflow-hidden font-mono text-xs shadow-soft">
+            <div className="bg-navy-900 px-3.5 py-2 border-b border-navy-800 flex items-center justify-between text-[11px] text-slate-400">
               <span>ragav@dfir-workstation:~/investigations/case-021</span>
-              <span>volatility3 v2.5.0</span>
+              <span className="text-forest-300">volatility3 v2.5.0</span>
             </div>
             
-            <div className="p-3.5 space-y-3 overflow-x-auto">
+            <div className="p-4 space-y-3 overflow-x-auto">
               <div>
-                <span className="text-cyber-green">$ </span>
-                <span className="text-white font-bold whitespace-pre">{phase.command}</span>
+                <span className="text-forest-300 font-bold">$ </span>
+                <span className="text-slate-100 font-bold whitespace-pre">{phase.command}</span>
               </div>
-              <pre className="text-slate-300 text-[11px] leading-relaxed whitespace-pre font-mono border-t border-white/5 pt-2">
+              <pre className="text-slate-300 text-[11px] leading-relaxed whitespace-pre font-mono border-t border-navy-800 pt-2.5">
                 {phase.outputPreview}
               </pre>
             </div>
@@ -323,37 +315,37 @@ export const DfirTimelineScrubber: React.FC = () => {
             {/* Phase Tag & Title */}
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${getSeverityBadge(phase.severity)}`}>
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${getSeverityBadge(phase.severity)}`}>
                   {phase.severity} SEVERITY
                 </span>
-                <span className="text-xs font-mono text-cyber-blue font-semibold">
+                <span className="text-xs font-mono text-forest font-semibold">
                   {phase.time}
                 </span>
               </div>
-              <h4 className="font-display font-bold text-lg text-white">
+              <h4 className="font-editorial font-bold text-lg text-navy">
                 {phase.title}
               </h4>
-              <p className="text-xs font-mono text-purple-400 mt-0.5">
-                Discipline: {phase.category}
+              <p className="text-xs font-sans text-navy/60 mt-0.5">
+                Discipline: <strong className="text-navy">{phase.category}</strong>
               </p>
             </div>
 
             {/* Forensic Analyst Deduction */}
-            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block font-bold">
+            <div className="p-4 rounded-2xl bg-white border border-navy/10 space-y-1 shadow-soft-sm">
+              <span className="text-[10px] uppercase tracking-wider text-forest block font-bold">
                 Lead Investigator Finding:
               </span>
-              <p className="text-xs text-slate-200 leading-relaxed font-sans">
+              <p className="text-xs text-navy/80 leading-relaxed font-sans">
                 {phase.analystDeduction}
               </p>
             </div>
 
             {/* Key Artifact Card */}
-            <div className="p-3.5 rounded-xl bg-purple-950/20 border border-purple-500/30 space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-purple-300 block font-bold">
+            <div className="p-4 rounded-2xl bg-forest/[0.06] border border-forest/15 space-y-1 shadow-soft-sm">
+              <span className="text-[10px] uppercase tracking-wider text-forest block font-bold">
                 Extracted Evidence Artifact:
               </span>
-              <p className="text-xs font-mono text-cyber-green font-semibold">
+              <p className="text-xs font-mono text-navy font-semibold">
                 {phase.keyArtifact}
               </p>
             </div>
@@ -361,9 +353,9 @@ export const DfirTimelineScrubber: React.FC = () => {
           </div>
 
           {/* Stepper Footer info */}
-          <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-white/5">
+          <div className="pt-2 flex items-center justify-between text-[11px] font-sans text-navy/50 border-t border-navy/10">
             <span>Phase {phase.id} of {DFIR_PHASES.length}</span>
-            <span>Research: Sri Ragav Surya A</span>
+            <span>Sri Ragav Surya</span>
           </div>
 
         </div>

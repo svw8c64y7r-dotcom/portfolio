@@ -1,17 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Shield, 
   Menu, 
   X, 
-  Download, 
-  Github, 
-  Linkedin, 
-  ChevronRight,
-  Zap
+  ArrowUpRight, 
+  FileText,
+  Search,
+  ShieldCheck
 } from 'lucide-react';
 import { personalData } from '../data/personal';
-import { SocStatusBar } from './SocStatusBar';
-import { useOperatorMode, OperatorMode } from '../context/OperatorModeContext';
 import { useSound } from '../context/SoundContext';
 
 interface NavbarProps {
@@ -21,42 +17,33 @@ interface NavbarProps {
   onOpenOnePager?: () => void;
 }
 
-const operatorModes: { label: string; value: OperatorMode; color: string; activeColor: string }[] = [
-  { label: 'ALL', value: 'all', color: 'text-slate-400 border-white/10 bg-white/5', activeColor: 'text-purple-300 border-purple-500/50 bg-purple-500/15' },
-  { label: 'RED', value: 'red', color: 'text-slate-400 border-white/10 bg-white/5', activeColor: 'text-red-300 border-red-500/50 bg-red-500/15' },
-  { label: 'BLUE', value: 'blue', color: 'text-slate-400 border-white/10 bg-white/5', activeColor: 'text-blue-300 border-blue-500/50 bg-blue-500/15' },
-  { label: 'DFIR', value: 'dfir', color: 'text-slate-400 border-white/10 bg-white/5', activeColor: 'text-cyan-300 border-cyan-500/50 bg-cyan-500/15' },
-];
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal, onOpenCommandPalette, onOpenDossier, onOpenOnePager }) => {
+export const Navbar: React.FC<NavbarProps> = ({ 
+  onOpenResumeModal, 
+  onOpenCommandPalette 
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const { mode, setMode } = useOperatorMode();
-  const { playModeSwitch, playModalOpen, playClick } = useSound();
+  const { playModalOpen, playClick } = useSound();
 
   const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'VAPT Report', href: '#vapt' },
-    { label: 'Blog', href: '#blog' },
-    { label: 'Achievements', href: '#achievements' },
-    { label: 'Certifications', href: '#certifications' },
-    { label: 'Education', href: '#education' },
-    { label: 'Terminal', href: '#terminal' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '#hero', id: 'hero' },
+    { label: 'About', href: '#about', id: 'about' },
+    { label: 'Projects', href: '#projects', id: 'projects' },
+    { label: 'Research', href: '#research', id: 'research' },
+    { label: 'Skills', href: '#skills', id: 'skills' },
+    { label: 'Experience', href: '#experience', id: 'experience' },
+    { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
 
-      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'vapt', 'blog', 'achievements', 'certifications', 'education', 'terminal', 'contact'];
-      const scrollPos = window.scrollY + 120;
+      const sectionIds = ['hero', 'about', 'projects', 'research', 'skills', 'experience', 'contact'];
+      const scrollPos = window.scrollY + 160;
 
-      for (const sectionId of sections) {
+      for (const sectionId of sectionIds) {
         const el = document.getElementById(sectionId);
         if (el) {
           const top = el.offsetTop;
@@ -69,13 +56,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal, onOpenCommand
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleDownloadResume = (e: React.MouseEvent) => {
+  const handleResumeClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    playModalOpen();
+    if (playModalOpen) playModalOpen();
     if (onOpenResumeModal) {
       onOpenResumeModal();
     } else {
@@ -84,245 +71,138 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal, onOpenCommand
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 flex flex-col shadow-xl">
-      {/* Top Real-time Simulated SOC HUD Bar */}
-      <SocStatusBar onOpenCommandPalette={onOpenCommandPalette || (() => {})} />
-
-      {/* Main Glassmorphic Navigation Bar */}
-      <div className={`transition-all duration-300 ${isScrolled ? 'bg-[#110720]/95 backdrop-blur-md border-b border-purple-500/20 shadow-lg shadow-purple-950/40 py-2.5' : 'bg-[#110720]/90 backdrop-blur-md border-b border-white/10 py-3'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            
-            {/* Brand Moniker / Shield */}
-            <a href="#hero" className="flex items-center space-x-3 group shrink-0">
-              <div className="relative w-9 h-9 flex items-center justify-center rounded-xl bg-purple-950/60 border border-purple-500/40 group-hover:border-purple-400 group-hover:shadow-neon-purple transition-all duration-300">
-                <Shield className="w-4 h-4 text-purple-400 transition-transform duration-300 group-hover:scale-110" />
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-cyber-green rounded-full animate-ping opacity-75" />
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-cyber-green rounded-full" />
-              </div>
-              <div>
-                <div className="font-display font-bold text-sm text-white group-hover:text-purple-300 transition-colors flex items-center gap-1">
-                  <span>SRI RAGAV SURYA</span>
-                  <span className="text-purple-400">A</span>
-                </div>
-                <div className="text-[9px] text-slate-400 font-mono tracking-wider flex items-center gap-1">
-                  <span className="inline-block w-1 h-1 rounded-full bg-cyber-green"></span>
-                  <span>CYBERSECURITY PROFESSIONAL</span>
-                </div>
-              </div>
-            </a>
-
-            {/* Desktop Navigation Links (xl+ screens) */}
-            <nav className="hidden xl:flex items-center space-x-1">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${
-                      isActive 
-                        ? 'text-purple-300 bg-purple-500/20 border border-purple-500/40 shadow-sm font-semibold' 
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Laptop Navigation Links (lg to xl screens) */}
-            <nav className="hidden lg:flex xl:hidden items-center space-x-1">
-              {[
-                { label: 'About', href: '#about' },
-                { label: 'Skills', href: '#skills' },
-                { label: 'Experience', href: '#experience' },
-                { label: 'Projects', href: '#projects' },
-                { label: 'VAPT', href: '#vapt' },
-                { label: 'Blog', href: '#blog' },
-                { label: 'Terminal', href: '#terminal' },
-                { label: 'Contact', href: '#contact' },
-              ].map((link) => {
-                const isActive = activeSection === link.href.substring(1);
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className={`px-2 py-1 rounded-md text-xs font-medium transition-all duration-200 ${
-                      isActive 
-                        ? 'text-purple-300 bg-purple-500/20 border border-purple-500/40 shadow-sm font-semibold' 
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-            </nav>
-
-          {/* Action CTAs, Operator Mode & Resume Button */}
-          <div className="hidden lg:flex items-center space-x-2 shrink-0">
-
-            {/* Operator Mode Switcher */}
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-black/30 border border-white/10">
-              {operatorModes.map((m) => (
-                <button
-                  key={m.value}
-                  onClick={() => {
-                    playModeSwitch(m.value);
-                    setMode(m.value);
-                  }}
-                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border transition-all duration-200 ${
-                    mode === m.value ? m.activeColor : m.color + ' hover:text-white'
-                  }`}
-                  title={`Filter: ${m.label} Team`}
-                >
-                  {m.label}
-                </button>
-              ))}
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      <div className={`w-full transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-cream/90 backdrop-blur-md border-b border-navy/10 py-3 shadow-soft' 
+          : 'bg-transparent py-5'
+      }`}>
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
+          
+          {/* Brand Moniker */}
+          <a 
+            href="#hero" 
+            onClick={() => playClick && playClick()}
+            className="flex items-center gap-2.5 group"
+          >
+            <div className="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center font-serif font-bold text-sm shadow-sm transition-transform duration-300 group-hover:scale-105">
+              S
             </div>
+            <div className="flex flex-col">
+              <span className="font-sans font-bold text-sm tracking-tight text-navy group-hover:text-forest transition-colors">
+                Sri Ragav Surya
+              </span>
+              <span className="text-[10px] tracking-wider uppercase text-navy/70 font-semibold">
+                Security Researcher
+              </span>
+            </div>
+          </a>
 
-            {/* Dossier / Quick View Button */}
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full bg-navy/[0.03] border border-navy/[0.06]">
+            {navLinks.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => playClick && playClick()}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-normal transition-all duration-200 ${
+                    isActive
+                      ? 'bg-forest text-cream shadow-sm font-semibold'
+                      : 'text-navy/70 hover:text-navy hover:bg-navy/[0.04]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Right Action: Clean Resume Button & Command Palette */}
+          <div className="hidden sm:flex items-center gap-3">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (playClick) playClick();
+                  onOpenCommandPalette();
+                }}
+                className="p-2 rounded-full text-navy/60 hover:text-navy hover:bg-navy/[0.05] transition-colors"
+                title="Command Menu (Ctrl+K)"
+                aria-label="Open command palette"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+            )}
+
             <button
-              onClick={() => {
-                playModalOpen();
-                onOpenDossier?.();
-              }}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/40 text-amber-300 hover:border-amber-400 hover:bg-amber-500/25 active:scale-95 transition-all duration-200 font-mono"
-              title="Recruiter Quick View"
+              type="button"
+              onClick={handleResumeClick}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-forest bg-forest/[0.08] hover:bg-forest hover:text-cream border border-forest/20 transition-all duration-200 shadow-sm"
             >
-              <Zap className="w-3.5 h-3.5" />
-              <span>Dossier</span>
-            </button>
-
-            <a
-              href={personalData.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-purple-500/40 transition-colors"
-              title="GitHub Profile"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-
-            <a
-              href={personalData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-purple-300 hover:border-purple-500/40 transition-colors"
-              title="LinkedIn Profile"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
-
-            <button
-              onClick={handleDownloadResume}
-              className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-500 hover:to-indigo-500 hover:shadow-neon-purple active:scale-95 transition-all duration-300 shadow-md font-mono"
-            >
-              <Download className="w-3.5 h-3.5" />
+              <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
+              <ArrowUpRight className="w-3 h-3 opacity-70" />
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-2 lg:hidden">
+          {/* Mobile Menu Toggle Button */}
+          <div className="flex sm:hidden items-center gap-2">
             <button
-              onClick={handleDownloadResume}
-              className="flex items-center space-x-1 px-3 py-1.5 rounded text-xs font-semibold bg-purple-600/30 border border-purple-500/50 text-purple-300 sm:hidden"
+              type="button"
+              onClick={handleResumeClick}
+              className="px-3 py-1.5 rounded-full text-xs font-semibold text-forest bg-forest/[0.08] border border-forest/20"
             >
-              <Download className="w-3 h-3" />
-              <span>CV</span>
+              Resume
             </button>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white transition-colors focus:outline-none"
+              className="p-2 rounded-lg text-navy hover:bg-navy/[0.05] transition-colors"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-purple-400" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
       </div>
-    </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#110720]/98 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 animate-in slide-in-from-top-2 duration-200">
-          <div className="space-y-1">
-            {navLinks.map((link) => (
+        <div className="sm:hidden bg-cream/98 backdrop-blur-xl border-b border-navy/10 px-6 py-6 shadow-soft-lg animate-in fade-in slide-in-from-top-2 duration-200">
+          <nav className="flex flex-col gap-1.5">
+            {navLinks.map((item) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-purple-300 hover:bg-white/5 transition-colors"
+                key={item.label}
+                href={item.href}
+                onClick={() => {
+                  if (playClick) playClick();
+                  setMobileMenuOpen(false);
+                }}
+                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  activeSection === item.id
+                    ? 'bg-forest text-cream font-semibold'
+                    : 'text-navy/80 hover:bg-navy/[0.05] hover:text-navy'
+                }`}
               >
-                <span>{link.label}</span>
-                <ChevronRight className="w-4 h-4 text-slate-600" />
+                {item.label}
               </a>
             ))}
-          </div>
-
-          {/* Mobile Operator Mode */}
-          <div className="mt-4 pt-4 border-t border-white/10">
-            <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Operator Mode</div>
-            <div className="flex gap-2">
-              {operatorModes.map((m) => (
-                <button
-                  key={m.value}
-                  onClick={() => setMode(m.value)}
-                  className={`flex-1 py-1.5 rounded text-[11px] font-mono font-bold border transition-all ${
-                    mode === m.value ? m.activeColor : m.color
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-2.5">
-            <button
-              onClick={() => { setMobileMenuOpen(false); onOpenDossier?.(); }}
-              className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/40 text-amber-300 font-mono"
-            >
-              <Zap className="w-4 h-4" />
-              <span>Recruiter Quick View (Dossier)</span>
-            </button>
-
-            <button
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                handleDownloadResume(e);
-              }}
-              className="w-full flex items-center justify-center space-x-2 py-2.5 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-90 transition-colors shadow-neon-purple font-mono"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download Official Resume (PDF)</span>
-            </button>
-
-            <div className="grid grid-cols-2 gap-2 mt-1">
-              <a
-                href={personalData.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-300 hover:text-white"
+            <div className="pt-3 mt-2 border-t border-navy/10 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleResumeClick(e);
+                }}
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest text-cream text-sm font-semibold shadow-sm"
               >
-                <Github className="w-4 h-4 text-purple-400" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={personalData.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-300 hover:text-white"
-              >
-                <Linkedin className="w-4 h-4 text-cyber-blue" />
-                <span>LinkedIn</span>
-              </a>
+                <FileText className="w-4 h-4" />
+                <span>View Full Resume</span>
+              </button>
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

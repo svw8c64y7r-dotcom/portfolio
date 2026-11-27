@@ -176,32 +176,32 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="relative w-full max-w-xl bg-[#110720] border border-white/20 rounded-2xl shadow-2xl overflow-hidden font-sans flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-navy/60 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="relative w-full max-w-xl bg-cream border border-navy/15 rounded-3xl shadow-2xl overflow-hidden font-sans flex flex-col text-navy">
         
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-white/10 bg-white/5">
-          <Search className="w-5 h-5 text-purple-400 shrink-0 mr-3" />
+        <div className="flex items-center px-5 py-4 border-b border-navy/10 bg-white">
+          <Search className="w-5 h-5 text-forest shrink-0 mr-3" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search commands, sections, repos, or shortcuts..."
-            className="w-full bg-transparent border-none outline-none text-white text-sm placeholder-slate-400 font-sans"
+            placeholder="Search commands, sections, projects, or shortcuts..."
+            className="w-full bg-transparent border-none outline-none text-navy text-sm placeholder-navy/40 font-sans"
             autoFocus
           />
           <button 
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white"
+            className="p-1 rounded-lg text-navy/40 hover:text-navy"
           >
-            <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-mono">ESC</kbd>
+            <kbd className="px-2 py-0.5 rounded-full bg-navy/[0.06] text-[10px] font-mono">ESC</kbd>
           </button>
         </div>
 
         {/* Action List */}
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <div className="p-6 text-center text-xs font-mono text-slate-400">
+            <div className="p-6 text-center text-xs font-sans text-navy/50">
               No matching actions or navigation targets found for &quot;{query}&quot;.
             </div>
           ) : (
@@ -209,35 +209,35 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               <button
                 key={item.id}
                 onClick={item.perform}
-                className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-white/10 transition-colors text-left group"
+                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-white transition-colors text-left group"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="p-2 rounded-lg bg-black/40 border border-white/10 group-hover:border-purple-500/40 transition-colors">
+                  <div className="p-2 rounded-xl bg-forest/[0.08] text-forest group-hover:scale-105 transition-transform">
                     {item.icon}
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-white group-hover:text-purple-300 transition-colors">
+                    <div className="text-sm font-semibold text-navy group-hover:text-forest transition-colors">
                       {item.title}
                     </div>
-                    <div className="text-xs text-slate-400 font-mono">
+                    <div className="text-xs text-navy/55 font-sans">
                       {item.subtitle}
                     </div>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-purple-400 transition-colors" />
+                <ArrowRight className="w-4 h-4 text-navy/30 group-hover:text-forest group-hover:translate-x-1 transition-all" />
               </button>
             ))
           )}
         </div>
 
         {/* Footer shortcuts helper */}
-        <div className="px-4 py-2.5 bg-black/50 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="px-5 py-2.5 bg-beige-50 border-t border-navy/10 flex items-center justify-between text-[11px] font-sans text-navy/60">
           <span>Navigate with mouse or keyboard</span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 font-mono">
             <span>Toggle:</span>
-            <kbd className="px-1 py-0.5 rounded bg-white/10 text-[10px]">Ctrl</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-white border border-navy/10 text-[10px]">Ctrl</kbd>
             <span>+</span>
-            <kbd className="px-1 py-0.5 rounded bg-white/10 text-[10px]">K</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-white border border-navy/10 text-[10px]">K</kbd>
           </div>
         </div>
 
