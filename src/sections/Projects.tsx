@@ -184,22 +184,22 @@ export const Projects: React.FC = () => {
   const selectedMeta = selectedProject ? CASE_STUDY_META[selectedProject.id] : undefined;
 
   return (
-    <section id="projects" className="py-20 lg:py-24 bg-cream border-t border-navy/10">
+    <section id="projects" className="py-14 lg:py-16 bg-cream border-t border-navy/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-12 max-w-2xl">
-          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+        <div className="mb-8 max-w-2xl">
+          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
             Selected Works
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
             Featured Projects & Case Studies
           </h2>
-          <p className="font-sans text-base text-navy/75 mt-3">
-            Four core security engineering, threat modeling, penetration testing, and forensic projects. Click any card to inspect the full technical case study, architecture, and verified outcomes.
+          <p className="font-sans text-sm sm:text-base text-navy/75 mt-2">
+            Click any project to open the full technical case study, architecture workflow, and verified outcomes.
           </p>
         </div>
 
         {/* 2x2 Consistent Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {featuredProjects.map((project, index) => {
             const imgSrc = PROJECT_IMAGES[project.id] || '/projects/project-1.png';
 
@@ -212,7 +212,7 @@ export const Projects: React.FC = () => {
                   {/* Screenshot / Preview */}
                   <div
                     onClick={() => handleOpenModal(project)}
-                    className="relative aspect-[16/10] overflow-hidden bg-beige-100 cursor-pointer border-b border-navy/10"
+                    className="relative aspect-[16/9] overflow-hidden bg-beige-100 cursor-pointer border-b border-navy/10"
                   >
                     <img
                       src={imgSrc}
@@ -220,43 +220,29 @@ export const Projects: React.FC = () => {
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
-                    <span className="absolute top-4 left-4 text-[11px] font-semibold text-navy bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-navy/10 shadow-sm">
-                      Project 0{index + 1} • {project.category}
-                    </span>
-                    <span className="absolute top-4 right-4 text-[11px] font-mono text-forest bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-navy/10 shadow-sm">
-                      {project.year}
+                    <span className="absolute top-3 left-3 text-[11px] font-semibold text-navy bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-navy/10 shadow-sm">
+                      0{index + 1} • {project.category}
                     </span>
                   </div>
 
                   {/* Body */}
-                  <div className="p-7">
+                  <div className="p-6">
                     <h3
                       onClick={() => handleOpenModal(project)}
-                      className="font-editorial text-2xl font-bold text-navy group-hover:text-forest transition-colors cursor-pointer mb-2.5 leading-snug"
+                      className="font-editorial text-xl sm:text-2xl font-bold text-navy group-hover:text-forest transition-colors cursor-pointer mb-2 leading-snug"
                     >
                       {project.title}
                     </h3>
 
-                    <p className="font-sans text-sm text-navy/80 leading-relaxed mb-4 line-clamp-3">
+                    <p className="font-sans text-sm text-navy/80 leading-relaxed mb-4 line-clamp-2">
                       {project.description}
                     </p>
 
-                    {project.highlights && (
-                      <ul className="space-y-1.5 mb-5">
-                        {project.highlights.slice(0, 3).map((hl) => (
-                          <li key={hl} className="flex items-center gap-2 text-xs text-navy/80">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-forest shrink-0" />
-                            <span>{hl}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-navy/[0.07]">
+                    <div className="flex flex-wrap gap-1.5">
                       {project.technologies.slice(0, 5).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-lg bg-cream border border-navy/10 text-xs font-mono text-navy/85"
+                          className="px-2.5 py-0.5 rounded-lg bg-cream border border-navy/10 text-xs font-mono text-navy/85"
                         >
                           {tech}
                         </span>
@@ -266,7 +252,7 @@ export const Projects: React.FC = () => {
                 </div>
 
                 {/* Actions */}
-                <div className="px-7 pb-7 pt-4 border-t border-navy/[0.07] flex items-center justify-between gap-3">
+                <div className="px-6 pb-6 pt-3 border-t border-navy/[0.07] flex items-center justify-between gap-3">
                   {project.githubUrl ? (
                     <a
                       href={project.githubUrl}

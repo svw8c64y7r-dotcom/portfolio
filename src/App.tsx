@@ -7,8 +7,6 @@ import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
 import { Labs } from './sections/Labs';
 import { Achievements } from './sections/Achievements';
-import { Education } from './sections/Education';
-import { Certifications } from './sections/Certifications';
 import { Research } from './sections/Research';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
@@ -79,8 +77,6 @@ export const App: React.FC = () => {
             <Projects />
             <Labs />
             <Achievements />
-            <Education />
-            <Certifications />
             <Research />
             <Contact onOpenResumeModal={() => setIsResumeModalOpen(true)} />
           </main>

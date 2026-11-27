@@ -71,17 +71,17 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-24 bg-cream border-t border-navy/10">
+    <section id="contact" className="py-14 lg:py-16 bg-cream border-t border-navy/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="max-w-3xl mb-12">
-          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+        <div className="max-w-2xl mb-8">
+          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
             Contact & Professional Links
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
             Connect & Collaborate
           </h2>
-          <p className="font-sans text-base text-navy/80 mt-3 leading-relaxed">
-            Whether you are a recruiter hiring for Cybersecurity Engineer, VAPT, SOC, or DFIR roles, a fellow security researcher, or an organization seeking thorough application security testing, I welcome the opportunity to connect and discuss how I can contribute to your security posture.
+          <p className="font-sans text-sm sm:text-base text-navy/80 mt-2 leading-relaxed">
+            Open to Cybersecurity Engineer, VAPT, SOC, and DFIR roles. Recruiters, security professionals, and organizations are welcome to reach out below.
           </p>
         </div>
 

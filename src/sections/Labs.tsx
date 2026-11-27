@@ -98,22 +98,19 @@ export const Labs: React.FC = () => {
   const ActiveIcon = activeLab.icon;
 
   return (
-    <section id="labs" className="py-20 lg:py-24 bg-cream border-t border-navy/10">
+    <section id="labs" className="py-14 lg:py-16 bg-cream border-t border-navy/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-10 max-w-2xl">
-          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+        <div className="mb-7 max-w-2xl">
+          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
             Practical Training
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
             Hands-On Cybersecurity Labs
           </h2>
-          <p className="font-sans text-base text-navy/75 mt-3">
-            Completed practical laboratory exercises demonstrating offensive testing, packet inspection, forensic evidence recovery, and SIEM triage.
-          </p>
         </div>
 
         {/* Domain Selector Tabs */}
-        <div className="flex flex-wrap gap-2.5 mb-8">
+        <div className="flex flex-wrap gap-2 mb-6">
           {LAB_MODULES.map((lab) => {
             const Icon = lab.icon;
             const isActive = lab.id === activeLabId;

@@ -38,21 +38,18 @@ export const Research: React.FC = () => {
   };
 
   return (
-    <section id="research" className="py-24 bg-cream border-t border-navy/10 relative">
+    <section id="research" className="py-14 lg:py-16 bg-cream border-t border-navy/10 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
 
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
               <span>Security Research & Articles</span>
             </div>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-bold text-navy tracking-tight">
-              Publications & Technical Write-Ups
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+              Research & Technical Write-Ups
             </h2>
-            <p className="font-sans text-base sm:text-lg text-navy/70 mt-3 max-w-2xl">
-              In-depth research notes on OWASP vulnerabilities, memory forensics investigations, network protocols, and CTF exploitation.
-            </p>
           </div>
 
           <button

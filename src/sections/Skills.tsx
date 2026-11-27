@@ -11,7 +11,7 @@ import {
 
 interface SkillItem {
   name: string;
-  level: 'Practical' | 'Theoretical / Study';
+  level: 'Practical' | 'Study';
 }
 
 interface SkillCategory {
@@ -26,12 +26,11 @@ export const Skills: React.FC = () => {
     {
       title: 'Offensive Security',
       icon: ShieldAlert,
-      explanation:
-        'Applied during manual grey-box and black-box assessments to enumerate endpoints, validate OWASP Top 10 weaknesses, and document reproducible Proof of Concepts.',
+      explanation: 'Manual grey/black-box VAPT, endpoint enumeration, and OWASP Top 10 PoC verification.',
       items: [
         { name: 'VAPT', level: 'Practical' },
         { name: 'OWASP Top 10', level: 'Practical' },
-        { name: 'Web Application Security', level: 'Practical' },
+        { name: 'Web App Security', level: 'Practical' },
         { name: 'Network Scanning', level: 'Practical' },
         { name: 'Reconnaissance', level: 'Practical' },
         { name: 'Vulnerability Analysis', level: 'Practical' },
@@ -40,21 +39,19 @@ export const Skills: React.FC = () => {
     {
       title: 'Defensive Security',
       icon: ShieldCheck,
-      explanation:
-        'Practiced in security monitoring labs focused on endpoint log ingestion, alert correlation, and inspecting anomalous traffic flows.',
+      explanation: 'Endpoint log ingestion, SIEM alert correlation, and network traffic inspection.',
       items: [
         { name: 'SOC Fundamentals', level: 'Practical' },
         { name: 'SIEM Monitoring', level: 'Practical' },
         { name: 'Log Analysis', level: 'Practical' },
-        { name: 'Network Traffic Analysis', level: 'Practical' },
+        { name: 'Traffic Analysis', level: 'Practical' },
         { name: 'Security Monitoring', level: 'Practical' },
       ],
     },
     {
       title: 'Digital Forensics',
       icon: HardDrive,
-      explanation:
-        'Applied in academic and lab investigations to examine volatile RAM images, recover filesystem artifacts, and preserve chain-of-custody evidence.',
+      explanation: 'Volatile RAM inspection, disk artifact recovery, and chain-of-custody investigation.',
       items: [
         { name: 'Memory Forensics', level: 'Practical' },
         { name: 'Disk Forensics', level: 'Practical' },
@@ -66,8 +63,7 @@ export const Skills: React.FC = () => {
     {
       title: 'Programming',
       icon: Code2,
-      explanation:
-        'Used to build custom vulnerability scanners, threat-modeling APIs, database-backed web services, and command-line security utilities.',
+      explanation: 'Building security scanners, threat-modeling APIs, and database-backed services.',
       items: [
         { name: 'Python', level: 'Practical' },
         { name: 'JavaScript', level: 'Practical' },
@@ -79,8 +75,7 @@ export const Skills: React.FC = () => {
     {
       title: 'Automation',
       icon: Bot,
-      explanation:
-        'Leveraged to automate recursive URL discovery, payload delivery, REST API checks, and headless browser validation workflows.',
+      explanation: 'Automating recursive crawling, payload delivery, API checks, and headless testing.',
       items: [
         { name: 'Playwright', level: 'Practical' },
         { name: 'Python Automation', level: 'Practical' },
@@ -91,22 +86,20 @@ export const Skills: React.FC = () => {
     {
       title: 'GRC',
       icon: FileCheck2,
-      explanation:
-        'Studied across postgraduate coursework to align technical risk ratings, security policies, and data protection controls with regulatory standards.',
+      explanation: 'Aligning risk assessments, security policies, and data controls with compliance standards.',
       items: [
-        { name: 'ISO 27001', level: 'Theoretical / Study' },
-        { name: 'GDPR', level: 'Theoretical / Study' },
-        { name: 'CCPA', level: 'Theoretical / Study' },
+        { name: 'ISO 27001', level: 'Study' },
+        { name: 'GDPR', level: 'Study' },
+        { name: 'CCPA', level: 'Study' },
         { name: 'Risk Assessment', level: 'Practical' },
-        { name: 'Security Policies', level: 'Theoretical / Study' },
-        { name: 'Compliance Fundamentals', level: 'Theoretical / Study' },
+        { name: 'Security Policies', level: 'Study' },
+        { name: 'Compliance Fundamentals', level: 'Study' },
       ],
     },
     {
       title: 'Tools',
       icon: Wrench,
-      explanation:
-        'Core security, reconnaissance, SIEM, and forensic toolsets used across assessments, competitive CTFs, and laboratory exercises.',
+      explanation: 'Core offensive, network, SIEM, and forensic toolsets used in assessments and labs.',
       items: [
         { name: 'Burp Suite', level: 'Practical' },
         { name: 'Nmap', level: 'Practical' },
@@ -122,68 +115,57 @@ export const Skills: React.FC = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 lg:py-24 bg-cream border-t border-navy/10">
+    <section id="skills" className="py-14 lg:py-16 bg-cream border-t border-navy/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
               Skill Matrix
             </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
+            <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Technical Skills & Tooling
             </h2>
-            <p className="font-sans text-base text-navy/75 mt-3">
-              Organized by domain with practical context, distinguishing hands-on implementation from academic/framework study.
-            </p>
           </div>
 
-          {/* Legend */}
-          <div className="flex flex-wrap items-center gap-3 text-xs bg-white px-4 py-2.5 rounded-full border border-navy/10 shadow-soft-sm self-start md:self-end">
+          <div className="flex items-center gap-3 text-xs bg-white px-3.5 py-2 rounded-full border border-navy/10 shadow-soft-sm self-start md:self-end">
             <span className="inline-flex items-center gap-1.5 text-navy font-medium">
               <span className="w-2 h-2 rounded-full bg-forest" />
-              Practical Experience
+              Practical
             </span>
             <span className="text-navy/30">|</span>
             <span className="inline-flex items-center gap-1.5 text-muted font-medium">
               <span className="w-2 h-2 rounded-full bg-lime-accent" />
-              Theoretical / Study
+              Study / Theoretical
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {categories.map((group) => {
             const Icon = group.icon;
             return (
               <div
                 key={group.title}
-                className="p-7 rounded-3xl bg-white border border-navy/10 shadow-soft hover:shadow-card-hover hover:border-forest/30 transition-all duration-300 flex flex-col justify-between"
+                className="p-6 rounded-3xl bg-white border border-navy/10 shadow-soft hover:border-forest/30 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-forest/[0.08] text-forest flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <div className="w-9 h-9 rounded-xl bg-forest/[0.08] text-forest flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="font-editorial text-xl font-bold text-navy leading-snug">
-                      {group.title}
-                    </h3>
+                    <h3 className="font-editorial text-lg font-bold text-navy">{group.title}</h3>
                   </div>
 
-                  <p className="font-sans text-xs sm:text-sm text-navy/75 leading-relaxed mb-5">
+                  <p className="font-sans text-xs text-navy/75 leading-relaxed mb-4">
                     {group.explanation}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-navy/[0.07]">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-navy/[0.07]">
                   {group.items.map((skill) => (
                     <span
                       key={skill.name}
-                      title={skill.level}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium ${
-                        skill.level === 'Practical'
-                          ? 'bg-cream border-navy/10 text-navy/90'
-                          : 'bg-beige-50 border-navy/10 text-navy/70'
-                      }`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream border border-navy/10 text-xs font-medium text-navy/85"
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
