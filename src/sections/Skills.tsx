@@ -1,84 +1,158 @@
 import React from 'react';
 import {
   ShieldAlert,
-  GlobeLock,
+  ShieldCheck,
+  HardDrive,
   Code2,
   Bot,
-  HardDrive,
-  Activity,
   FileCheck2,
+  Wrench,
 } from 'lucide-react';
 
+interface SkillItem {
+  name: string;
+  level: 'Practical' | 'Theoretical / Study';
+}
+
+interface SkillCategory {
+  title: string;
+  icon: React.ElementType;
+  explanation: string;
+  items: SkillItem[];
+}
+
 export const Skills: React.FC = () => {
-  const skillCategories = [
+  const categories: SkillCategory[] = [
     {
-      title: 'Offensive Security & VAPT',
+      title: 'Offensive Security',
       icon: ShieldAlert,
-      application:
-        'Applied during manual grey-box and black-box engagements to enumerate attack surfaces, chain business logic weaknesses, and score findings using CVSS 3.1.',
-      items: ['VAPT Methodology', 'Burp Suite', 'Nmap', 'Metasploit', 'Gobuster / Dirb', 'CVSS 3.1 Risk Rating'],
+      explanation:
+        'Applied during manual grey-box and black-box assessments to enumerate endpoints, validate OWASP Top 10 weaknesses, and document reproducible Proof of Concepts.',
+      items: [
+        { name: 'VAPT', level: 'Practical' },
+        { name: 'OWASP Top 10', level: 'Practical' },
+        { name: 'Web Application Security', level: 'Practical' },
+        { name: 'Network Scanning', level: 'Practical' },
+        { name: 'Reconnaissance', level: 'Practical' },
+        { name: 'Vulnerability Analysis', level: 'Practical' },
+      ],
     },
     {
-      title: 'Web Application Security',
-      icon: GlobeLock,
-      application:
-        'Used to test REST APIs and web platforms against OWASP Top 10 attack vectors, isolate injection sinks, and validate broken object-level authorization boundaries.',
-      items: ['OWASP Top 10', 'SQL Injection', 'Cross-Site Scripting (XSS)', 'BOLA / IDOR', 'Authentication Testing', 'HTTP Header Auditing'],
+      title: 'Defensive Security',
+      icon: ShieldCheck,
+      explanation:
+        'Practiced in security monitoring labs focused on endpoint log ingestion, alert correlation, and inspecting anomalous traffic flows.',
+      items: [
+        { name: 'SOC Fundamentals', level: 'Practical' },
+        { name: 'SIEM Monitoring', level: 'Practical' },
+        { name: 'Log Analysis', level: 'Practical' },
+        { name: 'Network Traffic Analysis', level: 'Practical' },
+        { name: 'Security Monitoring', level: 'Practical' },
+      ],
     },
     {
-      title: 'Programming & Scripting',
-      icon: Code2,
-      application:
-        'Leveraged to build custom vulnerability scanners, graph-based threat modeling APIs, and secure full-stack backend services with role-based access controls.',
-      items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Bash', 'SQL', 'Spring Framework', 'REST APIs'],
-    },
-    {
-      title: 'Automation Testing',
-      icon: Bot,
-      application:
-        'Applied to automate recursive URL discovery, payload delivery, headless browser workflows, and repeatable security regression checks.',
-      items: ['Playwright', 'Python Automation', 'Browser Automation', 'Automated Security Testing'],
-    },
-    {
-      title: 'Digital Forensics & Incident Response',
+      title: 'Digital Forensics',
       icon: HardDrive,
-      application:
-        'Used in forensic triage to inspect volatile RAM dumps for rogue processes, recover deleted filesystem artifacts, and correlate Windows Event Logs.',
-      items: ['Memory Forensics', 'Volatility 3', 'Autopsy', 'FTK Imager', 'Windows Event Logs (.evtx)', 'PCAP Analysis'],
+      explanation:
+        'Applied in academic and lab investigations to examine volatile RAM images, recover filesystem artifacts, and preserve chain-of-custody evidence.',
+      items: [
+        { name: 'Memory Forensics', level: 'Practical' },
+        { name: 'Disk Forensics', level: 'Practical' },
+        { name: 'Network Forensics', level: 'Practical' },
+        { name: 'Evidence Analysis', level: 'Practical' },
+        { name: 'Incident Investigation', level: 'Practical' },
+      ],
     },
     {
-      title: 'Networking & Security Operations',
-      icon: Activity,
-      application:
-        'Applied to monitor Windows and Linux endpoints, correlate suspicious telemetry in SIEM dashboards, and inspect packet captures for C2 anomalies.',
-      items: ['SOC Monitoring', 'Wazuh SIEM / XDR', 'Wireshark', 'Sysmon & Auditd', 'Network Security', 'MITRE ATT&CK Mapping'],
+      title: 'Programming',
+      icon: Code2,
+      explanation:
+        'Used to build custom vulnerability scanners, threat-modeling APIs, database-backed web services, and command-line security utilities.',
+      items: [
+        { name: 'Python', level: 'Practical' },
+        { name: 'JavaScript', level: 'Practical' },
+        { name: 'TypeScript', level: 'Practical' },
+        { name: 'SQL', level: 'Practical' },
+        { name: 'Bash', level: 'Practical' },
+      ],
     },
     {
-      title: 'Governance, Risk & Compliance',
+      title: 'Automation',
+      icon: Bot,
+      explanation:
+        'Leveraged to automate recursive URL discovery, payload delivery, REST API checks, and headless browser validation workflows.',
+      items: [
+        { name: 'Playwright', level: 'Practical' },
+        { name: 'Python Automation', level: 'Practical' },
+        { name: 'API Testing', level: 'Practical' },
+        { name: 'Automated Security Testing', level: 'Practical' },
+      ],
+    },
+    {
+      title: 'GRC',
       icon: FileCheck2,
-      application:
-        'Used to align technical assessment deliverables, remediation priorities, and security policies with recognized governance and regulatory standards.',
-      items: ['GRC', 'ISO/IEC 27001', 'GDPR', 'CCPA', 'Risk Assessment', 'Security Policies'],
+      explanation:
+        'Studied across postgraduate coursework to align technical risk ratings, security policies, and data protection controls with regulatory standards.',
+      items: [
+        { name: 'ISO 27001', level: 'Theoretical / Study' },
+        { name: 'GDPR', level: 'Theoretical / Study' },
+        { name: 'CCPA', level: 'Theoretical / Study' },
+        { name: 'Risk Assessment', level: 'Practical' },
+        { name: 'Security Policies', level: 'Theoretical / Study' },
+        { name: 'Compliance Fundamentals', level: 'Theoretical / Study' },
+      ],
+    },
+    {
+      title: 'Tools',
+      icon: Wrench,
+      explanation:
+        'Core security, reconnaissance, SIEM, and forensic toolsets used across assessments, competitive CTFs, and laboratory exercises.',
+      items: [
+        { name: 'Burp Suite', level: 'Practical' },
+        { name: 'Nmap', level: 'Practical' },
+        { name: 'Wireshark', level: 'Practical' },
+        { name: 'Metasploit', level: 'Practical' },
+        { name: 'Volatility 3', level: 'Practical' },
+        { name: 'Autopsy', level: 'Practical' },
+        { name: 'Zeek', level: 'Practical' },
+        { name: 'Wazuh', level: 'Practical' },
+        { name: 'Kali Linux', level: 'Practical' },
+      ],
     },
   ];
 
   return (
     <section id="skills" className="py-20 lg:py-24 bg-cream border-t border-navy/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-12 max-w-2xl">
-          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
-            Technical Capabilities
-          </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
-            Skills & Practical Application
-          </h2>
-          <p className="font-sans text-base text-navy/75 mt-3">
-            Core security, engineering, and forensic capabilities grouped by how they are applied across assessments, labs, and tooling.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
+              Skill Matrix
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
+              Technical Skills & Tooling
+            </h2>
+            <p className="font-sans text-base text-navy/75 mt-3">
+              Organized by domain with practical context, distinguishing hands-on implementation from academic/framework study.
+            </p>
+          </div>
+
+          {/* Legend */}
+          <div className="flex flex-wrap items-center gap-3 text-xs bg-white px-4 py-2.5 rounded-full border border-navy/10 shadow-soft-sm self-start md:self-end">
+            <span className="inline-flex items-center gap-1.5 text-navy font-medium">
+              <span className="w-2 h-2 rounded-full bg-forest" />
+              Practical Experience
+            </span>
+            <span className="text-navy/30">|</span>
+            <span className="inline-flex items-center gap-1.5 text-muted font-medium">
+              <span className="w-2 h-2 rounded-full bg-lime-accent" />
+              Theoretical / Study
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((group) => {
+          {categories.map((group) => {
             const Icon = group.icon;
             return (
               <div
@@ -96,17 +170,27 @@ export const Skills: React.FC = () => {
                   </div>
 
                   <p className="font-sans text-xs sm:text-sm text-navy/75 leading-relaxed mb-5">
-                    {group.application}
+                    {group.explanation}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5 pt-4 border-t border-navy/[0.07]">
                   {group.items.map((skill) => (
                     <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-lg bg-cream border border-navy/10 text-xs font-medium text-navy/85"
+                      key={skill.name}
+                      title={skill.level}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium ${
+                        skill.level === 'Practical'
+                          ? 'bg-cream border-navy/10 text-navy/90'
+                          : 'bg-beige-50 border-navy/10 text-navy/70'
+                      }`}
                     >
-                      {skill}
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          skill.level === 'Practical' ? 'bg-forest' : 'bg-lime-accent'
+                        }`}
+                      />
+                      <span>{skill.name}</span>
                     </span>
                   ))}
                 </div>

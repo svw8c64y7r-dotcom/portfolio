@@ -6,18 +6,17 @@ import { useSound } from '../context/SoundContext';
 export const Hero: React.FC = () => {
   const { playClick } = useSound();
 
-  const coreAreas = [
-    'Vulnerability Assessment',
-    'Penetration Testing',
-    'Python Automation',
-    'Digital Forensics',
-    'Security Research',
+  const verifiedHighlights = [
+    { label: 'Academic Qualification', value: 'M.Sc. InfoSec & DFIR', sub: '8.3 CGPA • Karunya Institute' },
+    { label: 'CTF Standing', value: '4th Place & Top 50', sub: 'International & DEFCON CTF' },
+    { label: 'Industry Experience', value: 'Pitowings', sub: 'Cyber Security Engineer (2025)' },
+    { label: 'Case Studies', value: '4 Core Projects', sub: 'Scanner, CyberTwin, VAPT, SOC/DFIR' },
   ];
 
   return (
     <section
       id="home"
-      className="relative min-h-[90vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 bg-cream overflow-hidden"
+      className="relative min-h-[92vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 bg-cream overflow-hidden"
     >
       {/* Subtle organic editorial backdrop */}
       <div className="absolute top-0 right-0 w-[520px] h-[520px] bg-forest/[0.04] rounded-full blur-3xl pointer-events-none -translate-y-1/3 translate-x-1/3" />
@@ -30,7 +29,7 @@ export const Hero: React.FC = () => {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/[0.08] border border-forest/15 mb-6">
               <span className="w-2 h-2 rounded-full bg-lime-accent" />
               <span className="text-xs font-semibold tracking-wide text-forest uppercase">
-                Available for Security Engineering, VAPT & DFIR Roles
+                Cybersecurity Portfolio • VAPT & Research
               </span>
             </div>
 
@@ -39,24 +38,12 @@ export const Hero: React.FC = () => {
             </h1>
 
             <h2 className="font-sans text-lg sm:text-xl lg:text-2xl font-semibold text-forest mb-6 tracking-tight">
-              Cybersecurity Engineer | VAPT, Security Automation & Digital Forensics
+              Cybersecurity Engineer | VAPT | Security Research | Python Automation
             </h2>
 
-            <p className="font-sans text-base sm:text-lg text-navy/85 leading-relaxed max-w-2xl mb-7">
-              I am a cybersecurity engineer and M.Sc. Information Security & Digital Forensics researcher focused on securing modern web applications and infrastructure. With industry experience conducting manual penetration testing at Pitowings and building Python-based security automation tools, I bridge offensive vulnerability discovery with practical remediation. My work spans OWASP Top 10 assessments, volatile memory forensics, and defensive telemetry analysis to help teams ship resilient systems.
+            <p className="font-sans text-base sm:text-lg text-navy/85 leading-relaxed max-w-2xl mb-8">
+              I am pursuing an M.Sc. in Information Security and Digital Forensics after completing my B.Sc. in the same discipline at Karunya Institute of Technology and Science. My work focuses on identifying and mitigating security vulnerabilities through hands-on penetration testing and vulnerability assessment, building Python-based security tools and Playwright automation workflows, and investigating digital threats across digital forensics, security operations, and threat analysis.
             </p>
-
-            {/* Core Areas */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              {coreAreas.map((area) => (
-                <span
-                  key={area}
-                  className="px-3 py-1 rounded-full bg-white border border-navy/10 text-xs font-medium text-navy/85 shadow-soft-sm"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
 
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 mb-8 w-full sm:w-auto">
@@ -65,7 +52,7 @@ export const Hero: React.FC = () => {
                 onClick={() => playClick && playClick()}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-forest text-cream font-medium text-sm tracking-wide hover:bg-forest-900 transition-all duration-200 shadow-soft-lg hover:shadow-card-hover group"
               >
-                <span>View Projects</span>
+                <span>Explore My Projects</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </a>
 
@@ -95,16 +82,6 @@ export const Hero: React.FC = () => {
                 Profiles
               </span>
               <a
-                href={personalData.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => playClick && playClick()}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-navy/80 hover:text-forest transition-colors"
-              >
-                <Github className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
-              <a
                 href={personalData.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -113,6 +90,16 @@ export const Hero: React.FC = () => {
               >
                 <Linkedin className="w-4 h-4" />
                 <span>LinkedIn</span>
+              </a>
+              <a
+                href={personalData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playClick && playClick()}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-navy/80 hover:text-forest transition-colors"
+              >
+                <Github className="w-4 h-4" />
+                <span>GitHub</span>
               </a>
             </div>
           </div>
@@ -133,7 +120,7 @@ export const Hero: React.FC = () => {
                   <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-white/70 shadow-sm flex items-center justify-between">
                     <div>
                       <p className="text-xs font-semibold text-navy">M.Sc. InfoSec & Digital Forensics</p>
-                      <p className="text-[11px] text-muted mt-0.5">4th Place International CTF • DEFCON Top 50</p>
+                      <p className="text-[11px] text-muted mt-0.5">Coimbatore, India • Open to Roles</p>
                     </div>
                     <span className="w-2.5 h-2.5 rounded-full bg-lime-accent shrink-0" />
                   </div>
@@ -141,6 +128,22 @@ export const Hero: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Verified Statistics / Highlights Strip */}
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {verifiedHighlights.map((stat) => (
+            <div
+              key={stat.label}
+              className="p-5 rounded-2xl bg-white border border-navy/10 shadow-soft-sm"
+            >
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-forest block mb-1">
+                {stat.label}
+              </span>
+              <div className="font-editorial text-xl font-bold text-navy">{stat.value}</div>
+              <div className="text-xs text-muted mt-0.5">{stat.sub}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -5,7 +5,11 @@ import { About } from './sections/About';
 import { Skills } from './sections/Skills';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
+import { Labs } from './sections/Labs';
 import { Achievements } from './sections/Achievements';
+import { Education } from './sections/Education';
+import { Certifications } from './sections/Certifications';
+import { Research } from './sections/Research';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
@@ -63,17 +67,21 @@ export const App: React.FC = () => {
             aria-valuemax={100}
           />
 
-          {/* Minimal Navigation Bar */}
+          {/* Clean Navigation Bar */}
           <Navbar onOpenResumeModal={() => setIsResumeModalOpen(true)} />
 
-          {/* Main Content Area — 7 Core Sections */}
+          {/* Main Content Area */}
           <main className="flex-1">
             <Hero />
             <About />
             <Skills />
             <Experience />
             <Projects />
+            <Labs />
             <Achievements />
+            <Education />
+            <Certifications />
+            <Research />
             <Contact onOpenResumeModal={() => setIsResumeModalOpen(true)} />
           </main>
 

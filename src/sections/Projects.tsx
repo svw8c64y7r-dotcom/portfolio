@@ -8,8 +8,10 @@ import {
   Layers,
   Target,
   AlertTriangle,
+  FileWarning,
 } from 'lucide-react';
 import { projectsData } from '../data/projects';
+import { vaptAssessmentData } from '../data/vaptReports';
 import { Project } from '../types';
 import { useSound } from '../context/SoundContext';
 
@@ -17,6 +19,7 @@ interface CaseStudyMeta {
   objective: string;
   challenges: string;
   architecture: string[];
+  sections?: { title: string; detail: string }[];
 }
 
 const FEATURED_PROJECT_IDS = [
@@ -36,54 +39,90 @@ const PROJECT_IMAGES: Record<string, string> = {
 const CASE_STUDY_META: Record<string, CaseStudyMeta> = {
   'web-vulnerability-scanner': {
     objective:
-      'Automate preliminary web attack-surface enumeration and common injection checks with strict crawl-depth and domain-scoping controls so testers can focus on complex business logic flaws.',
+      'Automate URL surface discovery, HTTP header auditing, and common web vulnerability checks (SQL Injection, Reflected XSS, Open Redirect, and Directory Traversal) with configurable crawl depth.',
     challenges:
-      'Preventing unbounded recursive crawling and noisy false positives across dynamic parameters, addressed via configurable depth limits, domain-scope filtering, and signature-verified response analysis.',
+      'Preventing runaway recursive crawling and noisy false positives across dynamic parameters, addressed via depth-limited breadth-first traversal, domain-scoping safety controls, and signature-matched response inspection.',
     architecture: [
       'CLI / Argparse Configuration',
-      'Depth-Limited Recursive Crawler',
-      'Injection Vector Pipeline (SQLi, XSS, Open Redirect, Traversal)',
-      'HTTP Header & Response Analyzer',
-      'Structured Vulnerability Report',
+      'Depth-Controlled Crawler (Requests + BeautifulSoup)',
+      'HTTP Request & Response Analyzer',
+      'SQLi, XSS, Open Redirect & Traversal Modules',
+      'Structured Terminal & File Vulnerability Report',
+    ],
+    sections: [
+      {
+        title: 'URL Discovery & Configurable Crawl Depth',
+        detail:
+          'Uses BeautifulSoup and Urllib to extract internal links recursively while enforcing user-defined crawl depth limits and strict domain-scoping controls.',
+      },
+      {
+        title: 'Injection & Vulnerability Detection Modules',
+        detail:
+          'Tests discovered parameters for SQL Injection error/reflection signatures, Reflected XSS DOM contexts, Open Redirect location headers, and Directory Traversal patterns.',
+      },
     ],
   },
   'cybertwin-ai': {
     objective:
-      'Build an automated attack-graph emulation prototype that models interconnected host topologies, maps exposures to MITRE ATT&CK techniques, and prioritizes remediations against NIST SP 800-53 controls.',
+      'Model virtual network topologies as directed attack graphs, map host/service exposures to MITRE ATT&CK techniques, and evaluate lateral movement, privilege escalation, and blast-radius countermeasures.',
     challenges:
-      'Constraining LLM reasoning to verified graph edges rather than speculative paths, solved by grounding the agent in deterministic NetworkX asset topologies and explicit MITRE ATT&CK mappings.',
+      'Grounding language-model reasoning in deterministic asset topologies rather than unverified assumptions, handled by constraining path evaluation to NetworkX graph edges and NIST SP 800-53 control mappings.',
     architecture: [
-      'Asset & Topology Ingestion',
+      'Virtual Network Topology Ingestion',
       'NetworkX Attack Graph Builder',
       'MITRE ATT&CK Technique Mapper',
-      'Constrained LLM Path Evaluator',
-      'Blast-Radius & NIST Control Report',
+      'Constrained LLM Lateral Movement & Escalation Evaluator',
+      'Blast-Radius Heatmap & Countermeasure Evaluation',
+    ],
+    sections: [
+      {
+        title: 'Virtual Topology & Attack-Path Analysis',
+        detail:
+          'Constructs interconnected asset graphs using NetworkX and exposes simulation outputs through a modular FastAPI REST service.',
+      },
+      {
+        title: 'Privilege Escalation, Blast Radius & Countermeasures',
+        detail:
+          'Evaluates probable multi-stage pivot chains, visualizes blast-radius impact, and recommends mitigations mapped to NIST SP 800-53 controls.',
+      },
     ],
   },
   'owasp-top-10-assessment': {
     objective:
-      'Conduct structured black-box and grey-box penetration testing against OWASP Top 10 categories to uncover authorization bypasses and input handling weaknesses prior to production release.',
+      'Execute structured grey-box and black-box VAPT against OWASP WSTG v4.2 and NIST SP 800-115 to uncover access control, injection, and configuration flaws before deployment.',
     challenges:
-      'Validating subtle authorization boundary bypasses (BOLA/IDOR) and business logic flaws that automated scanners miss, requiring manual request interception, parameter manipulation, and reproducible PoCs.',
+      'Uncovering authorization boundary bypasses (BOLA / IDOR) and business logic weaknesses that automated scanners miss, requiring manual Burp Suite interception, parameter tampering, and CVSS 3.1 scoring.',
     architecture: [
-      'Scoping & Threat Modeling',
-      'Burp Suite Interception & Recon (Nmap, Dirb)',
-      'Manual Auth & Injection Testing',
-      'CVSS 3.1 Scoring & PoC Creation',
-      'Developer Remediation Handoff',
+      'Scope & Threat Modeling (OWASP WSTG v4.2)',
+      'Reconnaissance & Surface Discovery (Nmap, Dirb / Gobuster)',
+      'Manual OWASP Testing & PoC Evidence Collection',
+      'CVSS 3.1 Risk Classification',
+      'Final Assessment Report & Remediation Handoff',
     ],
   },
   'digital-forensics-lab': {
     objective:
-      'Reconstruct simulated security incidents end-to-end by combining SIEM telemetry correlation (Wazuh) with volatile memory extraction (Volatility 3), disk forensics (Autopsy), and PCAP inspection.',
+      'Combine Wazuh SIEM log collection and network monitoring with Volatility 3 memory analysis, Autopsy disk triage, and Wireshark PCAP inspection to investigate simulated incidents end-to-end.',
     challenges:
-      'Filtering high-volume endpoint telemetry noise and preserving strict chain-of-custody integrity across volatile RAM dumps and disk artifacts, mitigated via cryptographic hashing and MITRE-aligned correlation rules.',
+      'Correlating high-volume Windows Sysmon and Linux Auditd telemetry with volatile RAM and disk artifacts while maintaining strict SHA-256 chain-of-custody integrity.',
     architecture: [
-      'Endpoint Telemetry (Sysmon / Auditd) & Acquisition',
-      'Wazuh SIEM Alert Correlation',
-      'Volatility 3 RAM & Autopsy Disk Triage',
-      'Wireshark PCAP Traffic Reconstruction',
-      'Incident Timeline & Evidence Report',
+      'Log Collection (Sysmon, Linux Auditd) & Acquisition',
+      'Wazuh SIEM Monitoring & MITRE ATT&CK Correlation',
+      'Network Monitoring & PCAP Inspection (Wireshark)',
+      'Memory & Disk Examination (Volatility 3, Autopsy)',
+      'Incident Timeline & Lessons Learned Report',
+    ],
+    sections: [
+      {
+        title: 'Log Collection & Network Monitoring',
+        detail:
+          'Ingested Windows and Linux endpoint telemetry into Wazuh SIEM and inspected PCAP captures in Wireshark to spot C2 beaconing signatures and unencrypted credentials.',
+      },
+      {
+        title: 'Memory Analysis & Evidence Examination',
+        detail:
+          'Used Volatility 3 to inspect running processes, DLL lists, and network sockets alongside Autopsy and FTK Imager for deleted file recovery and Windows Event Log (.evtx) correlation.',
+      },
     ],
   },
 };
@@ -100,26 +139,25 @@ export const Projects: React.FC = () => {
     if (id === 'digital-forensics-lab' && socLab) {
       return {
         ...found,
-        title: 'SOC Monitoring / Digital Forensics Lab',
+        title: 'SOC Monitoring and Digital Forensics Lab',
         category: 'Blue Team SOC & DFIR',
         description:
-          'Integrated defensive monitoring and forensic investigation laboratory combining Wazuh SIEM log correlation with Volatility 3 memory forensics, Autopsy disk triage, Windows Event Log parsing, and Wireshark PCAP analysis.',
+          'Integrated defensive monitoring and forensic investigation lab combining Wazuh SIEM log collection and network monitoring with Volatility 3 memory analysis, Autopsy disk triage, and Wireshark PCAP inspection.',
         technologies: ['Wazuh SIEM / XDR', 'Volatility 3', 'Autopsy', 'Wireshark', 'Sysmon', 'Linux Auditd', 'FTK Imager'],
         problemStatement:
-          'Investigating simulated security breaches, malware persistence, and C2 beaconing requires correlating real-time endpoint telemetry with deep host memory, filesystem, and packet artifacts.',
+          'Investigating simulated breaches, malware persistence, and C2 beaconing requires correlating real-time endpoint telemetry with volatile memory, disk filesystem, and packet-level evidence.',
         implementationDetails: [
           ...found.implementationDetails,
           ...socLab.implementationDetails.slice(0, 3),
         ],
         highlights: [
-          'Memory Forensics (Volatility 3)',
-          'Wazuh SIEM Alert Correlation',
-          'Disk & Event Log Triage',
-          'Network PCAP Inspection',
-          'Evidence Chain of Custody',
+          'Wazuh SIEM Log Collection & Correlation',
+          'Volatility 3 Volatile Memory Analysis',
+          'Autopsy Disk & Event Log Triage',
+          'Wireshark PCAP Traffic Investigation',
         ],
         resultsOrStatus:
-          'Completed practical SOC and DFIR laboratory exercises demonstrating end-to-end threat detection, MITRE ATT&CK mapping, and forensically sound evidence analysis.',
+          'Completed end-to-end SOC detection and DFIR investigation exercises demonstrating MITRE ATT&CK mapping, chain-of-custody hashing, and root-cause timeline reconstruction.',
       };
     }
     if (id === 'owasp-top-10-assessment') {
@@ -153,16 +191,16 @@ export const Projects: React.FC = () => {
             Selected Works
           </span>
           <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
-            Featured Security Case Studies
+            Featured Projects & Case Studies
           </h2>
           <p className="font-sans text-base text-navy/75 mt-3">
-            Four core security engineering, penetration testing, and forensic projects. Open any case study to inspect the full methodology, architecture, and verified outcomes.
+            Four core security engineering, threat modeling, penetration testing, and forensic projects. Click any card to inspect the full technical case study, architecture, and verified outcomes.
           </p>
         </div>
 
-        {/* 2x2 Consistent Grid for 4 Featured Case Studies */}
+        {/* 2x2 Consistent Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredProjects.map((project) => {
+          {featuredProjects.map((project, index) => {
             const imgSrc = PROJECT_IMAGES[project.id] || '/projects/project-1.png';
 
             return (
@@ -183,7 +221,7 @@ export const Projects: React.FC = () => {
                       loading="lazy"
                     />
                     <span className="absolute top-4 left-4 text-[11px] font-semibold text-navy bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-navy/10 shadow-sm">
-                      {project.category}
+                      Project 0{index + 1} • {project.category}
                     </span>
                     <span className="absolute top-4 right-4 text-[11px] font-mono text-forest bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-navy/10 shadow-sm">
                       {project.year}
@@ -203,7 +241,6 @@ export const Projects: React.FC = () => {
                       {project.description}
                     </p>
 
-                    {/* Key Highlights */}
                     {project.highlights && (
                       <ul className="space-y-1.5 mb-5">
                         {project.highlights.slice(0, 3).map((hl) => (
@@ -215,7 +252,6 @@ export const Projects: React.FC = () => {
                       </ul>
                     )}
 
-                    {/* Technologies */}
                     <div className="flex flex-wrap gap-1.5 pt-4 border-t border-navy/[0.07]">
                       {project.technologies.slice(0, 5).map((tech) => (
                         <span
@@ -251,7 +287,7 @@ export const Projects: React.FC = () => {
                     onClick={() => handleOpenModal(project)}
                     className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-forest hover:bg-forest-900 text-cream text-xs font-semibold transition-colors shadow-soft-sm"
                   >
-                    <span>View Details</span>
+                    <span>View Case Study</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -293,7 +329,6 @@ export const Projects: React.FC = () => {
 
             {/* Body */}
             <div className="p-6 sm:p-8 space-y-6">
-              {/* Preview Image */}
               <div className="rounded-2xl overflow-hidden border border-navy/10 bg-white">
                 <img
                   src={PROJECT_IMAGES[selectedProject.id] || '/projects/project-1.png'}
@@ -302,7 +337,6 @@ export const Projects: React.FC = () => {
                 />
               </div>
 
-              {/* Project Overview */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-forest mb-1.5">
                   Project Overview
@@ -312,7 +346,6 @@ export const Projects: React.FC = () => {
                 </p>
               </div>
 
-              {/* Problem Statement & Objective */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-white border border-navy/10">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-forest mb-1.5 flex items-center gap-1.5">
@@ -328,7 +361,7 @@ export const Projects: React.FC = () => {
                   <div className="p-4 rounded-2xl bg-white border border-navy/10">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-forest mb-1.5 flex items-center gap-1.5">
                       <Target className="w-3.5 h-3.5" />
-                      <span>Objective</span>
+                      <span>Objectives</span>
                     </h4>
                     <p className="text-xs sm:text-sm text-navy/80 leading-relaxed">
                       {selectedMeta.objective}
@@ -337,12 +370,25 @@ export const Projects: React.FC = () => {
                 )}
               </div>
 
+              {selectedMeta?.sections && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {selectedMeta.sections.map((sec) => (
+                    <div key={sec.title} className="p-4 rounded-2xl bg-white border border-navy/10">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+                        {sec.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-navy/80 leading-relaxed">{sec.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Architecture Flow */}
               {selectedMeta && (
                 <div className="p-5 rounded-2xl bg-white border border-navy/10">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-navy/70 mb-3 flex items-center gap-1.5">
                     <Layers className="w-3.5 h-3.5 text-forest" />
-                    <span>Methodology & Architecture Pipeline</span>
+                    <span>Architecture & Investigation Workflow</span>
                   </h4>
                   <div className="flex flex-wrap items-center gap-2">
                     {selectedMeta.architecture.map((step, i) => (
@@ -359,10 +405,35 @@ export const Projects: React.FC = () => {
                 </div>
               )}
 
-              {/* Implementation & Key Features */}
+              {/* Sanitized Sample Findings for Practical VAPT Assessment */}
+              {selectedProject.id === 'owasp-top-10-assessment' && (
+                <div className="p-5 rounded-2xl bg-white border border-navy/10 space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-forest flex items-center gap-1.5">
+                    <FileWarning className="w-3.5 h-3.5" />
+                    <span>Sanitized Sample Findings ({vaptAssessmentData.methodology})</span>
+                  </h4>
+                  <div className="space-y-2.5">
+                    {vaptAssessmentData.findings.slice(0, 2).map((f) => (
+                      <div key={f.id} className="p-3.5 rounded-xl bg-cream/70 border border-navy/10">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="text-xs font-mono font-bold text-forest">{f.id}</span>
+                          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200 font-bold">
+                            {f.severity} • CVSS {f.cvssScore}
+                          </span>
+                          <span className="text-xs text-muted">{f.category}</span>
+                        </div>
+                        <div className="text-sm font-semibold text-navy">{f.title}</div>
+                        <p className="text-xs text-navy/75 mt-1">{f.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Implementation Details */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-navy/70 mb-3">
-                  Implementation Details & Key Features
+                  Technical Implementation & Key Features
                 </h4>
                 <ul className="space-y-2">
                   {selectedProject.implementationDetails.map((detail, idx) => (
@@ -374,11 +445,10 @@ export const Projects: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Technical Challenges */}
               {selectedMeta && (
                 <div className="p-4 rounded-2xl bg-white border border-navy/10">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">
-                    Technical Challenges & Engineering Controls
+                    Technical Challenges & Lessons Learned
                   </h4>
                   <p className="text-xs sm:text-sm text-navy/80 leading-relaxed">
                     {selectedMeta.challenges}
@@ -386,7 +456,6 @@ export const Projects: React.FC = () => {
                 </div>
               )}
 
-              {/* Verified Outcomes */}
               <div className="p-4 rounded-2xl bg-forest/[0.06] border border-forest/15 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-forest shrink-0 mt-0.5" />
                 <div>
@@ -397,7 +466,6 @@ export const Projects: React.FC = () => {
                 </div>
               </div>
 
-              {/* Technologies Used */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-navy/70 mb-2">
                   Technologies Used

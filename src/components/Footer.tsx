@@ -17,7 +17,9 @@ export const Footer: React.FC = () => {
     { label: 'Skills', href: '#skills' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Labs', href: '#labs' },
     { label: 'Achievements', href: '#achievements' },
+    { label: 'Research', href: '#research' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -35,7 +37,7 @@ export const Footer: React.FC = () => {
               </h2>
             </div>
             <p className="font-sans text-xs sm:text-sm text-muted max-w-md">
-              Cybersecurity Engineer | VAPT | Python Automation
+              Cybersecurity Engineer | VAPT | Security Research | Python Automation
             </p>
           </div>
 

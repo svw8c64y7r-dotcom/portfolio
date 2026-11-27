@@ -18,7 +18,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
     { label: 'Skills', href: '#skills', id: 'skills' },
     { label: 'Experience', href: '#experience', id: 'experience' },
     { label: 'Projects', href: '#projects', id: 'projects' },
+    { label: 'Labs', href: '#labs', id: 'labs' },
     { label: 'Achievements', href: '#achievements', id: 'achievements' },
+    { label: 'Research', href: '#research', id: 'research' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -26,7 +28,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
 
-      const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'achievements', 'contact'];
+      const sectionIds = [
+        'home',
+        'about',
+        'skills',
+        'experience',
+        'projects',
+        'labs',
+        'achievements',
+        'education',
+        'certifications',
+        'research',
+        'contact',
+      ];
       const scrollPos = window.scrollY + 160;
 
       for (const sectionId of sectionIds) {
@@ -35,7 +49,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId);
+            const mapped =
+              sectionId === 'education' || sectionId === 'certifications'
+                ? 'achievements'
+                : sectionId;
+            setActiveSection(mapped);
             break;
           }
         }
@@ -81,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/80 border border-navy/10 shadow-soft-sm">
+          <nav className="hidden xl:flex items-center gap-0.5 px-2.5 py-1.5 rounded-full bg-white/85 border border-navy/10 shadow-soft-sm">
             {navLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -89,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
                   key={item.label}
                   href={item.href}
                   onClick={() => playClick && playClick()}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-forest text-cream shadow-sm font-semibold'
                       : 'text-navy/75 hover:text-navy hover:bg-navy/[0.04]'
@@ -102,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
           </nav>
 
           {/* Right Action: Clean Resume Button */}
-          <div className="hidden lg:flex items-center shrink-0">
+          <div className="hidden xl:flex items-center shrink-0">
             <button
               type="button"
               onClick={handleResumeClick}
@@ -115,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
           </div>
 
           {/* Mobile / Tablet Menu Toggle Button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <button
               type="button"
               onClick={handleResumeClick}
@@ -135,10 +153,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile / Tablet Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-cream/98 backdrop-blur-xl border-b border-navy/10 px-6 py-6 shadow-soft-lg animate-in fade-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col gap-1.5">
+        <div className="xl:hidden bg-cream/98 backdrop-blur-xl border-b border-navy/10 px-6 py-6 shadow-soft-lg animate-in fade-in slide-in-from-top-2 duration-200">
+          <nav className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {navLinks.map((item) => (
               <a
                 key={item.label}
@@ -156,20 +174,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t border-navy/10">
-              <button
-                type="button"
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  handleResumeClick(e);
-                }}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest text-cream text-sm font-semibold shadow-sm"
-              >
-                <FileText className="w-4 h-4" />
-                <span>Resume</span>
-              </button>
-            </div>
           </nav>
+          <div className="pt-4 mt-3 border-t border-navy/10">
+            <button
+              type="button"
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                handleResumeClick(e);
+              }}
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest text-cream text-sm font-semibold shadow-sm"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View Full Resume</span>
+            </button>
+          </div>
         </div>
       )}
     </header>

@@ -73,22 +73,21 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
   return (
     <section id="contact" className="py-20 lg:py-24 bg-cream border-t border-navy/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-3xl mb-12">
           <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-3">
-            Contact
+            Contact & Professional Links
           </span>
           <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-navy tracking-tight">
-            Get In Touch
+            Connect & Collaborate
           </h2>
-          <p className="font-sans text-base text-navy/75 mt-3">
-            Available for Cybersecurity Engineer, VAPT Specialist, SOC Analyst, and Security Automation roles.
+          <p className="font-sans text-base text-navy/80 mt-3 leading-relaxed">
+            Whether you are a recruiter hiring for Cybersecurity Engineer, VAPT, SOC, or DFIR roles, a fellow security researcher, or an organization seeking thorough application security testing, I welcome the opportunity to connect and discuss how I can contribute to your security posture.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Direct Channels & Resume */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-            {/* Email */}
             <div className="p-5 rounded-3xl bg-white border border-navy/10 shadow-soft flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-forest/[0.08] text-forest flex items-center justify-center shrink-0">
@@ -114,7 +113,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
               </button>
             </div>
 
-            {/* LinkedIn */}
             <a
               href={personalData.linkedin}
               target="_blank"
@@ -136,7 +134,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
               <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-forest transition-colors shrink-0" />
             </a>
 
-            {/* GitHub */}
             <a
               href={personalData.github}
               target="_blank"
@@ -158,7 +155,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResumeModal }) => {
               <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-forest transition-colors shrink-0" />
             </a>
 
-            {/* Resume Download */}
             <div className="p-5 rounded-3xl bg-white border border-navy/10 shadow-soft flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-forest/[0.08] text-forest flex items-center justify-center shrink-0">
