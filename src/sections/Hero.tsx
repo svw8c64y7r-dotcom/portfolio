@@ -1,14 +1,23 @@
 import React from 'react';
-import { ArrowRight, Download, Mail } from 'lucide-react';
+import { ArrowRight, Download, Mail, Github, Linkedin } from 'lucide-react';
+import { personalData } from '../data/personal';
 import { useSound } from '../context/SoundContext';
 
 export const Hero: React.FC = () => {
   const { playClick } = useSound();
 
+  const coreAreas = [
+    'Vulnerability Assessment',
+    'Penetration Testing',
+    'Python Automation',
+    'Digital Forensics',
+    'Security Research',
+  ];
+
   return (
     <section
       id="home"
-      className="relative min-h-[88vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 bg-cream overflow-hidden"
+      className="relative min-h-[90vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 bg-cream overflow-hidden"
     >
       {/* Subtle organic editorial backdrop */}
       <div className="absolute top-0 right-0 w-[520px] h-[520px] bg-forest/[0.04] rounded-full blur-3xl pointer-events-none -translate-y-1/3 translate-x-1/3" />
@@ -21,7 +30,7 @@ export const Hero: React.FC = () => {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/[0.08] border border-forest/15 mb-6">
               <span className="w-2 h-2 rounded-full bg-lime-accent" />
               <span className="text-xs font-semibold tracking-wide text-forest uppercase">
-                Available for Security Roles
+                Available for Security Engineering, VAPT & DFIR Roles
               </span>
             </div>
 
@@ -30,15 +39,27 @@ export const Hero: React.FC = () => {
             </h1>
 
             <h2 className="font-sans text-lg sm:text-xl lg:text-2xl font-semibold text-forest mb-6 tracking-tight">
-              Cybersecurity Engineer | VAPT | Python Automation
+              Cybersecurity Engineer | VAPT, Security Automation & Digital Forensics
             </h2>
 
-            <p className="font-sans text-base sm:text-lg text-navy/80 leading-relaxed max-w-2xl mb-9">
-              I identify web application vulnerabilities through manual penetration testing, build Python security automation tools, and investigate digital threats to help engineering teams ship more resilient systems.
+            <p className="font-sans text-base sm:text-lg text-navy/85 leading-relaxed max-w-2xl mb-7">
+              I am a cybersecurity engineer and M.Sc. Information Security & Digital Forensics researcher focused on securing modern web applications and infrastructure. With industry experience conducting manual penetration testing at Pitowings and building Python-based security automation tools, I bridge offensive vulnerability discovery with practical remediation. My work spans OWASP Top 10 assessments, volatile memory forensics, and defensive telemetry analysis to help teams ship resilient systems.
             </p>
 
+            {/* Core Areas */}
+            <div className="flex flex-wrap gap-2 mb-8">
+              {coreAreas.map((area) => (
+                <span
+                  key={area}
+                  className="px-3 py-1 rounded-full bg-white border border-navy/10 text-xs font-medium text-navy/85 shadow-soft-sm"
+                >
+                  {area}
+                </span>
+              ))}
+            </div>
+
             {/* Primary Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-3.5 mb-8 w-full sm:w-auto">
               <a
                 href="#projects"
                 onClick={() => playClick && playClick()}
@@ -61,10 +82,37 @@ export const Hero: React.FC = () => {
               <a
                 href="#contact"
                 onClick={() => playClick && playClick()}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-navy/80 hover:text-forest font-medium text-sm transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-navy/85 hover:text-forest font-medium text-sm transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 <span>Contact Me</span>
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-5 pt-5 border-t border-navy/10 w-full">
+              <span className="text-xs uppercase tracking-wider text-muted font-bold">
+                Profiles
+              </span>
+              <a
+                href={personalData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playClick && playClick()}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-navy/80 hover:text-forest transition-colors"
+              >
+                <Github className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={personalData.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playClick && playClick()}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-navy/80 hover:text-forest transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+                <span>LinkedIn</span>
               </a>
             </div>
           </div>
