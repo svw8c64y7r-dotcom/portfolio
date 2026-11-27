@@ -93,7 +93,7 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
         timestamp: new Date().toLocaleTimeString(),
         output: (
           <div className="space-y-2 text-xs md:text-sm">
-            <div className="text-purple-400 font-mono leading-tight whitespace-pre font-bold">
+            <div className="text-forest-400 font-mono leading-tight whitespace-pre font-bold">
 {`   _____ _____  _____   _____            _______     __
   / ____|  __ \\|_   _| |  __ \\   /\\    / ____\\ \\   / /
  | (___ | |__) | | |   | |__) | /  \\  | |  __ \\ \\_/ / 
@@ -102,16 +102,16 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
  |_____/|_|  \\_\\_____| |_|  \\_/_/    \\_\\_____|  |_|   `}
             </div>
             <div className="text-slate-400 font-mono">
-              [+] System: <span className="text-cyber-blue">CYBER-PORTFOLIO-OS v2.8.0</span> (Zero-Trust Sandbox)
+              [+] System: <span className="text-sky-300">CYBER-PORTFOLIO-OS v2.8.0</span> (Zero-Trust Sandbox)
             </div>
             <div className="text-slate-400 font-mono">
-              [+] Operator: <span className="text-purple-400 font-bold">{personalData.name}</span>
+              [+] Operator: <span className="text-forest-400 font-bold">{personalData.name}</span>
             </div>
             <div className="text-slate-400 font-mono">
               [+] Status: <span className="text-emerald-400 font-bold">ONLINE // ZERO_VULNERABILITIES_DETECTED</span>
             </div>
             <div className="text-slate-300 font-mono pt-1">
-              Type <span className="text-purple-300 font-bold bg-purple-500/20 px-1.5 py-0.5 rounded border border-purple-500/30">help</span> to view available commands. Press <kbd className="text-cyber-green bg-black/40 px-1 rounded">Tab</kbd> for autocompletion.
+              Type <span className="text-forest-300 font-bold bg-forest-500/20 px-1.5 py-0.5 rounded border border-forest-500/30">help</span> to view available commands. Press <kbd className="text-forest-400 bg-black/40 px-1 rounded">Tab</kbd> for autocompletion.
             </div>
           </div>
         )
@@ -160,34 +160,34 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'help':
         outputContent = (
           <div className="space-y-2 text-xs md:text-sm font-mono text-slate-300">
-            <p className="text-purple-300 font-semibold">Available Commands:</p>
+            <p className="text-forest-300 font-semibold">Available Commands:</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-xs">
-              <div><span className="text-purple-400 font-bold inline-block w-28">about</span> - Professional intro & bio</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">skills</span> - Categorized technical skills matrix</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">projects</span> - Security tools & practical labs</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">vapt</span> - OWASP assessment reports & CVSS</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">blog</span> - Security research & technical writeups</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">experience</span> - Cyber Security Engineer @ Pitowings</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">achievements</span> - 4th Place CTF & DEFCON Top 50</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">certifications</span> - Credentials & industry training</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">education</span> - M.Sc. & B.Sc. qualifications</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">github</span> - Official GitHub profile & repos</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">linkedin</span> - LinkedIn professional connection</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">contact</span> - Verified communication channels</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">resume</span> - Download official 159 KB PDF</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">nmap</span> - Simulated perimeter port scan</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">cve</span> - Critical CVE database & mapping</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">cat &lt;file&gt;</span> - Read file (flag.txt, secret.txt, security.txt)</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">decode &lt;ans&gt;</span> - CTF challenge solution decoder</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">pgp</span> - Display RSA 4096-bit public PGP key</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">security</span> - RFC 9116 security disclosure policy</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">dfir</span> - Volatility 3 RAM investigation overview</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">sudo</span> - Attempt privilege escalation check</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">mitre</span> - MITRE ATT&CK framework coverage</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">soc</span> - Simulated live SOC defense telemetry</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">status</span> - Inspect system defense parameters</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">ping</span> - Test telemetry latency</div>
-              <div><span className="text-purple-400 font-bold inline-block w-28">clear</span> - Clear terminal session output</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">about</span> - Professional intro & bio</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">skills</span> - Categorized technical skills matrix</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">projects</span> - Security tools & practical labs</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">vapt</span> - OWASP assessment reports & CVSS</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">blog</span> - Security research & technical writeups</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">experience</span> - Cyber Security Engineer @ Pitowings</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">achievements</span> - 4th Place CTF & DEFCON Top 50</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">certifications</span> - Credentials & industry training</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">education</span> - M.Sc. & B.Sc. qualifications</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">github</span> - Official GitHub profile & repos</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">linkedin</span> - LinkedIn professional connection</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">contact</span> - Verified communication channels</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">resume</span> - Download official 159 KB PDF</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">nmap</span> - Simulated perimeter port scan</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">cve</span> - Critical CVE database & mapping</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">cat &lt;file&gt;</span> - Read file (flag.txt, secret.txt, security.txt)</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">decode &lt;ans&gt;</span> - CTF challenge solution decoder</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">pgp</span> - Display RSA 4096-bit public PGP key</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">security</span> - RFC 9116 security disclosure policy</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">dfir</span> - Volatility 3 RAM investigation overview</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">sudo</span> - Attempt privilege escalation check</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">mitre</span> - MITRE ATT&CK framework coverage</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">soc</span> - Simulated live SOC defense telemetry</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">status</span> - Inspect system defense parameters</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">ping</span> - Test telemetry latency</div>
+              <div><span className="text-forest-400 font-bold inline-block w-28">clear</span> - Clear terminal session output</div>
             </div>
             <p className="text-slate-400 text-xs italic pt-1">
               Tip: Press Up/Down arrows for command history or click any quick command chip below.
@@ -199,9 +199,9 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'about':
         outputContent = (
           <div className="space-y-2 text-xs md:text-sm font-mono text-slate-300">
-            <div className="text-purple-400 font-bold text-sm">=== CANDIDATE PROFILE ===</div>
-            <p><span className="text-purple-300 font-semibold">Name:</span> {personalData.name}</p>
-            <p><span className="text-purple-300 font-semibold">Specialization:</span> {personalData.subtitle}</p>
+            <div className="text-forest-400 font-bold text-sm">=== CANDIDATE PROFILE ===</div>
+            <p><span className="text-forest-300 font-semibold">Name:</span> {personalData.name}</p>
+            <p><span className="text-forest-300 font-semibold">Specialization:</span> {personalData.subtitle}</p>
             <div className="p-3 bg-black/50 border border-white/10 rounded-xl mt-2 text-xs text-slate-300 leading-relaxed">
               {personalData.summary}
             </div>
@@ -212,14 +212,14 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'skills':
         outputContent = (
           <div className="space-y-3 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== TECHNICAL SKILLS MATRIX ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== TECHNICAL SKILLS MATRIX ===</div>
             {skillGroups.map(group => (
-              <div key={group.id} className="border-l-2 border-purple-500/50 pl-3 py-0.5">
-                <span className="text-purple-300 font-semibold">{group.category}</span>
+              <div key={group.id} className="border-l-2 border-forest-500/50 pl-3 py-0.5">
+                <span className="text-forest-300 font-semibold">{group.category}</span>
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {group.skills.map((s, idx) => (
                     <span key={idx} className="bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-200 border border-white/10">
-                      {s.name} <span className="text-cyber-blue">({s.proficiency || 'Verified'})</span>
+                      {s.name} <span className="text-sky-300">({s.proficiency || 'Verified'})</span>
                     </span>
                   ))}
                 </div>
@@ -232,21 +232,21 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'projects':
         outputContent = (
           <div className="space-y-3 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== CYBERSECURITY PROJECTS & LABS ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== CYBERSECURITY PROJECTS & LABS ===</div>
             {projectsData.map(p => (
               <div key={p.id} className="p-2.5 bg-black/40 border border-white/10 rounded-xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-purple-300 font-bold">{p.title}</span>
-                  <span className="text-[11px] px-2 py-0.5 bg-purple-950/60 border border-purple-500/30 text-purple-300 rounded">
+                  <span className="text-forest-300 font-bold">{p.title}</span>
+                  <span className="text-[11px] px-2 py-0.5 bg-forest-950/60 border border-forest-500/30 text-forest-300 rounded">
                     {p.tag}
                   </span>
                 </div>
                 <p className="text-slate-300 text-xs mt-1">{p.description}</p>
                 <div className="text-[11px] text-slate-400 mt-1">
-                  <span className="text-cyber-green font-semibold">Stack:</span> {p.technologies.join(', ')}
+                  <span className="text-forest-400 font-semibold">Stack:</span> {p.technologies.join(', ')}
                 </div>
                 {p.githubUrl && (
-                  <a href={p.githubUrl} target="_blank" rel="noreferrer" className="text-cyber-blue underline text-[11px] block mt-1">
+                  <a href={p.githubUrl} target="_blank" rel="noreferrer" className="text-sky-300 underline text-[11px] block mt-1">
                     Repository: {p.githubUrl}
                   </a>
                 )}
@@ -259,31 +259,31 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'vapt':
         outputContent = (
           <div className="space-y-3 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== VAPT ASSESSMENT FINDINGS ({vaptAssessmentData.methodology}) ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== VAPT ASSESSMENT FINDINGS ({vaptAssessmentData.methodology}) ===</div>
             {vaptAssessmentData.findings.map((f: VulnerabilityFinding) => (
               <div key={f.id} className="p-2.5 bg-black/40 border border-white/10 rounded-xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-purple-300 font-bold">{f.id} — {f.title}</span>
+                  <span className="text-forest-300 font-bold">{f.id} — {f.title}</span>
                   <span className={`text-[11px] px-2 py-0.5 rounded font-bold ${
                     f.severity === 'Critical' ? 'bg-red-500/20 text-red-400 border border-red-500/30' :
                     f.severity === 'High' ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30' :
                     f.severity === 'Medium' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                    'bg-cyber-blue/20 text-cyber-blue border border-cyber-blue/30'
+                    'bg-cyber-blue/20 text-sky-300 border border-cyber-blue/30'
                   }`}>
                     {f.severity} (CVSS {f.cvssScore})
                   </span>
                 </div>
                 <div className="text-slate-400 text-xs mt-1">
-                  <span className="text-purple-400">Target:</span> {f.affectedComponent} | <span className="text-purple-400">OWASP:</span> {f.category}
+                  <span className="text-forest-400">Target:</span> {f.affectedComponent} | <span className="text-forest-400">OWASP:</span> {f.category}
                 </div>
                 <p className="text-slate-300 text-xs mt-1">{f.description}</p>
-                <div className="text-[11px] text-cyber-green mt-1">
+                <div className="text-[11px] text-forest-400 mt-1">
                   Remediation: {f.remediation.join(' • ')}
                 </div>
               </div>
             ))}
             <div className="text-xs text-slate-400 pt-1">
-              [+] View full interactive report & download PDF in the <a href="#vapt" className="text-purple-300 underline">#vapt section</a>.
+              [+] View full interactive report & download PDF in the <a href="#vapt" className="text-forest-300 underline">#vapt section</a>.
             </div>
           </div>
         );
@@ -292,12 +292,12 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'blog':
         outputContent = (
           <div className="space-y-3 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== CYBERSECURITY BLOG & RESEARCH ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== CYBERSECURITY BLOG & RESEARCH ===</div>
             {blogPostsData.map((post: BlogPost) => (
               <div key={post.id} className="p-2.5 bg-black/40 border border-white/10 rounded-xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-purple-300 font-bold">{post.title}</span>
-                  <span className="text-[11px] px-2 py-0.5 bg-purple-950/60 border border-purple-500/30 text-purple-300 rounded">
+                  <span className="text-forest-300 font-bold">{post.title}</span>
+                  <span className="text-[11px] px-2 py-0.5 bg-forest-950/60 border border-forest-500/30 text-forest-300 rounded">
                     {post.category} • {post.readTime}
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
               </div>
             ))}
             <div className="text-xs text-slate-400 pt-1">
-              [+] Read full articles with copyable code blocks in the <a href="#blog" className="text-purple-300 underline">#blog section</a>.
+              [+] Read full articles with copyable code blocks in the <a href="#blog" className="text-forest-300 underline">#blog section</a>.
             </div>
           </div>
         );
@@ -317,12 +317,12 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'experience':
         outputContent = (
           <div className="space-y-2 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== PROFESSIONAL EXPERIENCE ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== PROFESSIONAL EXPERIENCE ===</div>
             {experienceData.map((exp, idx) => (
-              <div key={idx} className="p-3 bg-black/40 border border-purple-500/30 rounded-xl">
+              <div key={idx} className="p-3 bg-black/40 border border-forest-500/30 rounded-xl">
                 <div className="flex justify-between items-center">
-                  <span className="text-purple-300 font-bold text-sm">{exp.position}</span>
-                  <span className="text-xs text-cyber-blue">{exp.duration}</span>
+                  <span className="text-forest-300 font-bold text-sm">{exp.position}</span>
+                  <span className="text-xs text-sky-300">{exp.duration}</span>
                 </div>
                 <div className="text-xs text-slate-300 font-semibold">{exp.company} • {exp.location}</div>
                 <ul className="list-disc list-inside mt-2 space-y-1 text-slate-300 text-xs">
@@ -331,7 +331,7 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
                   ))}
                 </ul>
                 <div className="mt-2 text-xs text-slate-400">
-                  <span className="text-purple-400">Tools:</span> {exp.toolsUsed.join(' • ')}
+                  <span className="text-forest-400">Tools:</span> {exp.toolsUsed.join(' • ')}
                 </div>
               </div>
             ))}
@@ -342,12 +342,12 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'achievements':
         outputContent = (
           <div className="space-y-2 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== CTF HONORS & ACHIEVEMENTS ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== CTF HONORS & ACHIEVEMENTS ===</div>
             {achievementsData.map(a => (
               <div key={a.id} className="p-2.5 bg-black/40 border border-white/10 rounded-xl flex items-start gap-2">
                 <span className="text-amber-400 font-bold">🏆</span>
                 <div>
-                  <div className="text-purple-300 font-bold">{a.title}</div>
+                  <div className="text-forest-300 font-bold">{a.title}</div>
                   <div className="text-xs text-slate-400">Host: {a.issuerOrHost}</div>
                   <p className="text-xs text-slate-300 mt-1">{a.description}</p>
                 </div>
@@ -360,11 +360,11 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'certifications':
         outputContent = (
           <div className="space-y-2 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== CERTIFICATIONS & CREDENTIALS ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== CERTIFICATIONS & CREDENTIALS ===</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {certificationsData.map(c => (
                 <div key={c.id} className="p-2.5 bg-black/40 border border-white/10 rounded-xl">
-                  <div className="text-purple-300 font-bold text-xs">{c.title}</div>
+                  <div className="text-forest-300 font-bold text-xs">{c.title}</div>
                   <div className="text-[11px] text-slate-400">{c.issuer}</div>
                   <div className="mt-1">
                     <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
@@ -383,12 +383,12 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'education':
         outputContent = (
           <div className="space-y-2 text-xs md:text-sm font-mono">
-            <div className="text-purple-400 font-bold text-sm">=== ACADEMIC QUALIFICATIONS ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== ACADEMIC QUALIFICATIONS ===</div>
             {educationData.map((edu, idx) => (
               <div key={idx} className="p-2.5 bg-black/40 border border-white/10 rounded-xl">
                 <div className="flex justify-between">
-                  <span className="text-purple-300 font-bold">{edu.degree}</span>
-                  <span className="text-xs text-cyber-blue">{edu.duration}</span>
+                  <span className="text-forest-300 font-bold">{edu.degree}</span>
+                  <span className="text-xs text-sky-300">{edu.duration}</span>
                 </div>
                 <div className="text-xs text-slate-300">{edu.institution}</div>
                 <div className="text-xs text-emerald-400 mt-0.5">CGPA: {edu.cgpa} ({edu.status})</div>
@@ -402,7 +402,7 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
         window.open(personalData.github, '_blank', 'noopener,noreferrer');
         outputContent = (
           <div className="text-xs font-mono text-slate-300">
-            [+] Opening GitHub profile: <a href={personalData.github} target="_blank" rel="noreferrer" className="text-cyber-blue underline">{personalData.github}</a>
+            [+] Opening GitHub profile: <a href={personalData.github} target="_blank" rel="noreferrer" className="text-sky-300 underline">{personalData.github}</a>
           </div>
         );
         break;
@@ -411,7 +411,7 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
         window.open(personalData.linkedin, '_blank', 'noopener,noreferrer');
         outputContent = (
           <div className="text-xs font-mono text-slate-300">
-            [+] Opening LinkedIn profile: <a href={personalData.linkedin} target="_blank" rel="noreferrer" className="text-cyber-blue underline">{personalData.linkedin}</a>
+            [+] Opening LinkedIn profile: <a href={personalData.linkedin} target="_blank" rel="noreferrer" className="text-sky-300 underline">{personalData.linkedin}</a>
           </div>
         );
         break;
@@ -419,12 +419,12 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'contact':
         outputContent = (
           <div className="space-y-1.5 text-xs font-mono text-slate-300">
-            <div className="text-purple-400 font-bold text-sm">=== CONTACT CHANNELS ===</div>
-            <p><span className="text-purple-300 font-semibold">Email:</span> <a href={`mailto:${personalData.email}`} className="text-cyber-blue hover:underline">{personalData.email}</a></p>
-            <p><span className="text-purple-300 font-semibold">Phone:</span> {personalData.phone}</p>
-            <p><span className="text-purple-300 font-semibold">Location:</span> {personalData.location}</p>
-            <p><span className="text-purple-300 font-semibold">LinkedIn:</span> <a href={personalData.linkedin} target="_blank" rel="noreferrer" className="text-cyber-blue hover:underline">{personalData.linkedin}</a></p>
-            <p><span className="text-purple-300 font-semibold">GitHub:</span> <a href={personalData.github} target="_blank" rel="noreferrer" className="text-cyber-blue hover:underline">{personalData.github}</a></p>
+            <div className="text-forest-400 font-bold text-sm">=== CONTACT CHANNELS ===</div>
+            <p><span className="text-forest-300 font-semibold">Email:</span> <a href={`mailto:${personalData.email}`} className="text-sky-300 hover:underline">{personalData.email}</a></p>
+            <p><span className="text-forest-300 font-semibold">Phone:</span> {personalData.phone}</p>
+            <p><span className="text-forest-300 font-semibold">Location:</span> {personalData.location}</p>
+            <p><span className="text-forest-300 font-semibold">LinkedIn:</span> <a href={personalData.linkedin} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">{personalData.linkedin}</a></p>
+            <p><span className="text-forest-300 font-semibold">GitHub:</span> <a href={personalData.github} target="_blank" rel="noreferrer" className="text-sky-300 hover:underline">{personalData.github}</a></p>
           </div>
         );
         break;
@@ -438,8 +438,8 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
         document.body.removeChild(link);
         outputContent = (
           <div className="text-xs font-mono text-slate-300">
-            [+] Initiating secure resume download: <span className="text-cyber-green">Sri_Ragav_Surya_Resume.pdf (159 KB)</span>
-            <div className="text-xs text-slate-400 mt-1">If download does not begin, <a href="/resume/Sri_Ragav_Surya_Resume.pdf" target="_blank" rel="noreferrer" className="text-purple-300 underline">click here to view PDF</a>.</div>
+            [+] Initiating secure resume download: <span className="text-forest-400">Sri_Ragav_Surya_Resume.pdf (159 KB)</span>
+            <div className="text-xs text-slate-400 mt-1">If download does not begin, <a href="/resume/Sri_Ragav_Surya_Resume.pdf" target="_blank" rel="noreferrer" className="text-forest-300 underline">click here to view PDF</a>.</div>
           </div>
         );
         break;
@@ -447,12 +447,12 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'mitre':
         outputContent = (
           <div className="space-y-1.5 text-xs font-mono text-slate-300">
-            <div className="text-purple-400 font-bold text-sm">=== MITRE ATT&CK TACTICAL MAPPING ===</div>
-            <p>[*] <span className="text-cyber-green font-bold">TA0001 (Initial Access):</span> Phishing & External Remote Services (SecOps Certified)</p>
-            <p>[*] <span className="text-cyber-green font-bold">TA0002 (Execution):</span> Command and Scripting Interpreter (Python, Java, Bash)</p>
-            <p>[*] <span className="text-cyber-green font-bold">TA0005 (Defense Evasion):</span> Process Injection & Volatile Memory Analysis (Volatility 3)</p>
-            <p>[*] <span className="text-cyber-green font-bold">TA0007 (Discovery):</span> Network Reconnaissance & Port Scanning (Nmap, Burp Suite)</p>
-            <p>[*] <span className="text-cyber-green font-bold">TA0010 (Exfiltration):</span> Automated Detection via Wazuh SIEM & Network PCAPs</p>
+            <div className="text-forest-400 font-bold text-sm">=== MITRE ATT&CK TACTICAL MAPPING ===</div>
+            <p>[*] <span className="text-forest-400 font-bold">TA0001 (Initial Access):</span> Phishing & External Remote Services (SecOps Certified)</p>
+            <p>[*] <span className="text-forest-400 font-bold">TA0002 (Execution):</span> Command and Scripting Interpreter (Python, Java, Bash)</p>
+            <p>[*] <span className="text-forest-400 font-bold">TA0005 (Defense Evasion):</span> Process Injection & Volatile Memory Analysis (Volatility 3)</p>
+            <p>[*] <span className="text-forest-400 font-bold">TA0007 (Discovery):</span> Network Reconnaissance & Port Scanning (Nmap, Burp Suite)</p>
+            <p>[*] <span className="text-forest-400 font-bold">TA0010 (Exfiltration):</span> Automated Detection via Wazuh SIEM & Network PCAPs</p>
           </div>
         );
         break;
@@ -483,15 +483,15 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
         outputContent = (
           <div className="text-xs font-mono space-y-1 text-slate-300">
             <p>[*] THREAT LEVEL: <span className="text-emerald-400 font-bold">DEFCON 5 (ALL SYSTEMS NORMAL)</span></p>
-            <p>[*] FIREWALL: <span className="text-cyber-green">ACTIVE & TLS-1.3 ENFORCED</span></p>
-            <p>[*] OPERATOR READINESS: <span className="text-purple-300 font-bold">OPEN TO CYBERSECURITY ROLES</span></p>
+            <p>[*] FIREWALL: <span className="text-forest-400">ACTIVE & TLS-1.3 ENFORCED</span></p>
+            <p>[*] OPERATOR READINESS: <span className="text-forest-300 font-bold">OPEN TO CYBERSECURITY ROLES</span></p>
           </div>
         );
         break;
 
       case 'whoami':
         outputContent = (
-          <div className="text-xs font-mono text-purple-300">
+          <div className="text-xs font-mono text-forest-300">
             sri_ragav_surya (uid=1000, gid=1000, roles=[sec_ops, pentest, dfir, dev])
           </div>
         );
@@ -508,11 +508,11 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'nmap':
         outputContent = (
           <div className="space-y-1 text-xs font-mono text-slate-300 whitespace-pre leading-relaxed">
-            <span className="text-purple-400 font-bold">Starting Nmap 7.94 ( https://nmap.org ) at {new Date().toLocaleTimeString()}</span>
+            <span className="text-forest-400 font-bold">Starting Nmap 7.94 ( https://nmap.org ) at {new Date().toLocaleTimeString()}</span>
             <div>Nmap scan report for sri-ragav-surya.internal (10.0.4.42)</div>
             <div>Host is up (0.00038s latency).</div>
             <div>Not shown: 996 closed tcp ports (reset)</div>
-            <div className="text-cyber-green pt-1 font-bold">
+            <div className="text-forest-400 pt-1 font-bold">
               PORT     STATE    SERVICE       VERSION<br />
               80/tcp   open     http          Vercel High-Performance Edge Node<br />
               443/tcp  open     ssl/https     TLS 1.3 (Strict HSTS Enforced)<br />
@@ -530,7 +530,7 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
       case 'cve':
         outputContent = (
           <div className="space-y-2 text-xs font-mono text-slate-300">
-            <div className="text-purple-400 font-bold text-sm">=== CRITICAL VULNERABILITY INTELLIGENCE ===</div>
+            <div className="text-forest-400 font-bold text-sm">=== CRITICAL VULNERABILITY INTELLIGENCE ===</div>
             <div className="p-2 bg-black/40 border border-red-500/30 rounded-lg">
               <span className="text-red-400 font-bold">CVE-2021-44228 (Log4Shell)</span> - CVSS 10.0 [Critical]
               <p className="text-slate-400 text-[11px] mt-0.5">JNDI lookup injection in Apache Log4j2 leading to unauthenticated RCE.</p>
@@ -558,17 +558,17 @@ export const Terminal: React.FC<TerminalProps> = ({ isStandalone = true }) => {
         } else if (targetFile === 'resume.txt') {
           outputContent = (
             <div className="text-xs font-mono text-slate-300 space-y-1">
-              <p><strong className="text-purple-300">NAME:</strong> {personalData.name}</p>
-              <p><strong className="text-purple-300">ROLE:</strong> {personalData.subtitle}</p>
-              <p><strong className="text-purple-300">DEGREE:</strong> M.Sc. Information Security and Digital Forensics (8.3 CGPA)</p>
-              <p><strong className="text-purple-300">EXPERIENCE:</strong> Cyber Security Engineer @ Pitowings (Feb - May 2025)</p>
-              <p><strong className="text-purple-300">ACHIEVEMENTS:</strong> 4th Place International CTF | Top 50 DEFCON CTF</p>
+              <p><strong className="text-forest-300">NAME:</strong> {personalData.name}</p>
+              <p><strong className="text-forest-300">ROLE:</strong> {personalData.subtitle}</p>
+              <p><strong className="text-forest-300">DEGREE:</strong> M.Sc. Information Security and Digital Forensics (8.3 CGPA)</p>
+              <p><strong className="text-forest-300">EXPERIENCE:</strong> Cyber Security Engineer @ Pitowings (Feb - May 2025)</p>
+              <p><strong className="text-forest-300">ACHIEVEMENTS:</strong> 4th Place International CTF | Top 50 DEFCON CTF</p>
             </div>
           );
         } else if (targetFile === 'security.txt') {
           outputContent = (
-            <div className="text-xs font-mono space-y-2 p-3 bg-black/80 border border-purple-500/30 rounded-xl text-slate-300">
-              <div className="text-purple-400 font-bold">[RFC 9116 Compliant Security Policy]</div>
+            <div className="text-xs font-mono space-y-2 p-3 bg-black/80 border border-forest-500/30 rounded-xl text-slate-300">
+              <div className="text-forest-400 font-bold">[RFC 9116 Compliant Security Policy]</div>
               <pre className="text-slate-300 whitespace-pre overflow-x-auto text-[11px]">
 {`Contact: mailto:${personalData.email}
 Expires: 2027-12-31T23:59:59.000Z
@@ -583,7 +583,7 @@ Encryption: 0x8870726999SURYA`}
             <div className="text-xs font-mono space-y-2 p-3 bg-black/80 border border-amber-500/30 rounded-xl text-amber-300">
               <div className="text-amber-400 font-bold">[PGP Public Key Block - RSA 4096-bit]</div>
               <p className="text-slate-300">Fingerprint: 4E9A 0211 02D2 4F9C B3A9 C5C6 1D4E EC8C 8870 7269</p>
-              <pre className="text-cyber-blue text-[10px] whitespace-pre overflow-x-auto">
+              <pre className="text-sky-300 text-[10px] whitespace-pre overflow-x-auto">
 {`-----BEGIN PGP PUBLIC KEY BLOCK-----
 Version: OpenPGP v4.0.0
 Comment: Key ID 0x8870726999SURYA
@@ -596,28 +596,28 @@ sub 4096R/0x8870726999SURYA
         } else if (targetFile === 'contact.txt') {
           outputContent = (
             <div className="text-xs font-mono text-slate-300 space-y-1">
-              <p>Email: <span className="text-cyber-green">{personalData.email}</span></p>
-              <p>Phone: <span className="text-cyber-blue">{personalData.phone}</span></p>
+              <p>Email: <span className="text-forest-400">{personalData.email}</span></p>
+              <p>Phone: <span className="text-sky-300">{personalData.phone}</span></p>
               <p>Location: Coimbatore, Tamil Nadu, India</p>
               <p>PGP Fingerprint: 0x8870726999SURYA</p>
             </div>
           );
         } else if (targetFile === 'secret.txt') {
           outputContent = (
-            <div className="text-xs font-mono space-y-2 p-3.5 bg-purple-950/40 border border-purple-500/40 rounded-xl">
-              <div className="text-cyber-green font-bold flex items-center gap-1.5">
+            <div className="text-xs font-mono space-y-2 p-3.5 bg-forest-950/40 border border-forest-500/40 rounded-xl">
+              <div className="text-forest-400 font-bold flex items-center gap-1.5">
                 <span>🔒</span>
                 <span>OPERATOR CTF CHALLENGE // SECURITY CLEARANCE REQUIRED</span>
               </div>
               <p className="text-slate-300">
-                You retrieved the hidden clue from <code className="text-purple-300 bg-black/50 px-1 py-0.5 rounded">robots.txt</code>. Decode the ROT13 string below to identify the industry-standard memory forensics framework used in Ragav's research:
+                You retrieved the hidden clue from <code className="text-forest-300 bg-black/50 px-1 py-0.5 rounded">robots.txt</code>. Decode the ROT13 string below to identify the industry-standard memory forensics framework used in Ragav's research:
               </p>
               <div className="p-3 bg-black/80 border border-amber-500/40 rounded-lg">
                 <span className="text-slate-400">ROT13 CIPHERTEXT: </span>
                 <span className="text-amber-300 font-bold text-sm tracking-wider">"ibyngvyvgl"</span>
               </div>
               <p className="text-[11px] text-slate-400">
-                Submit your answer: <code className="text-cyber-green bg-black/40 px-1.5 py-0.5 rounded">decode &lt;answer&gt;</code>
+                Submit your answer: <code className="text-forest-400 bg-black/40 px-1.5 py-0.5 rounded">decode &lt;answer&gt;</code>
               </p>
             </div>
           );
@@ -625,7 +625,7 @@ sub 4096R/0x8870726999SURYA
           outputContent = (
             <div className="text-xs font-mono text-slate-400">
               cat: {targetFile ? targetFile : 'missing operand'}: No such file.<br />
-              <span className="text-purple-300">Available files:</span> flag.txt, secret.txt, resume.txt, contact.txt
+              <span className="text-forest-300">Available files:</span> flag.txt, secret.txt, resume.txt, contact.txt
             </div>
           );
         }
@@ -636,21 +636,21 @@ sub 4096R/0x8870726999SURYA
         if (answer === 'volatility' || answer === 'volatility3') {
           playCyberSound('success');
           outputContent = (
-            <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 via-purple-950/40 to-black/80 border border-emerald-500/50 space-y-3 font-mono text-xs animate-in zoom-in-95">
+            <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 via-forest-900/40 to-black/80 border border-emerald-500/50 space-y-3 font-mono text-xs animate-in zoom-in-95">
               <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                 <span className="text-lg">🏆</span>
                 <span>CHALLENGE SOLVED: ELITE OPERATOR BADGE UNLOCKED!</span>
               </div>
               <p className="text-slate-200 leading-relaxed">
-                <strong className="text-cyber-green">Correct! Volatility</strong> — The advanced open-source digital forensics memory analysis framework. You've demonstrated threat hunting and cryptography awareness.
+                <strong className="text-forest-400">Correct! Volatility</strong> — The advanced open-source digital forensics memory analysis framework. You've demonstrated threat hunting and cryptography awareness.
               </p>
-              <div className="p-3.5 bg-black/80 border border-cyber-green/50 rounded-xl flex items-center justify-between text-cyber-green">
+              <div className="p-3.5 bg-black/80 border border-forest-400/50 rounded-xl flex items-center justify-between text-forest-400">
                 <div>
                   <div className="font-bold tracking-widest text-[11px] text-amber-300">[BADGE UNLOCKED]</div>
                   <div className="text-sm font-extrabold text-white">ELITE SECURITY OPERATOR</div>
                   <div className="text-[10px] text-slate-400 font-mono mt-0.5">Authorization ID: 0xVOLATILITY_CTF_PASSED</div>
                 </div>
-                <div className="text-2xl font-bold px-3 py-1 bg-cyber-green/10 border border-cyber-green/30 rounded-lg text-cyber-green">
+                <div className="text-2xl font-bold px-3 py-1 bg-forest-400/10 border border-forest-400/30 rounded-lg text-forest-400">
                   ✓ VERIFIED
                 </div>
               </div>
@@ -660,7 +660,7 @@ sub 4096R/0x8870726999SURYA
           outputContent = (
             <div className="text-xs font-mono text-amber-400 bg-amber-950/20 p-2.5 rounded-lg border border-amber-500/30">
               Usage: <code className="text-white">decode &lt;answer&gt;</code><br />
-              <span className="text-slate-400 text-[11px]">Hint: Run <code className="text-purple-300">cat secret.txt</code> to view the ROT13 challenge.</span>
+              <span className="text-slate-400 text-[11px]">Hint: Run <code className="text-forest-300">cat secret.txt</code> to view the ROT13 challenge.</span>
             </div>
           );
         } else {
@@ -680,9 +680,9 @@ sub 4096R/0x8870726999SURYA
               <span>PGP PUBLIC KEY // RSA 4096-BIT</span>
             </div>
             <p><strong>Key ID:</strong> <span className="text-amber-300">0x8870726999SURYA</span></p>
-            <p><strong>Fingerprint:</strong> <span className="text-cyber-green">4E9A 0211 02D2 4F9C B3A9 C5C6 1D4E EC8C 8870 7269</span></p>
+            <p><strong>Fingerprint:</strong> <span className="text-forest-400">4E9A 0211 02D2 4F9C B3A9 C5C6 1D4E EC8C 8870 7269</span></p>
             <p><strong>Owner:</strong> Sri Ragav Surya A &lt;{personalData.email}&gt;</p>
-            <pre className="text-cyber-blue text-[10px] whitespace-pre overflow-x-auto p-2 bg-black/60 rounded border border-white/5">
+            <pre className="text-sky-300 text-[10px] whitespace-pre overflow-x-auto p-2 bg-black/60 rounded border border-white/5">
 {`-----BEGIN PGP PUBLIC KEY BLOCK-----
 Version: OpenPGP v4.0.0
 Comment: Key ID 0x8870726999SURYA
@@ -690,7 +690,7 @@ uid: Sri Ragav Surya A <${personalData.email}>
 sub 4096R/0x8870726999SURYA
 -----END PGP PUBLIC KEY BLOCK-----`}
             </pre>
-            <div className="text-[10px] text-slate-400">Download ASCII key at <code className="text-purple-300">/pgp-key.asc</code></div>
+            <div className="text-[10px] text-slate-400">Download ASCII key at <code className="text-forest-300">/pgp-key.asc</code></div>
           </div>
         );
         break;
@@ -698,11 +698,11 @@ sub 4096R/0x8870726999SURYA
       case 'security':
       case 'security.txt':
         outputContent = (
-          <div className="space-y-2 text-xs font-mono text-slate-300 p-3 rounded-xl bg-black/80 border border-purple-500/30">
-            <div className="text-purple-400 font-bold">📜 RFC 9116 VULNERABILITY DISCLOSURE POLICY</div>
+          <div className="space-y-2 text-xs font-mono text-slate-300 p-3 rounded-xl bg-black/80 border border-forest-500/30">
+            <div className="text-forest-400 font-bold">📜 RFC 9116 VULNERABILITY DISCLOSURE POLICY</div>
             <div className="space-y-1 text-slate-200">
-              <p>Contact: <span className="text-cyber-green">mailto:{personalData.email}</span></p>
-              <p>Canonical: <span className="text-cyber-blue">https://sri-ragav-surya.vercel.app/.well-known/security.txt</span></p>
+              <p>Contact: <span className="text-forest-400">mailto:{personalData.email}</span></p>
+              <p>Canonical: <span className="text-sky-300">https://sri-ragav-surya.vercel.app/.well-known/security.txt</span></p>
               <p>Encryption: <span className="text-amber-300">0x8870726999SURYA (RSA 4096)</span></p>
               <p>Expires: <span className="text-slate-400">2027-12-31T23:59:59.000Z</span></p>
             </div>
@@ -715,8 +715,8 @@ sub 4096R/0x8870726999SURYA
 
       case 'dfir':
         outputContent = (
-          <div className="space-y-2 text-xs font-mono text-slate-300 p-3 rounded-xl bg-black/80 border border-cyber-green/30">
-            <div className="text-cyber-green font-bold flex items-center gap-1.5">
+          <div className="space-y-2 text-xs font-mono text-slate-300 p-3 rounded-xl bg-black/80 border border-forest-400/30">
+            <div className="text-forest-400 font-bold flex items-center gap-1.5">
               <span>🔬</span>
               <span>VOLATILITY 3 MEMORY INVESTIGATION // PROCESS HOLLOWING</span>
             </div>
@@ -728,7 +728,7 @@ sub 4096R/0x8870726999SURYA
               <div>• Permission Anomaly: <span className="text-amber-300">PAGE_EXECUTE_READWRITE</span> in unbacked memory</div>
               <div>• Extracted Payload: Cobalt Strike HTTPS Beacon with SleepMask evasion</div>
             </div>
-            <div className="text-[10px] text-purple-300">
+            <div className="text-[10px] text-forest-300">
               Check the interactive timeline scrubber in the #research section!
             </div>
           </div>
@@ -754,9 +754,9 @@ sub 4096R/0x8870726999SURYA
         const hex = Math.abs(hashSim).toString(16).padStart(8, '0');
         outputContent = (
           <div className="text-xs font-mono text-slate-300 space-y-1">
-            <div>Input: <span className="text-purple-300 font-bold">&quot;{stringToHash}&quot;</span></div>
-            <div>Algorithm: <span className="text-cyber-blue">SHA-256 (Simulated Digest)</span></div>
-            <div className="text-cyber-green font-bold">
+            <div>Input: <span className="text-forest-300 font-bold">&quot;{stringToHash}&quot;</span></div>
+            <div>Algorithm: <span className="text-sky-300">SHA-256 (Simulated Digest)</span></div>
+            <div className="text-forest-400 font-bold">
               Hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852{hex}
             </div>
           </div>
@@ -766,7 +766,7 @@ sub 4096R/0x8870726999SURYA
       default:
         outputContent = (
           <div className="text-xs font-mono text-red-400">
-            bash: {cmd}: command not found. Type <span className="text-purple-300 underline cursor-pointer" onClick={() => handleExecute('help')}>help</span> for list of available commands.
+            bash: {cmd}: command not found. Type <span className="text-forest-300 underline cursor-pointer" onClick={() => handleExecute('help')}>help</span> for list of available commands.
           </div>
         );
         break;
