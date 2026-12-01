@@ -5,56 +5,220 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 
   body {
-    background-color: #F5F3EE;
-    color: #172B26;
+    background-color: #10110F;
+    color: #F5F3ED;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    background-color: #10110F;
+    color: #F5F3ED;
+  }
+
+  /* Universal accessible keyboard focus ring */
+  *:focus-visible {
+    outline: 2px solid #B9A16A;
+    outline-offset: 2px;
+  }
+
+  .dark *:focus-visible {
+    outline-color: #B9A16A;
   }
 }
 
-/* Custom Minimal Editorial Scrollbars */
+/* Custom Minimal Scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F3EE;
+  background: #10110F;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9C5BA;
+  background: #2A2B28;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #315C48;
+  background: #B9A16A;
 }
 
-/* Clean Editorial Glass and Cards */
+/* Premium dark cards */
 .editorial-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(10, 17, 40, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(10, 17, 40, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #191B18;
+  border: 1px solid rgba(245, 243, 237, 0.07);
+  box-shadow: 0 4px 20px -2px rgba(0,0,0,0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-card:hover {
-  border-color: rgba(27, 77, 62, 0.3);
-  box-shadow: 0 16px 36px -6px rgba(10, 17, 40, 0.08);
+  border-color: rgba(185, 161, 106, 0.3);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
 }
 
 .editorial-card-warm {
-  background: #FAF8F3;
-  border: 1px solid #EFE8DA;
-  box-shadow: 0 4px 20px -2px rgba(10, 17, 40, 0.03);
+  background: #191B18;
+  border: 1px solid rgba(245, 243, 237, 0.07);
 }
 
 .glass-panel {
-  background: rgba(253, 251, 247, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(10, 17, 40, 0.08);
+  background: rgba(25, 27, 24, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 243, 237, 0.08);
+}
+
+/* Premium card surface */
+.premium-card {
+  background: #191B18;
+  border: 1px solid rgba(245, 243, 237, 0.07);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover {
+  border-color: rgba(185, 161, 106, 0.25);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  transform: translateY(-3px);
+}
+
+/* Accent line reveal */
+.accent-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185,161,106,0.5), transparent);
+}
+
+/* Accent gradient text */
+.gradient-accent {
+  background: linear-gradient(135deg, #B9A16A, #A3B18A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Text reveal clip animation */
+@keyframes reveal-up {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(20px); opacity: 0; }
+  to { clip-path: inset(0% 0 0 0); transform: translateY(0); opacity: 1; }
+}
+
+.reveal-text {
+  animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Timeline line */
+.timeline-line {
+  background: linear-gradient(to bottom, rgba(185,161,106,0.6), rgba(185,161,106,0.1));
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Noise overlay for premium texture */
+.noise-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle architectural grid pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(245, 243, 237, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 237, 0.02) 1px, transparent 1px);
+}
+
+/* Ambient glow animations */
+@keyframes ambient-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.04; }
+  50% { transform: translate(25px, -15px) scale(1.08); opacity: 0.07; }
+}
+
+.animate-ambient-glow {
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Mask image reveal */
+.clip-reveal {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Shimmer border interaction */
+.hover-gold-glow {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-gold-glow:hover {
+  border-color: rgba(185, 161, 106, 0.35) !important;
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 20px -4px rgba(185, 161, 106, 0.15) !important;
+  transform: translateY(-3px);
+}
+
+/* Accessibility: Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Feature 16: Comprehensive Print Stylesheet */
+@media print {
+  header,
+  footer,
+  aside,
+  button,
+  .no-print,
+  #command-palette,
+  [role="progressbar"],
+  [aria-label="Cookie and Privacy Consent"],
+  [aria-label="Back to top of page"] {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #444444;
+  }
+
+  section {
+    page-break-inside: avoid;
+    padding: 1rem 0 !important;
+    border: none !important;
+  }
+
+  .editorial-card,
+  article {
+    border: 1px solid #CCCCCC !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
 }

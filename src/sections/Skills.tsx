@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   ShieldAlert,
   ShieldCheck,
@@ -20,6 +21,16 @@ interface SkillCategory {
   explanation: string;
   items: SkillItem[];
 }
+
+const staggerContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+};
+
+const cardVariant = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
+};
 
 export const Skills: React.FC = () => {
   const categories: SkillCategory[] = [
@@ -73,7 +84,7 @@ export const Skills: React.FC = () => {
       ],
     },
     {
-      title: 'Automation',
+      title: 'Automation Testing',
       icon: Bot,
       explanation: 'Automating recursive crawling, payload delivery, API checks, and headless testing.',
       items: [
@@ -115,71 +126,116 @@ export const Skills: React.FC = () => {
   ];
 
   return (
-    <section id="skills" className="py-14 lg:py-16 bg-cream border-t border-navy/10">
+    <section
+      id="skills"
+      className="py-16 lg:py-24 scroll-mt-20"
+      style={{ background: '#10110F', borderTop: '1px solid rgba(245,243,237,0.06)' }}
+    >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+
+        {/* Header */}
+        <motion.div
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
+            <span
+              className="inline-block px-3 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-4"
+              style={{ background: 'rgba(185,161,106,0.1)', border: '1px solid rgba(185,161,106,0.2)', color: '#B9A16A' }}
+            >
               Skill Matrix
             </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-bold tracking-tight" style={{ color: '#F5F3ED' }}>
               Technical Skills & Tooling
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 text-xs bg-white px-3.5 py-2 rounded-full border border-navy/10 shadow-soft-sm self-start md:self-end">
-            <span className="inline-flex items-center gap-1.5 text-navy font-medium">
-              <span className="w-2 h-2 rounded-full bg-forest" />
+          <div
+            className="flex items-center gap-3 text-xs px-4 py-2.5 rounded-full self-start md:self-end"
+            style={{ background: '#191B18', border: '1px solid rgba(245,243,237,0.07)' }}
+          >
+            <span className="inline-flex items-center gap-1.5 font-medium" style={{ color: '#F5F3ED' }}>
+              <span className="w-2 h-2 rounded-full bg-[#B9A16A]" />
               Practical
             </span>
-            <span className="text-navy/30">|</span>
-            <span className="inline-flex items-center gap-1.5 text-muted font-medium">
-              <span className="w-2 h-2 rounded-full bg-lime-accent" />
+            <span style={{ color: 'rgba(245,243,237,0.2)' }}>|</span>
+            <span className="inline-flex items-center gap-1.5 font-medium" style={{ color: '#DDD9D0' }}>
+              <span className="w-2 h-2 rounded-full bg-[#A3B18A]" />
               Study / Theoretical
             </span>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Grid */}
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.05 }}
+        >
           {categories.map((group) => {
             const Icon = group.icon;
             return (
-              <div
+              <motion.div
                 key={group.title}
-                className="p-6 rounded-3xl bg-white border border-navy/10 shadow-soft hover:border-forest/30 transition-all flex flex-col justify-between"
+                variants={cardVariant}
+                className="p-6 rounded-2xl flex flex-col justify-between transition-all duration-300"
+                style={{ background: '#191B18', border: '1px solid rgba(245,243,237,0.07)' }}
+                whileHover={{
+                  borderColor: 'rgba(185,161,106,0.3)',
+                  y: -3,
+                  boxShadow: '0 20px 40px -10px rgba(0,0,0,0.5)',
+                  transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+                }}
               >
                 <div>
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-9 h-9 rounded-xl bg-forest/[0.08] text-forest flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <div
+                      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ background: 'rgba(185,161,106,0.1)', color: '#B9A16A' }}
+                    >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="font-editorial text-lg font-bold text-navy">{group.title}</h3>
+                    <h3 className="font-editorial text-lg font-bold" style={{ color: '#F5F3ED' }}>
+                      {group.title}
+                    </h3>
                   </div>
 
-                  <p className="font-sans text-xs text-navy/75 leading-relaxed mb-4">
+                  <p className="text-xs leading-relaxed mb-4" style={{ color: '#B8B4AA' }}>
                     {group.explanation}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-navy/[0.07]">
+                <div
+                  className="flex flex-wrap gap-1.5 pt-3"
+                  style={{ borderTop: '1px solid rgba(245,243,237,0.06)' }}
+                >
                   {group.items.map((skill) => (
                     <span
                       key={skill.name}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream border border-navy/10 text-xs font-medium text-navy/85"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium"
+                      style={{
+                        background: 'rgba(245,243,237,0.04)',
+                        border: '1px solid rgba(245,243,237,0.08)',
+                        color: '#DDD9D0',
+                      }}
                     >
                       <span
-                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          skill.level === 'Practical' ? 'bg-forest' : 'bg-lime-accent'
-                        }`}
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ background: skill.level === 'Practical' ? '#B9A16A' : '#A3B18A' }}
                       />
-                      <span>{skill.name}</span>
+                      {skill.name}
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

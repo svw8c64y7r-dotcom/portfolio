@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { GlobeLock, Network, HardDrive, Activity, CheckCircle2, Wrench, BookOpen } from 'lucide-react';
 import { useSound } from '../context/SoundContext';
+import { ProjectPreview } from '../components/ProjectPreview';
 
 interface LabModule {
   id: string;
@@ -62,8 +64,8 @@ const LAB_MODULES: LabModule[] = [
     tools: ['Volatility 3', 'Autopsy', 'FTK Imager', 'Sleuth Kit'],
     procedure: [
       'Verified forensic image integrity using SHA-256 hashing prior to any host or memory examination.',
-      'Traversed Windows EPROCESS structures, DLL lists, and active network sockets in Volatility 3 (`windows.pslist`, `windows.psscan`, `windows.netscan`) to spot rogue parent-child process trees.',
-      'Analyzed disk images in Autopsy and parsed Windows Event Logs (`.evtx`) to reconstruct deleted file timelines and logon anomalies.',
+      'Traversed Windows EPROCESS structures, DLL lists, and active network sockets in Volatility 3 (windows.pslist, windows.psscan, windows.netscan) to spot rogue parent-child process trees.',
+      'Analyzed disk images in Autopsy and parsed Windows Event Logs (.evtx) to reconstruct deleted file timelines and logon anomalies.',
     ],
     learned:
       'Mastered end-to-end forensic artifact correlation across RAM, disk, and event logs while preserving forensically sound documentation.',
@@ -98,19 +100,35 @@ export const Labs: React.FC = () => {
   const ActiveIcon = activeLab.icon;
 
   return (
-    <section id="labs" className="py-14 lg:py-16 bg-cream border-t border-navy/10">
+    <section
+      id="labs"
+      className="py-16 lg:py-24 scroll-mt-20"
+      style={{ background: '#10110F', borderTop: '1px solid rgba(245,243,237,0.06)' }}
+    >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-7 max-w-2xl">
-          <span className="inline-block px-3 py-1 rounded-full bg-forest/[0.08] text-forest text-xs font-semibold tracking-wider uppercase mb-2">
+        <motion.div
+          className="mb-10 max-w-2xl"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span
+            className="inline-block px-3 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-4"
+            style={{ background: 'rgba(185,161,106,0.1)', border: '1px solid rgba(185,161,106,0.2)', color: '#B9A16A' }}
+          >
             Practical Training
           </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+          <h2 className="font-editorial text-4xl sm:text-5xl font-bold tracking-tight mb-3" style={{ color: '#F5F3ED' }}>
             Hands-On Cybersecurity Labs
           </h2>
-        </div>
+          <p className="text-sm sm:text-base leading-relaxed" style={{ color: '#DDD9D0' }}>
+            Interactive exploration of hands-on simulation environments across offensive, defensive, network, and forensic disciplines.
+          </p>
+        </motion.div>
 
         {/* Domain Selector Tabs */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-8">
           {LAB_MODULES.map((lab) => {
             const Icon = lab.icon;
             const isActive = lab.id === activeLabId;
@@ -122,11 +140,23 @@ export const Labs: React.FC = () => {
                   if (playClick) playClick();
                   setActiveLabId(lab.id);
                 }}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                  isActive
-                    ? 'bg-forest text-cream shadow-soft-sm'
-                    : 'bg-white text-navy/80 hover:text-navy border border-navy/10 hover:border-forest/30'
-                }`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200"
+                style={isActive
+                  ? { background: '#B9A16A', color: '#10110F', boxShadow: '0 4px 15px -3px rgba(185,161,106,0.3)' }
+                  : { background: '#191B18', color: '#DDD9D0', border: '1px solid rgba(245,243,237,0.07)' }
+                }
+                onMouseEnter={e => {
+                  if (!isActive) {
+                    (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(185,161,106,0.3)';
+                    (e.currentTarget as HTMLButtonElement).style.color = '#F5F3ED';
+                  }
+                }}
+                onMouseLeave={e => {
+                  if (!isActive) {
+                    (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(245,243,237,0.07)';
+                    (e.currentTarget as HTMLButtonElement).style.color = '#DDD9D0';
+                  }
+                }}
               >
                 <Icon className="w-4 h-4" />
                 <span>{lab.domain}</span>
@@ -136,94 +166,101 @@ export const Labs: React.FC = () => {
         </div>
 
         {/* Active Lab Detail Card */}
-        <div className="p-7 sm:p-10 rounded-3xl bg-white border border-navy/10 shadow-soft">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left: Structured Lab Breakdown */}
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-forest uppercase tracking-wider mb-2">
-                  <ActiveIcon className="w-4 h-4" />
-                  <span>{activeLab.domain}</span>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeLab.id}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="p-7 sm:p-10 rounded-2xl"
+            style={{ background: '#191B18', border: '1px solid rgba(245,243,237,0.07)' }}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left: Structured Lab Breakdown */}
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: '#B9A16A' }}>
+                    <ActiveIcon className="w-4 h-4" />
+                    <span>{activeLab.domain}</span>
+                  </div>
+                  <h3 className="font-editorial text-2xl sm:text-3xl font-bold leading-snug" style={{ color: '#F5F3ED' }}>
+                    {activeLab.title}
+                  </h3>
                 </div>
-                <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-navy leading-snug">
-                  {activeLab.title}
-                </h3>
+
+                {/* 1. Objective */}
+                <div className="p-4 rounded-xl" style={{ background: 'rgba(245,243,237,0.03)', border: '1px solid rgba(245,243,237,0.07)' }}>
+                  <h4 className="text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: '#B9A16A' }}>
+                    1. Lab Objective
+                  </h4>
+                  <p className="text-sm leading-relaxed" style={{ color: '#DDD9D0' }}>{activeLab.objective}</p>
+                </div>
+
+                {/* 2. Tools Used */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider mb-2.5 flex items-center gap-1.5" style={{ color: '#B8B4AA' }}>
+                    <Wrench className="w-3.5 h-3.5" style={{ color: '#B9A16A' }} />
+                    <span>2. Tools Used</span>
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {activeLab.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="px-3 py-1 rounded-lg text-xs font-mono"
+                        style={{ background: 'rgba(245,243,237,0.04)', border: '1px solid rgba(245,243,237,0.08)', color: '#DDD9D0' }}
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 3. Practical Procedure */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider mb-2.5" style={{ color: '#B8B4AA' }}>
+                    3. Practical Procedure
+                  </h4>
+                  <ul className="space-y-2">
+                    {activeLab.procedure.map((step, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed" style={{ color: '#DDD9D0' }}>
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#B9A16A' }} />
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* 4. What I Learned */}
+                <div className="p-4 rounded-xl" style={{ background: 'rgba(185,161,106,0.06)', border: '1px solid rgba(185,161,106,0.15)' }}>
+                  <h4 className="text-xs font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5" style={{ color: '#B9A16A' }}>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>4. Key Takeaways & What I Learned</span>
+                  </h4>
+                  <p className="text-sm leading-relaxed" style={{ color: '#DDD9D0' }}>{activeLab.learned}</p>
+                </div>
               </div>
 
-              {/* 1. Objective */}
-              <div className="p-4 rounded-2xl bg-cream/70 border border-navy/10">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-forest mb-1">
-                  1. Lab Objective
-                </h4>
-                <p className="text-sm text-navy/85 leading-relaxed">{activeLab.objective}</p>
-              </div>
-
-              {/* 2. Tools Used */}
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-navy/70 mb-2.5 flex items-center gap-1.5">
-                  <Wrench className="w-3.5 h-3.5 text-forest" />
-                  <span>2. Tools Used</span>
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {activeLab.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-3 py-1 rounded-lg bg-cream border border-navy/10 text-xs font-mono text-navy/85"
-                    >
-                      {tool}
+              {/* Right: Lab Visual / Evidence Preview */}
+              <div className="lg:col-span-5">
+                <div
+                  className="rounded-2xl overflow-hidden"
+                  style={{ background: '#141513', border: '1px solid rgba(245,243,237,0.08)' }}
+                >
+                  <div className="w-full h-44 sm:h-52 overflow-hidden flex items-center justify-center">
+                    <ProjectPreview projectId={activeLab.id} title={activeLab.title} />
+                  </div>
+                  <div className="p-4" style={{ background: '#191B18', borderTop: '1px solid rgba(245,243,237,0.07)' }}>
+                    <span className="text-[11px] font-mono uppercase tracking-wider font-semibold block" style={{ color: '#B9A16A' }}>
+                      Lab Environment Preview
                     </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3. Practical Procedure */}
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-navy/70 mb-2.5">
-                  3. Practical Procedure
-                </h4>
-                <ul className="space-y-2">
-                  {activeLab.procedure.map((step, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-navy/85 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-forest shrink-0 mt-0.5" />
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* 4. What I Learned */}
-              <div className="p-4 rounded-2xl bg-forest/[0.06] border border-forest/15">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-forest mb-1 flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>4. Key Takeaways & What I Learned</span>
-                </h4>
-                <p className="text-sm text-navy/85 leading-relaxed">{activeLab.learned}</p>
-              </div>
-            </div>
-
-            {/* Right: Lab Visual / Evidence Preview */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-navy/10 bg-cream/60 shadow-soft-sm">
-                <img
-                  src={activeLab.evidenceImage}
-                  alt={activeLab.evidenceCaption}
-                  className={`w-full h-44 sm:h-48 ${
-                    activeLab.evidenceImage.includes('/cards/')
-                      ? 'object-contain p-3'
-                      : 'object-cover object-top'
-                  }`}
-                  loading="lazy"
-                />
-                <div className="p-3.5 bg-white border-t border-navy/10">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-forest font-semibold block">
-                    Lab Environment Preview
-                  </span>
-                  <p className="text-xs text-navy/80 mt-0.5">{activeLab.evidenceCaption}</p>
+                    <p className="text-xs mt-1" style={{ color: '#DDD9D0' }}>{activeLab.evidenceCaption}</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

@@ -166,31 +166,31 @@ export const DfirTimelineScrubber: React.FC = () => {
   const getSeverityBadge = (sev: string) => {
     switch (sev) {
       case 'Critical':
-        return 'bg-red-50 text-red-800 border-red-200';
+        return 'bg-red-500/15 text-red-300 border-red-500/30';
       case 'High':
-        return 'bg-orange-50 text-orange-800 border-orange-200';
+        return 'bg-orange-500/15 text-orange-300 border-orange-500/30';
       case 'Warning':
-        return 'bg-amber-50 text-amber-800 border-amber-200';
+        return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
       default:
-        return 'bg-forest/[0.08] text-forest border-forest/15';
+        return 'bg-[#A3B18A]/15 text-[#A3B18A] border-[#A3B18A]/30';
     }
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-navy/10 overflow-hidden shadow-soft font-sans text-navy">
+    <div className="rounded-2xl bg-[#141512] border border-[rgba(245,243,237,0.08)] overflow-hidden shadow-2xl font-sans text-[#F5F3ED]">
       
       {/* Title & Toolbar */}
-      <div className="bg-beige-50/70 p-5 sm:p-6 border-b border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#191B18] p-5 sm:p-6 border-b border-[rgba(245,243,237,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-forest/[0.08] text-forest border border-forest/15 font-bold uppercase">
+            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[rgba(185,161,106,0.12)] text-[#B9A16A] border border-[rgba(185,161,106,0.25)] font-bold uppercase tracking-wider">
               INTERACTIVE FORENSIC TIMELINE
             </span>
-            <span className="text-xs font-mono text-navy/60">
+            <span className="text-xs font-mono text-[#DDD9D0]">
               Volatility 3 Framework
             </span>
           </div>
-          <h3 className="font-editorial font-bold text-lg sm:text-xl text-navy">
+          <h3 className="font-editorial font-bold text-lg sm:text-xl text-[#F5F3ED] tracking-wide">
             Process Hollowing & In-Memory Code Injection Investigation
           </h3>
         </div>
@@ -200,15 +200,16 @@ export const DfirTimelineScrubber: React.FC = () => {
           <button
             onClick={() => setCurrentPhaseIndex(prev => Math.max(0, prev - 1))}
             disabled={currentPhaseIndex === 0}
-            className="p-2 rounded-full bg-white hover:bg-beige-100 text-navy/70 disabled:opacity-30 border border-navy/10 transition-colors"
+            className="p-2 rounded-full bg-[#222420] hover:bg-[#2A2B28] text-[#F5F3ED] disabled:opacity-30 border border-[rgba(245,243,237,0.1)] transition-colors"
             title="Previous Phase"
+            aria-label="Previous Phase"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest hover:bg-forest-900 text-cream font-sans text-xs font-semibold transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#B9A16A] hover:bg-[#CDB97E] text-[#10110F] font-sans text-xs font-bold transition-all shadow-sm"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             <span>{isPlaying ? 'Pause' : 'Auto Play'}</span>
@@ -217,8 +218,9 @@ export const DfirTimelineScrubber: React.FC = () => {
           <button
             onClick={() => setCurrentPhaseIndex(prev => Math.min(DFIR_PHASES.length - 1, prev + 1))}
             disabled={currentPhaseIndex === DFIR_PHASES.length - 1}
-            className="p-2 rounded-full bg-white hover:bg-beige-100 text-navy/70 disabled:opacity-30 border border-navy/10 transition-colors"
+            className="p-2 rounded-full bg-[#222420] hover:bg-[#2A2B28] text-[#F5F3ED] disabled:opacity-30 border border-[rgba(245,243,237,0.1)] transition-colors"
             title="Next Phase"
+            aria-label="Next Phase"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -228,8 +230,9 @@ export const DfirTimelineScrubber: React.FC = () => {
               setIsPlaying(false);
               setCurrentPhaseIndex(0);
             }}
-            className="p-2 rounded-full bg-white hover:bg-beige-100 text-navy/60 hover:text-navy border border-navy/10 transition-colors"
+            className="p-2 rounded-full bg-[#222420] hover:bg-[#2A2B28] text-[#DDD9D0] hover:text-[#F5F3ED] border border-[rgba(245,243,237,0.1)] transition-colors"
             title="Reset to Phase 1"
+            aria-label="Reset to Phase 1"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -237,7 +240,7 @@ export const DfirTimelineScrubber: React.FC = () => {
       </div>
 
       {/* Scrubber Progress Bar */}
-      <div className="px-5 sm:px-6 py-4 bg-white border-b border-navy/10">
+      <div className="px-5 sm:px-6 py-4 bg-[#141512] border-b border-[rgba(245,243,237,0.08)]">
         <div className="flex items-center justify-between gap-1 sm:gap-2">
           {DFIR_PHASES.map((p, idx) => (
             <button
@@ -246,22 +249,22 @@ export const DfirTimelineScrubber: React.FC = () => {
                 setIsPlaying(false);
                 setCurrentPhaseIndex(idx);
               }}
-              className="flex-1 flex flex-col items-center gap-1.5 group transition-all text-center"
+              className="flex-1 flex flex-col items-center gap-1.5 group transition-all text-center focus:outline-none"
             >
               <div className={`w-full h-1.5 rounded-full transition-all ${
                 idx === currentPhaseIndex 
-                  ? 'bg-forest shadow-sm' 
+                  ? 'bg-[#B9A16A] shadow-[0_0_12px_rgba(185,161,106,0.5)]' 
                   : idx < currentPhaseIndex 
-                  ? 'bg-forest/50' 
-                  : 'bg-navy/10'
+                  ? 'bg-[#B9A16A]/50' 
+                  : 'bg-[rgba(245,243,237,0.1)]'
               }`} />
               <div className="flex items-center gap-1">
                 <span className={`text-[10px] font-mono font-bold transition-colors ${
-                  idx === currentPhaseIndex ? 'text-forest font-extrabold' : 'text-navy/50 group-hover:text-navy'
+                  idx === currentPhaseIndex ? 'text-[#B9A16A] font-extrabold' : 'text-[#DDD9D0] group-hover:text-[#F5F3ED]'
                 }`}>
                   P{p.id}
                 </span>
-                <span className="hidden md:inline text-[9px] font-mono text-navy/50 truncate max-w-[80px]">
+                <span className="hidden md:inline text-[9px] font-mono text-[#B8B4AA] truncate max-w-[80px]">
                   {p.time}
                 </span>
               </div>
@@ -271,37 +274,37 @@ export const DfirTimelineScrubber: React.FC = () => {
       </div>
 
       {/* Main Investigation Panel */}
-      <div className="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-cream/40">
+      <div className="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#10110F]">
         
         {/* Left Column: Volatility CLI Command & Terminal Output (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
-          <div className="flex items-center justify-between text-xs font-sans text-navy/70">
-            <span className="flex items-center gap-1.5 font-semibold text-navy">
-              <Terminal className="w-3.5 h-3.5 text-forest" />
+          <div className="flex items-center justify-between text-xs font-sans text-[#DDD9D0]">
+            <span className="flex items-center gap-1.5 font-semibold text-[#F5F3ED]">
+              <Terminal className="w-3.5 h-3.5 text-[#B9A16A]" />
               <span>Volatility 3 Forensics Console:</span>
             </span>
             <button
               onClick={handleCopyCommand}
-              className="inline-flex items-center gap-1 text-[11px] font-mono text-forest hover:text-forest-900 transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-[#B9A16A] hover:text-[#CDB97E] transition-colors"
             >
-              {copiedCmd ? <Check className="w-3 h-3 text-forest" /> : <Copy className="w-3 h-3" />}
+              {copiedCmd ? <Check className="w-3 h-3 text-[#A3B18A]" /> : <Copy className="w-3 h-3" />}
               <span>{copiedCmd ? 'Copied' : 'Copy CLI'}</span>
             </button>
           </div>
 
           {/* Interactive Shell Box */}
-          <div className="rounded-2xl bg-navy-950 border border-navy-800 overflow-hidden font-mono text-xs shadow-soft">
-            <div className="bg-navy-900 px-3.5 py-2 border-b border-navy-800 flex items-center justify-between text-[11px] text-slate-400">
-              <span>ragav@dfir-workstation:~/investigations/case-021</span>
-              <span className="text-forest-300">volatility3 v2.5.0</span>
+          <div className="rounded-2xl bg-[#0A0B09] border border-[rgba(245,243,237,0.1)] overflow-hidden font-mono text-xs shadow-xl">
+            <div className="bg-[#191B18] px-3.5 py-2.5 border-b border-[rgba(245,243,237,0.08)] flex items-center justify-between text-[11px] text-[#DDD9D0]">
+              <span className="text-[#DDD9D0]">ragav@dfir-workstation:~/investigations/case-021</span>
+              <span className="text-[#B9A16A] font-semibold">volatility3 v2.5.0</span>
             </div>
             
             <div className="p-4 space-y-3 overflow-x-auto">
               <div>
-                <span className="text-forest-300 font-bold">$ </span>
-                <span className="text-slate-100 font-bold whitespace-pre">{phase.command}</span>
+                <span className="text-[#B9A16A] font-bold">$ </span>
+                <span className="text-[#F5F3ED] font-bold whitespace-pre">{phase.command}</span>
               </div>
-              <pre className="text-slate-300 text-[11px] leading-relaxed whitespace-pre font-mono border-t border-navy-800 pt-2.5">
+              <pre className="text-[#D8D5CC] text-[11px] leading-relaxed whitespace-pre font-mono border-t border-[rgba(245,243,237,0.08)] pt-2.5">
                 {phase.outputPreview}
               </pre>
             </div>
@@ -318,34 +321,34 @@ export const DfirTimelineScrubber: React.FC = () => {
                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${getSeverityBadge(phase.severity)}`}>
                   {phase.severity} SEVERITY
                 </span>
-                <span className="text-xs font-mono text-forest font-semibold">
+                <span className="text-xs font-mono text-[#B9A16A] font-semibold">
                   {phase.time}
                 </span>
               </div>
-              <h4 className="font-editorial font-bold text-lg text-navy">
+              <h4 className="font-editorial font-bold text-lg text-[#F5F3ED]">
                 {phase.title}
               </h4>
-              <p className="text-xs font-sans text-navy/60 mt-0.5">
-                Discipline: <strong className="text-navy">{phase.category}</strong>
+              <p className="text-xs font-sans text-[#DDD9D0] mt-0.5">
+                Discipline: <strong className="text-[#F5F3ED]">{phase.category}</strong>
               </p>
             </div>
 
             {/* Forensic Analyst Deduction */}
-            <div className="p-4 rounded-2xl bg-white border border-navy/10 space-y-1 shadow-soft-sm">
-              <span className="text-[10px] uppercase tracking-wider text-forest block font-bold">
+            <div className="p-4 rounded-2xl bg-[#191B18] border border-[rgba(245,243,237,0.08)] space-y-1 shadow-sm">
+              <span className="text-[10px] uppercase tracking-wider text-[#B9A16A] block font-bold">
                 Lead Investigator Finding:
               </span>
-              <p className="text-xs text-navy/80 leading-relaxed font-sans">
+              <p className="text-xs text-[#F5F3ED] leading-relaxed font-sans opacity-90">
                 {phase.analystDeduction}
               </p>
             </div>
 
             {/* Key Artifact Card */}
-            <div className="p-4 rounded-2xl bg-forest/[0.06] border border-forest/15 space-y-1 shadow-soft-sm">
-              <span className="text-[10px] uppercase tracking-wider text-forest block font-bold">
+            <div className="p-4 rounded-2xl bg-[#1A1D18] border border-[#A3B18A]/25 space-y-1 shadow-sm">
+              <span className="text-[10px] uppercase tracking-wider text-[#A3B18A] block font-bold">
                 Extracted Evidence Artifact:
               </span>
-              <p className="text-xs font-mono text-navy font-semibold">
+              <p className="text-xs font-mono text-[#F5F3ED] font-semibold">
                 {phase.keyArtifact}
               </p>
             </div>
@@ -353,9 +356,9 @@ export const DfirTimelineScrubber: React.FC = () => {
           </div>
 
           {/* Stepper Footer info */}
-          <div className="pt-2 flex items-center justify-between text-[11px] font-sans text-navy/50 border-t border-navy/10">
+          <div className="pt-3 flex items-center justify-between text-[11px] font-sans text-[#B8B4AA] border-t border-[rgba(245,243,237,0.08)]">
             <span>Phase {phase.id} of {DFIR_PHASES.length}</span>
-            <span>Sri Ragav Surya</span>
+            <span className="font-medium text-[#DDD9D0]">Sri Ragav Surya</span>
           </div>
 
         </div>
