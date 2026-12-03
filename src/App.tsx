@@ -23,7 +23,7 @@ import { initUtmTracking } from './utils/analytics';
 import { CyberCityExperience } from './world/CyberCityExperience';
 
 export const App: React.FC = () => {
-  const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
+  const [viewMode, setViewMode] = useState<'3d' | '2d'>('2d');
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isNotFound, setIsNotFound] = useState(false);
