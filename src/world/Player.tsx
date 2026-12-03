@@ -17,7 +17,7 @@ interface PlayerProps {
   isMobile?: boolean;
 }
 
-const MAX_FORWARD_SPEED = 14.5;
+const MAX_FORWARD_SPEED = 14.8;
 const MAX_REVERSE_SPEED = 5.5;
 const ACCEL = 20.0;
 const COAST_DECEL = 8.5;
@@ -27,7 +27,6 @@ const CAMERA_HEIGHT = 5.2;
 const CAMERA_DISTANCE = 11.8;
 const PLAYER_RADIUS = 0.78;
 
-// Build collision boxes for all 17 buildings + canal edges beside bridge + archway pillars
 const STATIC_BOXES = [
   ...BUILDINGS.map((b) => {
     const hw = b.size[0] / 2 + PLAYER_RADIUS + 0.35;
@@ -39,12 +38,10 @@ const STATIC_BOXES = [
       maxZ: b.position[2] + hd,
     };
   }),
-  // Archway pillars along main route (x = ±6.4)
   ...[72, -56].flatMap((z) => [
     { minX: -7.8, maxX: -5.1, minZ: z - 1.4, maxZ: z + 1.4 },
     { minX: 5.1, maxX: 7.8, minZ: z - 1.4, maxZ: z + 1.4 },
   ]),
-  // Canal water flanking the entry stone bridge (bridge spans x = -4.6..4.6, z = 75..83)
   { minX: -28, maxX: -4.6, minZ: 74.5, maxZ: 83.5 },
   { minX: 4.6, maxX: 28, minZ: 74.5, maxZ: 83.5 },
 ];
@@ -73,19 +70,24 @@ export function Player({
   const { camera } = useThree();
 
   const playerRef = useRef<THREE.Group>(null);
-  const chassisRef = useRef<THREE.Group>(null!);
-  const frontWheelRef = useRef<THREE.Group>(null!);
-  const rearWheelRef = useRef<THREE.Group>(null!);
-  const forkRef = useRef<THREE.Group>(null!);
-  const crankRef = useRef<THREE.Group>(null!);
-  const leftLegRef = useRef<THREE.Group>(null!);
-  const rightLegRef = useRef<THREE.Group>(null!);
+  const chassisRef = useRef<THREE.Group>(null);
+  const frontWheelRef = useRef<THREE.Group>(null);
+  const rearWheelRef = useRef<THREE.Group>(null);
+  const forkRef = useRef<THREE.Group>(null);
+  const crankRef = useRef<THREE.Group>(null);
+  const torsoRef = useRef<THREE.Group>(null);
+  const headRef = useRef<THREE.Group>(null);
+  const leftThighRef = useRef<THREE.Group>(null);
+  const leftCalfRef = useRef<THREE.Group>(null);
+  const rightThighRef = useRef<THREE.Group>(null);
+  const rightCalfRef = useRef<THREE.Group>(null);
 
   const position = useRef(new THREE.Vector3(...START_POSITION));
-  const heading = useRef(Math.PI); // Math.PI faces -Z (North down the career road)
+  const heading = useRef(Math.PI);
   const forwardSpeed = useRef(0);
+  const prevSpeed = useRef(0);
   const wheelAngle = useRef(0);
-  const camOrbitOffset = useRef(0); // user drag offset around bicycle heading
+  const camOrbitOffset = useRef(0);
 
   const [isBraking, setIsBraking] = useState(false);
   const brakingRef = useRef(false);
@@ -96,7 +98,6 @@ export function Player({
   const touchCamId = useRef<number | null>(null);
   const touchCamLastX = useRef(0);
 
-  // Teleport / Fast Travel / Restart Journey
   useEffect(() => {
     if (teleportPos) {
       position.current.set(teleportPos[0], teleportPos[1], teleportPos[2]);
@@ -111,14 +112,11 @@ export function Player({
     }
   }, [teleportPos, onPositionUpdate, onTeleportComplete]);
 
-  // Input listeners
   useEffect(() => {
     const onDown = (e: KeyboardEvent) => {
       if (disabled || !started) return;
       keys.current[e.code] = true;
-      if (e.code === 'Space') {
-        e.preventDefault();
-      }
+      if (e.code === 'Space') e.preventDefault();
       if (e.code === 'KeyE') {
         interactKeyRef.current = true;
         setTimeout(() => {
@@ -203,7 +201,6 @@ export function Player({
     const k = keys.current;
     const tk = touchKeysRef?.current || {};
 
-    // Idle scenic camera before "Start Exploring" is pressed
     if (!started) {
       if (playerRef.current) {
         playerRef.current.position.copy(position.current);
@@ -227,7 +224,8 @@ export function Player({
       setIsBraking(handbrake);
     }
 
-    // Acceleration / Braking physics
+    prevSpeed.current = forwardSpeed.current;
+
     if (handbrake) {
       if (Math.abs(forwardSpeed.current) < 0.35) {
         forwardSpeed.current = 0;
@@ -239,7 +237,6 @@ export function Player({
     } else if (accelBack) {
       forwardSpeed.current = Math.max(-MAX_REVERSE_SPEED, forwardSpeed.current - ACCEL * 0.9 * dt);
     } else {
-      // Natural rolling resistance
       if (Math.abs(forwardSpeed.current) < 0.15) {
         forwardSpeed.current = 0;
       } else {
@@ -247,19 +244,16 @@ export function Player({
       }
     }
 
-    // Bicycle steering (can also turn gently in place for mobile responsiveness)
     const steerInput = (steerLeft ? 1 : 0) - (steerRight ? 1 : 0);
     if (steerInput !== 0 && active) {
       const steerFactor = Math.abs(forwardSpeed.current) > 0.5 ? 1.0 : 0.65;
       const reverseSign = forwardSpeed.current < -0.5 ? -1 : 1;
       heading.current += steerInput * TURN_RATE * steerFactor * reverseSign * dt;
-      // Gently decay manual orbit offset when steering so camera follows smoothly behind bike
       if (!isDragging.current && touchCamId.current === null) {
         camOrbitOffset.current = THREE.MathUtils.lerp(camOrbitOffset.current, 0, 0.04);
       }
     }
 
-    // Forward vector from bicycle heading
     const vx = Math.sin(heading.current) * forwardSpeed.current;
     const vz = Math.cos(heading.current) * forwardSpeed.current;
 
@@ -277,46 +271,64 @@ export function Player({
       forwardSpeed.current *= 0.25;
     }
 
-    // Apply transform
     if (playerRef.current) {
       playerRef.current.position.copy(position.current);
       playerRef.current.rotation.set(0, heading.current, 0);
     }
 
-    // Wheel spin, handlebar fork turn, frame lean & pedaling leg animation
+    // Realistic mechanical & articulated human pedaling animation
     if (!reducedMotion) {
-      wheelAngle.current += (forwardSpeed.current / 0.38) * dt;
+      wheelAngle.current += (forwardSpeed.current / 0.39) * dt;
       if (frontWheelRef.current) frontWheelRef.current.rotation.x = wheelAngle.current;
       if (rearWheelRef.current) rearWheelRef.current.rotation.x = wheelAngle.current;
-      if (crankRef.current) crankRef.current.rotation.x = wheelAngle.current * 0.85;
 
-      // Animate pedaling legs cleanly in sync with crank
-      if (leftLegRef.current && rightLegRef.current) {
-        const pedalPhase = wheelAngle.current * 0.85;
-        const speedWeight = Math.min(1, Math.abs(forwardSpeed.current) / 3);
-        leftLegRef.current.rotation.x = Math.sin(pedalPhase) * 0.42 * speedWeight;
-        rightLegRef.current.rotation.x = Math.sin(pedalPhase + Math.PI) * 0.42 * speedWeight;
+      const crankPhase = wheelAngle.current * 0.82;
+      if (crankRef.current) crankRef.current.rotation.x = crankPhase;
+
+      const speedRatio = Math.min(1, Math.abs(forwardSpeed.current) / 3.5);
+      const accelPitch = THREE.MathUtils.clamp((forwardSpeed.current - prevSpeed.current) * 0.4, -0.1, 0.14);
+
+      // Articulated Thigh + Knee/Calf circular pedal stroke
+      if (leftThighRef.current && leftCalfRef.current && rightThighRef.current && rightCalfRef.current) {
+        const lSin = Math.sin(crankPhase);
+        const lCos = Math.cos(crankPhase);
+        leftThighRef.current.rotation.x = (-0.15 + lSin * 0.42) * speedRatio;
+        leftCalfRef.current.rotation.x = (0.25 + (1 - lCos) * 0.32) * speedRatio;
+
+        const rSin = Math.sin(crankPhase + Math.PI);
+        const rCos = Math.cos(crankPhase + Math.PI);
+        rightThighRef.current.rotation.x = (-0.15 + rSin * 0.42) * speedRatio;
+        rightCalfRef.current.rotation.x = (0.25 + (1 - rCos) * 0.32) * speedRatio;
+      }
+
+      // Natural torso acceleration tuck, brake sit-up & subtle pedaling sway
+      if (torsoRef.current) {
+        const targetPitch = (handbrake ? -0.14 : accelForward ? 0.12 : 0) + accelPitch * 0.4;
+        const targetRoll = Math.sin(crankPhase) * 0.045 * speedRatio;
+        torsoRef.current.rotation.x = THREE.MathUtils.lerp(torsoRef.current.rotation.x, targetPitch, 0.12);
+        torsoRef.current.rotation.z = THREE.MathUtils.lerp(torsoRef.current.rotation.z, targetRoll, 0.12);
+      }
+
+      // Rider head turns naturally into corners
+      if (headRef.current) {
+        headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, steerInput * 0.28, 0.12);
       }
 
       if (forkRef.current) {
-        forkRef.current.rotation.y = THREE.MathUtils.lerp(
-          forkRef.current.rotation.y,
-          steerInput * 0.32,
-          0.16
-        );
+        forkRef.current.rotation.y = THREE.MathUtils.lerp(forkRef.current.rotation.y, steerInput * 0.34, 0.16);
       }
 
       if (chassisRef.current) {
-        const leanAngle = -steerInput * Math.min(1, Math.abs(forwardSpeed.current) / 8) * 0.16;
-        chassisRef.current.rotation.z = THREE.MathUtils.lerp(
-          chassisRef.current.rotation.z,
-          leanAngle,
-          0.12
-        );
+        const leanAngle = -steerInput * Math.min(1, Math.abs(forwardSpeed.current) / 8) * 0.18;
+        const roadMicroBounce =
+          Math.abs(forwardSpeed.current) > 1.2
+            ? Math.sin(state.clock.elapsedTime * 18) * 0.008 * speedRatio
+            : 0;
+        chassisRef.current.rotation.z = THREE.MathUtils.lerp(chassisRef.current.rotation.z, leanAngle, 0.12);
+        chassisRef.current.position.y = roadMicroBounce;
       }
     }
 
-    // Third-person camera following behind & slightly above the bicycle (wider framing on portrait mobile)
     const camDist = isMobile ? 14.2 : CAMERA_DISTANCE;
     const camHeight = isMobile ? 6.2 : CAMERA_HEIGHT;
     const desiredCamAngle = heading.current + Math.PI + camOrbitOffset.current;
@@ -344,8 +356,12 @@ export function Player({
         rearWheelRef={rearWheelRef}
         forkRef={forkRef}
         crankRef={crankRef}
-        leftLegRef={leftLegRef}
-        rightLegRef={rightLegRef}
+        torsoRef={torsoRef}
+        headRef={headRef}
+        leftThighRef={leftThighRef}
+        leftCalfRef={leftCalfRef}
+        rightThighRef={rightThighRef}
+        rightCalfRef={rightCalfRef}
         isBraking={isBraking}
       />
     </group>

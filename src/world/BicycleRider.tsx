@@ -7,34 +7,43 @@ interface BicycleRiderProps {
   rearWheelRef: React.RefObject<THREE.Group>;
   forkRef: React.RefObject<THREE.Group>;
   crankRef: React.RefObject<THREE.Group>;
-  leftLegRef: React.RefObject<THREE.Group>;
-  rightLegRef: React.RefObject<THREE.Group>;
+  torsoRef: React.RefObject<THREE.Group>;
+  headRef: React.RefObject<THREE.Group>;
+  leftThighRef: React.RefObject<THREE.Group>;
+  leftCalfRef: React.RefObject<THREE.Group>;
+  rightThighRef: React.RefObject<THREE.Group>;
+  rightCalfRef: React.RefObject<THREE.Group>;
   isBraking: boolean;
 }
 
-function SpokedWheel() {
+function SpokedWheel({ isFront = false }: { isFront?: boolean }) {
   return (
     <group>
-      {/* Rubber Tire */}
+      {/* Grooved Rubber Tire */}
       <mesh rotation={[0, Math.PI / 2, 0]} castShadow>
-        <torusGeometry args={[0.38, 0.055, 10, 24]} />
-        <meshStandardMaterial color="#1f2421" roughness={0.85} />
+        <torusGeometry args={[0.39, 0.058, 12, 28]} />
+        <meshStandardMaterial color="#1a1d20" roughness={0.88} metalness={0.05} />
       </mesh>
-      {/* Alloy Rim */}
+      {/* Brushed Alloy Rim */}
       <mesh rotation={[0, Math.PI / 2, 0]}>
-        <torusGeometry args={[0.32, 0.02, 8, 20]} />
-        <meshStandardMaterial color="#e2e8f0" metalness={0.75} roughness={0.25} />
+        <torusGeometry args={[0.325, 0.022, 10, 24]} />
+        <meshStandardMaterial color="#e2e8f0" metalness={0.85} roughness={0.2} />
       </mesh>
-      {/* Center Hub */}
+      {/* Metallic Disc Brake Rotor */}
+      <mesh position={[isFront ? -0.055 : 0.055, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.125, 0.125, 0.012, 18]} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.9} roughness={0.22} />
+      </mesh>
+      {/* Gold Anodized Center Hub */}
       <mesh rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.05, 0.05, 0.14, 10]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.7} roughness={0.25} />
+        <cylinderGeometry args={[0.048, 0.048, 0.15, 12]} />
+        <meshStandardMaterial color="#f4c430" metalness={0.78} roughness={0.22} />
       </mesh>
-      {/* 4 Crossing Spokes */}
-      {[0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4].map((rot, idx) => (
-        <mesh key={idx} rotation={[rot, 0, 0]}>
-          <boxGeometry args={[0.015, 0.64, 0.015]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.6} roughness={0.3} />
+      {/* 8 Radial Cross Spokes */}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <mesh key={i} rotation={[(i * Math.PI) / 8, 0, 0]}>
+          <boxGeometry args={[0.012, 0.64, 0.012]} />
+          <meshStandardMaterial color="#e2e8f0" metalness={0.75} roughness={0.25} />
         </mesh>
       ))}
     </group>
@@ -47,184 +56,254 @@ export const BicycleRider: React.FC<BicycleRiderProps> = ({
   rearWheelRef,
   forkRef,
   crankRef,
-  leftLegRef,
-  rightLegRef,
+  torsoRef,
+  headRef,
+  leftThighRef,
+  leftCalfRef,
+  rightThighRef,
+  rightCalfRef,
   isBraking,
 }) => {
   return (
     <group ref={chassisRef}>
-      {/* Rear Wheel */}
-      <group ref={rearWheelRef} position={[0, 0.42, -0.68]}>
+      {/* Rear Wheel + Rear Mudguard */}
+      <group ref={rearWheelRef} position={[0, 0.43, -0.7]}>
         <SpokedWheel />
       </group>
+      <mesh position={[0, 0.43, -0.7]} rotation={[Math.PI * 0.25, Math.PI / 2, 0]}>
+        <torusGeometry args={[0.47, 0.032, 6, 16, Math.PI * 0.85]} />
+        <meshStandardMaterial color="#2b2135" metalness={0.35} roughness={0.45} />
+      </mesh>
 
-      {/* Steerable Front Fork + Front Wheel + Handlebars */}
-      <group ref={forkRef} position={[0, 0.42, 0.68]}>
+      {/* Steerable Front Fork + Front Wheel + Fender + Handlebars + Headlamp */}
+      <group ref={forkRef} position={[0, 0.43, 0.7]}>
         <group ref={frontWheelRef}>
-          <SpokedWheel />
+          <SpokedWheel isFront />
         </group>
-        {/* Front Fork Blades */}
-        <mesh position={[-0.07, 0.34, -0.06]} rotation={[0.22, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.024, 0.02, 0.72, 8]} />
-          <meshStandardMaterial color="#f4c430" metalness={0.45} roughness={0.35} />
+        {/* Front Mudguard */}
+        <mesh rotation={[Math.PI * 0.3, Math.PI / 2, 0]}>
+          <torusGeometry args={[0.47, 0.03, 6, 16, Math.PI * 0.75]} />
+          <meshStandardMaterial color="#2b2135" metalness={0.35} roughness={0.45} />
         </mesh>
-        <mesh position={[0.07, 0.34, -0.06]} rotation={[0.22, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.024, 0.02, 0.72, 8]} />
-          <meshStandardMaterial color="#f4c430" metalness={0.45} roughness={0.35} />
+        {/* Fork Blades & Crown */}
+        <mesh position={[-0.075, 0.35, -0.06]} rotation={[0.22, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.025, 0.02, 0.74, 8]} />
+          <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
         </mesh>
-        {/* Stem & Handlebars */}
-        <mesh position={[0, 0.78, -0.15]} rotation={[0.22, 0, 0]}>
-          <cylinderGeometry args={[0.028, 0.028, 0.36, 8]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.75} roughness={0.25} />
+        <mesh position={[0.075, 0.35, -0.06]} rotation={[0.22, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.025, 0.02, 0.74, 8]} />
+          <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
         </mesh>
-        <mesh position={[0, 0.94, -0.18]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.024, 0.024, 0.68, 8]} />
-          <meshStandardMaterial color="#1f2421" roughness={0.5} />
+        <mesh position={[0, 0.52, -0.1]}>
+          <boxGeometry args={[0.18, 0.055, 0.06]} />
+          <meshStandardMaterial color="#e2e8f0" metalness={0.8} roughness={0.2} />
         </mesh>
-        {/* Handlebar Grips */}
-        <mesh position={[-0.31, 0.94, -0.18]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.032, 0.032, 0.14, 8]} />
-          <meshStandardMaterial color="#e07a5f" roughness={0.7} />
+        {/* Stem & Cruiser Handlebars */}
+        <mesh position={[0, 0.79, -0.15]} rotation={[0.22, 0, 0]}>
+          <cylinderGeometry args={[0.028, 0.028, 0.38, 10]} />
+          <meshStandardMaterial color="#e2e8f0" metalness={0.82} roughness={0.2} />
         </mesh>
-        <mesh position={[0.31, 0.94, -0.18]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.032, 0.032, 0.14, 8]} />
-          <meshStandardMaterial color="#e07a5f" roughness={0.7} />
+        <mesh position={[0, 0.96, -0.18]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.022, 0.022, 0.72, 10]} />
+          <meshStandardMaterial color="#1f2421" metalness={0.5} roughness={0.4} />
         </mesh>
-        {/* Front Headlamp */}
-        <mesh position={[0, 0.78, -0.02]}>
-          <sphereGeometry args={[0.075, 10, 10]} />
-          <meshStandardMaterial emissive="#fff3b0" emissiveIntensity={2.0} color="#ffffff" />
+        {/* Ergonomic Grips & Brake Levers */}
+        <mesh position={[-0.33, 0.96, -0.18]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.14, 10]} />
+          <meshStandardMaterial color="#e07a5f" roughness={0.65} />
+        </mesh>
+        <mesh position={[0.33, 0.96, -0.18]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.14, 10]} />
+          <meshStandardMaterial color="#e07a5f" roughness={0.65} />
+        </mesh>
+        {/* Chrome Headlamp Housing & Beam */}
+        <mesh position={[0, 0.79, 0.01]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.075, 0.055, 0.12, 12]} />
+          <meshStandardMaterial color="#2b2135" metalness={0.6} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, 0.79, 0.075]}>
+          <sphereGeometry args={[0.065, 10, 10]} />
+          <meshStandardMaterial emissive="#fff3b0" emissiveIntensity={2.4} color="#ffffff" />
         </mesh>
       </group>
 
-      {/* Diamond Frame Tubes (Golden-Amber Cyber Frame) */}
-      {/* Top Tube */}
-      <mesh position={[0, 0.95, 0.09]} rotation={[1.55, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.032, 0.032, 0.88, 8]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
+      {/* Diamond Bicycle Frame Tubes (Metallic Golden-Amber) */}
+      <mesh position={[0, 0.97, 0.08]} rotation={[1.55, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.032, 0.032, 0.92, 10]} />
+        <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
       </mesh>
-      {/* Down Tube */}
-      <mesh position={[0, 0.72, 0.24]} rotation={[0.78, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.035, 0.035, 0.85, 8]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
+      <mesh position={[0, 0.73, 0.25]} rotation={[0.78, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.036, 0.036, 0.88, 10]} />
+        <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
       </mesh>
-      {/* Seat Tube */}
-      <mesh position={[0, 0.78, -0.22]} rotation={[-0.25, 0, 0]} castShadow>
-        <cylinderGeometry args={[0.032, 0.032, 0.72, 8]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
+      <mesh position={[0, 0.8, -0.23]} rotation={[-0.25, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.032, 0.032, 0.74, 10]} />
+        <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
       </mesh>
-      {/* Rear Stays */}
-      <mesh position={[-0.07, 0.65, -0.45]} rotation={[-0.85, 0, 0]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.65, 6]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
+      {/* Head Tube */}
+      <mesh position={[0, 0.94, 0.56]} rotation={[0.22, 0, 0]}>
+        <cylinderGeometry args={[0.042, 0.042, 0.24, 10]} />
+        <meshStandardMaterial color="#2b2135" metalness={0.5} roughness={0.35} />
       </mesh>
-      <mesh position={[0.07, 0.65, -0.45]} rotation={[-0.85, 0, 0]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.65, 6]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
+      {/* Water Bottle on Down Tube */}
+      <mesh position={[0, 0.74, 0.18]} rotation={[0.78, 0, 0]}>
+        <cylinderGeometry args={[0.048, 0.045, 0.22, 10]} />
+        <meshStandardMaterial color="#38bdf8" roughness={0.35} metalness={0.2} />
       </mesh>
-      <mesh position={[-0.07, 0.44, -0.42]} rotation={[1.55, 0, 0]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.56, 6]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
-      </mesh>
-      <mesh position={[0.07, 0.44, -0.42]} rotation={[1.55, 0, 0]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.56, 6]} />
-        <meshStandardMaterial color="#f4c430" metalness={0.4} roughness={0.35} />
+      {/* Rear Stays & Gear Rack */}
+      {[-0.075, 0.075].map((sx, idx) => (
+        <React.Fragment key={idx}>
+          <mesh position={[sx, 0.67, -0.47]} rotation={[-0.85, 0, 0]}>
+            <cylinderGeometry args={[0.02, 0.02, 0.68, 8]} />
+            <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
+          </mesh>
+          <mesh position={[sx, 0.45, -0.43]} rotation={[1.55, 0, 0]}>
+            <cylinderGeometry args={[0.02, 0.02, 0.58, 8]} />
+            <meshStandardMaterial color="#f4c430" metalness={0.55} roughness={0.28} />
+          </mesh>
+        </React.Fragment>
+      ))}
+      {/* Rear Pannier Rack */}
+      <mesh position={[0, 0.94, -0.68]}>
+        <boxGeometry args={[0.26, 0.03, 0.44]} />
+        <meshStandardMaterial color="#1f2421" metalness={0.5} roughness={0.4} />
       </mesh>
 
-      {/* Leather Saddle & Rear Brake Light */}
-      <mesh position={[0, 1.12, -0.28]} castShadow>
-        <boxGeometry args={[0.22, 0.08, 0.34]} />
-        <meshStandardMaterial color="#3d2b1f" roughness={0.75} />
+      {/* Leather Saddle & Tail Brake Light */}
+      <mesh position={[0, 1.15, -0.3]} castShadow>
+        <boxGeometry args={[0.22, 0.075, 0.34]} />
+        <meshStandardMaterial color="#4a2c20" roughness={0.65} />
       </mesh>
-      <mesh position={[0, 0.96, -0.44]}>
-        <boxGeometry args={[0.1, 0.07, 0.05]} />
+      <mesh position={[0, 0.93, -0.9]}>
+        <boxGeometry args={[0.12, 0.065, 0.04]} />
         <meshStandardMaterial
           emissive="#ef233c"
-          emissiveIntensity={isBraking ? 3.2 : 1.0}
+          emissiveIntensity={isBraking ? 3.5 : 1.1}
           color="#ef233c"
         />
       </mesh>
 
-      {/* Bottom Bracket Crankset & Pedals */}
-      <group ref={crankRef} position={[0, 0.46, -0.08]}>
+      {/* Bottom Bracket Chainring & Crank Arms */}
+      <group ref={crankRef} position={[0, 0.47, -0.08]}>
         <mesh rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.11, 0.11, 0.04, 14]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.75} roughness={0.25} />
+          <cylinderGeometry args={[0.12, 0.12, 0.035, 16]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.85} roughness={0.2} />
         </mesh>
-        {/* Left Crank Arm + Pedal */}
-        <mesh position={[-0.12, 0.08, 0]}>
-          <boxGeometry args={[0.03, 0.2, 0.04]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.7} />
+        <mesh position={[-0.12, 0.085, 0]}>
+          <boxGeometry args={[0.028, 0.21, 0.04]} />
+          <meshStandardMaterial color="#e2e8f0" metalness={0.8} />
         </mesh>
-        <mesh position={[-0.17, 0.16, 0]}>
-          <boxGeometry args={[0.1, 0.03, 0.08]} />
-          <meshStandardMaterial color="#1f2421" />
+        <mesh position={[-0.17, 0.175, 0]}>
+          <boxGeometry args={[0.1, 0.028, 0.08]} />
+          <meshStandardMaterial color="#1a1d20" />
         </mesh>
-        {/* Right Crank Arm + Pedal */}
-        <mesh position={[0.12, -0.08, 0]}>
-          <boxGeometry args={[0.03, 0.2, 0.04]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.7} />
+        <mesh position={[0.12, -0.085, 0]}>
+          <boxGeometry args={[0.028, 0.21, 0.04]} />
+          <meshStandardMaterial color="#e2e8f0" metalness={0.8} />
         </mesh>
-        <mesh position={[0.17, -0.16, 0]}>
-          <boxGeometry args={[0.1, 0.03, 0.08]} />
-          <meshStandardMaterial color="#1f2421" />
+        <mesh position={[0.17, -0.175, 0]}>
+          <boxGeometry args={[0.1, 0.028, 0.08]} />
+          <meshStandardMaterial color="#1a1d20" />
         </mesh>
       </group>
 
-      {/* ── Stylized Cyber Explorer Rider ── */}
-      {/* Torso leaning gently toward handlebars */}
-      <mesh position={[0, 1.48, -0.08]} rotation={[0.42, 0, 0]} castShadow>
-        <boxGeometry args={[0.44, 0.62, 0.26]} />
-        <meshStandardMaterial color="#2b2135" roughness={0.6} />
-      </mesh>
-      {/* Cream Accent Collar / Backpack Strap */}
-      <mesh position={[0, 1.54, -0.21]} rotation={[0.42, 0, 0]} castShadow>
-        <boxGeometry args={[0.32, 0.44, 0.12]} />
-        <meshStandardMaterial color="#e07a5f" roughness={0.7} />
-      </mesh>
-      {/* Head & Helmet/Visor */}
-      <mesh position={[0, 1.92, 0.12]} castShadow>
-        <sphereGeometry args={[0.21, 14, 14]} />
-        <meshStandardMaterial color="#e0b899" roughness={0.6} />
-      </mesh>
-      {/* Sleek Helmet */}
-      <mesh position={[0, 2.0, 0.1]} castShadow>
-        <sphereGeometry args={[0.23, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
-        <meshStandardMaterial color="#f4c430" roughness={0.35} metalness={0.25} />
-      </mesh>
-      {/* Cyber Visor Shades */}
-      <mesh position={[0, 1.91, 0.31]}>
-        <boxGeometry args={[0.26, 0.075, 0.05]} />
-        <meshStandardMaterial color="#111827" metalness={0.7} roughness={0.2} />
-      </mesh>
-      {/* Arms reaching to Handlebars */}
-      <mesh position={[-0.25, 1.52, 0.2]} rotation={[1.08, 0, -0.16]} castShadow>
-        <boxGeometry args={[0.12, 0.58, 0.12]} />
-        <meshStandardMaterial color="#2b2135" roughness={0.65} />
-      </mesh>
-      <mesh position={[0.25, 1.52, 0.2]} rotation={[1.08, 0, 0.16]} castShadow>
-        <boxGeometry args={[0.12, 0.58, 0.12]} />
-        <meshStandardMaterial color="#2b2135" roughness={0.65} />
+      {/* ── Articulated Cyber Explorer Rider ── */}
+      {/* Pelvis / Hip Pivot */}
+      <mesh position={[0, 1.19, -0.26]} castShadow>
+        <boxGeometry args={[0.36, 0.16, 0.24]} />
+        <meshStandardMaterial color="#2b2d42" roughness={0.75} />
       </mesh>
 
-      {/* Animated Pedaling Legs */}
-      <group ref={leftLegRef} position={[-0.17, 1.06, -0.22]}>
-        <mesh position={[0, -0.28, 0.1]} rotation={[-0.35, 0, 0]} castShadow>
-          <boxGeometry args={[0.14, 0.56, 0.15]} />
-          <meshStandardMaterial color="#3d3448" roughness={0.75} />
+      {/* Articulated Upper Torso + Head + Arms */}
+      <group ref={torsoRef} position={[0, 1.24, -0.24]}>
+        {/* Torso Jacket */}
+        <mesh position={[0, 0.29, 0.12]} rotation={[0.38, 0, 0]} castShadow>
+          <boxGeometry args={[0.42, 0.58, 0.25]} />
+          <meshStandardMaterial color="#2b2135" roughness={0.62} />
         </mesh>
-      </group>
-      <group ref={rightLegRef} position={[0.17, 1.06, -0.22]}>
-        <mesh position={[0, -0.28, 0.1]} rotation={[-0.35, 0, 0]} castShadow>
-          <boxGeometry args={[0.14, 0.56, 0.15]} />
-          <meshStandardMaterial color="#3d3448" roughness={0.75} />
+        {/* Terracotta Tech Backpack */}
+        <mesh position={[0, 0.32, -0.04]} rotation={[0.38, 0, 0]} castShadow>
+          <boxGeometry args={[0.32, 0.44, 0.14]} />
+          <meshStandardMaterial color="#e07a5f" roughness={0.65} />
+        </mesh>
+        <mesh position={[0, 0.36, -0.115]} rotation={[0.38, 0, 0]}>
+          <boxGeometry args={[0.24, 0.05, 0.02]} />
+          <meshStandardMaterial emissive="#ffd166" emissiveIntensity={1.2} color="#ffd166" />
+        </mesh>
+
+        {/* Articulated Head & Helmet */}
+        <group ref={headRef} position={[0, 0.65, 0.28]}>
+          <mesh castShadow>
+            <sphereGeometry args={[0.2, 16, 16]} />
+            <meshStandardMaterial color="#e0b899" roughness={0.58} />
+          </mesh>
+          <mesh position={[0, 0.08, -0.02]} castShadow>
+            <sphereGeometry args={[0.225, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
+            <meshStandardMaterial color="#f4c430" roughness={0.32} metalness={0.3} />
+          </mesh>
+          {/* Helmet Vents */}
+          <mesh position={[0, 0.19, 0.06]}>
+            <boxGeometry args={[0.12, 0.04, 0.18]} />
+            <meshStandardMaterial color="#2b2135" roughness={0.5} />
+          </mesh>
+          {/* Visor Shades */}
+          <mesh position={[0, 0, 0.185]}>
+            <boxGeometry args={[0.25, 0.07, 0.05]} />
+            <meshStandardMaterial color="#0f172a" metalness={0.85} roughness={0.12} />
+          </mesh>
+        </group>
+
+        {/* Left & Right Arms reaching to Handlebars */}
+        <mesh position={[-0.25, 0.28, 0.38]} rotation={[1.05, 0, -0.16]} castShadow>
+          <boxGeometry args={[0.115, 0.56, 0.115]} />
+          <meshStandardMaterial color="#2b2135" roughness={0.62} />
+        </mesh>
+        <mesh position={[0.25, 0.28, 0.38]} rotation={[1.05, 0, 0.16]} castShadow>
+          <boxGeometry args={[0.115, 0.56, 0.115]} />
+          <meshStandardMaterial color="#2b2135" roughness={0.62} />
         </mesh>
       </group>
 
-      {/* Subtle Ground Ring Indicator */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
-        <ringGeometry args={[0.75, 0.9, 28]} />
-        <meshBasicMaterial color={isBraking ? '#ef233c' : '#f4c430'} transparent opacity={0.48} />
+      {/* Two-Segment Articulated Left Leg (Thigh -> Knee -> Calf -> Shoe) */}
+      <group ref={leftThighRef} position={[-0.16, 1.13, -0.22]}>
+        <mesh position={[0, -0.16, 0.07]} rotation={[-0.38, 0, 0]} castShadow>
+          <boxGeometry args={[0.13, 0.36, 0.14]} />
+          <meshStandardMaterial color="#334155" roughness={0.75} />
+        </mesh>
+        <group ref={leftCalfRef} position={[0, -0.32, 0.14]}>
+          <mesh position={[0, -0.17, -0.04]} rotation={[0.22, 0, 0]} castShadow>
+            <boxGeometry args={[0.105, 0.36, 0.11]} />
+            <meshStandardMaterial color="#334155" roughness={0.75} />
+          </mesh>
+          <mesh position={[0, -0.35, 0.03]} castShadow>
+            <boxGeometry args={[0.11, 0.08, 0.2]} />
+            <meshStandardMaterial color="#e07a5f" roughness={0.6} />
+          </mesh>
+        </group>
+      </group>
+
+      {/* Two-Segment Articulated Right Leg */}
+      <group ref={rightThighRef} position={[0.16, 1.13, -0.22]}>
+        <mesh position={[0, -0.16, 0.07]} rotation={[-0.38, 0, 0]} castShadow>
+          <boxGeometry args={[0.13, 0.36, 0.14]} />
+          <meshStandardMaterial color="#334155" roughness={0.75} />
+        </mesh>
+        <group ref={rightCalfRef} position={[0, -0.32, 0.14]}>
+          <mesh position={[0, -0.17, -0.04]} rotation={[0.22, 0, 0]} castShadow>
+            <boxGeometry args={[0.105, 0.36, 0.11]} />
+            <meshStandardMaterial color="#334155" roughness={0.75} />
+          </mesh>
+          <mesh position={[0, -0.35, 0.03]} castShadow>
+            <boxGeometry args={[0.11, 0.08, 0.2]} />
+            <meshStandardMaterial color="#e07a5f" roughness={0.6} />
+          </mesh>
+        </group>
+      </group>
+
+      {/* Ground Glow Ring */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, 0]}>
+        <ringGeometry args={[0.76, 0.89, 28]} />
+        <meshBasicMaterial color={isBraking ? '#ef233c' : '#f4c430'} transparent opacity={0.42} />
       </mesh>
     </group>
   );
