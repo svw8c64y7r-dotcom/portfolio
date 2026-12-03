@@ -229,11 +229,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal, onOpenSearch,
               <button
                 type="button"
                 onClick={() => { if (playClick) playClick(); onSwitch3D(); }}
-                aria-label="Explore 3D Cyber City"
+                aria-label="Explore 3D Bicycle Journey"
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold"
                 style={{ background: 'rgba(100,120,200,0.16)', border: '1px solid rgba(100,120,200,0.35)', color: '#a5b4fc' }}
               >
-                <span>🏙️</span>
+                <span>🚲</span>
                 <span>3D</span>
               </button>
             )}

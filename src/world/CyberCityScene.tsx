@@ -60,7 +60,7 @@ const CyberCityScene: React.FC<CyberCitySceneProps> = ({
     <Canvas
       shadows={!isMobile}
       dpr={isMobile ? [1, 1.25] : [1, 1.75]}
-      camera={{ position: [6, 8.2, 99], fov: isMobile ? 58 : 48, near: 0.5, far: 320 }}
+      camera={{ position: [6, 8.2, 99], fov: isMobile ? 62 : 48, near: 0.5, far: 320 }}
       gl={{ antialias: !isMobile, powerPreference: 'high-performance' }}
       onCreated={() => {
         onReady?.();
@@ -95,7 +95,7 @@ const CyberCityScene: React.FC<CyberCitySceneProps> = ({
       <RoadSystem />
       <CyberSpireTower />
       <CyberAtomiumMonument onSelectContact={() => onInteract('contact')} />
-      <SurroundingCitySkyline />
+      <SurroundingCitySkyline isMobile={isMobile} />
       <Streetlights />
       <Trees />
       <AmbientParticles reducedMotion={reducedMotion} isMobile={isMobile} />
@@ -125,6 +125,7 @@ const CyberCityScene: React.FC<CyberCitySceneProps> = ({
         started={started}
         disabled={modalOpen}
         reducedMotion={reducedMotion}
+        isMobile={isMobile}
       />
     </Canvas>
   );

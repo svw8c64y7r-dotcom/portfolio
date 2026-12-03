@@ -69,11 +69,11 @@ export function TouchJoystick({ onMove, onStop, label }: JoystickProps) {
         data-no-cam
         style={{
           position: 'relative',
-          width: 96,
-          height: 96,
+          width: 84,
+          height: 84,
           borderRadius: '50%',
-          background: 'rgba(43, 33, 53, 0.42)',
-          border: '2px solid rgba(244, 196, 48, 0.65)',
+          background: 'rgba(43, 33, 53, 0.45)',
+          border: '2px solid rgba(244, 196, 48, 0.7)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -84,8 +84,8 @@ export function TouchJoystick({ onMove, onStop, label }: JoystickProps) {
         <div
           ref={knobRef}
           style={{
-            width: 40,
-            height: 40,
+            width: 36,
+            height: 36,
             borderRadius: '50%',
             background: '#f4c430',
             transition: 'transform 0.05s',
@@ -122,13 +122,13 @@ export function MobileControls({
     <div
       style={{
         position: 'fixed',
-        bottom: 24,
+        bottom: 'calc(18px + env(safe-area-inset-bottom, 0px))',
         left: 0,
         right: 0,
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'flex-end',
-        padding: '0 18px',
+        padding: '0 14px',
         zIndex: 200,
         pointerEvents: 'none',
       }}
@@ -147,14 +147,14 @@ export function MobileControls({
           onTouchCancel={onBrakeEnd}
           data-no-cam
           style={{
-            width: 56,
-            height: 56,
+            width: 52,
+            height: 52,
             borderRadius: '50%',
-            background: 'rgba(239, 68, 68, 0.85)',
+            background: 'rgba(239, 68, 68, 0.88)',
             border: '2px solid #fecdd3',
             color: '#ffffff',
             fontFamily: 'monospace',
-            fontSize: 10,
+            fontSize: 9.5,
             fontWeight: 'bold',
             cursor: 'pointer',
           }}
@@ -167,14 +167,14 @@ export function MobileControls({
           onClick={onInteract}
           data-no-cam
           style={{
-            width: 72,
-            height: 72,
+            width: 64,
+            height: 64,
             borderRadius: '50%',
-            background: nearBuilding ? '#f4c430' : 'rgba(244, 196, 48, 0.75)',
+            background: nearBuilding ? '#f4c430' : 'rgba(244, 196, 48, 0.78)',
             border: `2px solid ${nearBuilding ? '#ffffff' : '#f4c430'}`,
             color: '#1b1424',
             fontFamily: 'monospace',
-            fontSize: 11,
+            fontSize: 10.5,
             fontWeight: 'bold',
             cursor: 'pointer',
             letterSpacing: '0.06em',
@@ -191,9 +191,9 @@ export function MobileControls({
           style={{
             background: 'rgba(43, 33, 53, 0.86)',
             color: '#fff3b0',
-            padding: '2px 8px',
+            padding: '2px 7px',
             borderRadius: 999,
-            fontSize: 9.5,
+            fontSize: 9,
             fontFamily: 'monospace',
             fontWeight: 700,
           }}
@@ -203,8 +203,8 @@ export function MobileControls({
         <div
           data-no-cam
           style={{
-            width: 76,
-            height: 76,
+            width: 68,
+            height: 68,
             borderRadius: '50%',
             background: 'rgba(43, 33, 53, 0.35)',
             border: '2px dashed rgba(244, 196, 48, 0.65)',
@@ -215,8 +215,8 @@ export function MobileControls({
             pointerEvents: 'none',
           }}
         >
-          <span style={{ fontSize: 16 }}>👆</span>
-          <span style={{ fontSize: 10, color: '#fff8ee', fontFamily: 'monospace', fontWeight: 700 }}>
+          <span style={{ fontSize: 15 }}>👆</span>
+          <span style={{ fontSize: 9.5, color: '#fff8ee', fontFamily: 'monospace', fontWeight: 700 }}>
             ◀ ▶
           </span>
         </div>

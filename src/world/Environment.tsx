@@ -228,13 +228,14 @@ export function CyberAtomiumMonument({ onSelectContact }: { onSelectContact: () 
 }
 
 // ─── Surrounding Warm Stylized Skyline Backdrop ───────────────────────────────
-export function SurroundingCitySkyline() {
+export function SurroundingCitySkyline({ isMobile = false }: { isMobile?: boolean }) {
   const blocks = useMemo(() => {
     const palette = ['#d98a6c', '#e5989b', '#b56576', '#e07a5f', '#c99789', '#9a8c98'];
     const roofPalette = ['#6d597a', '#4a4e69', '#5e548e', '#7f4f24'];
     const items: Array<{ x: number; z: number; w: number; h: number; d: number; color: string; roof: string }> = [];
 
-    for (let i = 0; i < 16; i++) {
+    const step = isMobile ? 2 : 1;
+    for (let i = 0; i < 16; i += step) {
       const z = 70 - i * 13;
       items.push({
         x: -60 - (i % 3) * 5,

@@ -96,7 +96,7 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('3d')}
-              className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-mono font-bold shadow-2xl transition-transform hover:scale-105"
+              className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 sm:bottom-6 sm:left-6 z-40 inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-mono font-bold shadow-2xl transition-transform hover:scale-105"
               style={{
                 background: '#B9A16A',
                 color: '#10110F',

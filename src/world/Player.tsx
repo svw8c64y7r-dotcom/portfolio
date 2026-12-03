@@ -14,6 +14,7 @@ interface PlayerProps {
   started: boolean;
   disabled?: boolean;
   reducedMotion?: boolean;
+  isMobile?: boolean;
 }
 
 const MAX_FORWARD_SPEED = 14.5;
@@ -67,6 +68,7 @@ export function Player({
   started,
   disabled,
   reducedMotion = false,
+  isMobile = false,
 }: PlayerProps) {
   const { camera } = useThree();
 
@@ -314,13 +316,15 @@ export function Player({
       }
     }
 
-    // Third-person camera following behind & slightly above the bicycle
+    // Third-person camera following behind & slightly above the bicycle (wider framing on portrait mobile)
+    const camDist = isMobile ? 14.2 : CAMERA_DISTANCE;
+    const camHeight = isMobile ? 6.2 : CAMERA_HEIGHT;
     const desiredCamAngle = heading.current + Math.PI + camOrbitOffset.current;
-    const camTargetX = position.current.x + Math.sin(desiredCamAngle) * CAMERA_DISTANCE;
-    const camTargetZ = position.current.z + Math.cos(desiredCamAngle) * CAMERA_DISTANCE;
+    const camTargetX = position.current.x + Math.sin(desiredCamAngle) * camDist;
+    const camTargetZ = position.current.z + Math.cos(desiredCamAngle) * camDist;
     const camLerp = reducedMotion ? 0.18 : 0.085;
     camera.position.lerp(
-      new THREE.Vector3(camTargetX, position.current.y + CAMERA_HEIGHT, camTargetZ),
+      new THREE.Vector3(camTargetX, position.current.y + camHeight, camTargetZ),
       camLerp
     );
     camera.lookAt(

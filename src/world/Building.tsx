@@ -365,9 +365,12 @@ export function Building({
               cursor: 'pointer',
               boxShadow: '0 8px 24px rgba(244, 196, 48, 0.55)',
               whiteSpace: 'nowrap',
+              maxWidth: isMobile ? '210px' : 'none',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
             }}
           >
-            {isMobile ? `TAP TO EXPLORE ${def.label}` : `PRESS E TO EXPLORE ${def.label}`}
+            {isMobile ? `TAP: ${def.label}` : `PRESS E TO EXPLORE ${def.label}`}
           </button>
         </Html>
       )}

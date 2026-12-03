@@ -201,7 +201,7 @@ export const CyberCityExperience: React.FC<CyberCityExperienceProps> = ({
   const anyModalOpen = activeSection !== null || worldMapOpen;
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#f2a882] select-none">
+    <div className="relative w-screen h-[100dvh] overflow-hidden bg-[#f2a882] select-none">
       {!sceneReady && <LoadingScreen onSkipTo2D={onSwitchTo2D} />}
 
       <Suspense fallback={<LoadingScreen onSkipTo2D={onSwitchTo2D} />}>
