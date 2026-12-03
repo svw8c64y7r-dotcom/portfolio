@@ -23,7 +23,7 @@ import { initUtmTracking } from './utils/analytics';
 import { CyberCityExperience } from './world/CyberCityExperience';
 
 export const App: React.FC = () => {
-  const [viewMode, setViewMode] = useState<'3d' | '2d'>('2d');
+  const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isNotFound, setIsNotFound] = useState(false);
@@ -103,9 +103,9 @@ export const App: React.FC = () => {
                 border: '2px solid #F5F3ED',
               }}
             >
-              <span>🏙️</span>
-              <span className="sm:hidden">3D City</span>
-              <span className="hidden sm:inline">Explore 3D Cyber City</span>
+              <span>🚲</span>
+              <span className="sm:hidden">3D Ride</span>
+              <span className="hidden sm:inline">Explore 3D Bicycle Journey</span>
             </button>
             {/* Top Editorial Scroll Progress Bar */}
             <div

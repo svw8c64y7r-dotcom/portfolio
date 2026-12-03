@@ -1,24 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
-  Compass,
+  Map as MapIcon,
   Volume2,
   VolumeX,
-  Maximize2,
-  Minimize2,
   FileText,
   MapPin,
   LayoutGrid,
   Sparkles,
-  ChevronDown,
+  GitFork,
 } from 'lucide-react';
-import { BUILDINGS, BuildingDef } from './WorldData';
+import { BuildingDef } from './WorldData';
 import { Minimap } from './Minimap';
 
 interface HudOverlayProps {
   nearestBuilding: BuildingDef | null;
   playerPos: { x: number; z: number };
-  onNavigateBuilding: (b: BuildingDef) => void;
-  onOpenSection: (sectionId: string) => void;
+  onNavigateBuilding: (b: BuildingDef, openModal?: boolean) => void;
+  onOpenWorldMap: () => void;
+  onReturnToJunction: () => void;
   onOpenResumeModal: () => void;
   onSwitchTo2D: () => void;
   soundEnabled: boolean;
@@ -27,11 +26,25 @@ interface HudOverlayProps {
   onToggleReducedMotion: () => void;
 }
 
+function getRouteDistrictLabel(pos: { x: number; z: number }): string {
+  if (pos.x > 12 && pos.z <= 12 && pos.z >= -56) return 'Right Path · Red Team District';
+  if (pos.x < -12 && pos.z <= 12 && pos.z >= -56) return 'Left Path · Blue Team District';
+  if (pos.z > 68) return 'Entry Road · Welcome Gate Ahead';
+  if (pos.z > 42) return '1 · Intro & About Me Road';
+  if (pos.z > 14) return '2 · Experience District';
+  if (pos.z > -4) return 'Junction · Right Red Team / Left Blue Team';
+  if (pos.z > -54) return 'Bypass Avenue · Districts';
+  if (pos.z > -80) return '3 · Central Projects & AI District';
+  if (pos.z > -120) return '4 · CTF Arena, Campus & Research';
+  return '5 · Final Contact & Resume Station';
+}
+
 export const HudOverlay: React.FC<HudOverlayProps> = ({
   nearestBuilding,
   playerPos,
   onNavigateBuilding,
-  onOpenSection,
+  onOpenWorldMap,
+  onReturnToJunction,
   onOpenResumeModal,
   onSwitchTo2D,
   soundEnabled,
@@ -39,34 +52,25 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   reducedMotion,
   onToggleReducedMotion,
 }) => {
-  const [navOpen, setNavOpen] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
-    } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
-    }
-  };
+  const routeLabel = getRouteDistrictLabel(playerPos);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-5">
+    <div className="pointer-events-none fixed inset-0 z-30 flex flex-col justify-between p-3.5 sm:p-5">
       {/* Top Bar */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          {/* Compact Identity Badge */}
+          {/* Identity Badge */}
           <div
             className="pointer-events-auto px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full flex items-center gap-2 shadow-xl shrink-0"
             style={{
               background: 'rgba(16, 17, 15, 0.88)',
-              border: '1px solid rgba(185, 161, 106, 0.28)',
+              border: '1px solid rgba(185, 161, 106, 0.3)',
               backdropFilter: 'blur(12px)',
             }}
           >
             <div
               className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-editorial font-bold text-xs shrink-0"
-              style={{ background: '#B9A16A', color: '#10110F' }}
+              style={{ background: '#f4c430', color: '#10110F' }}
             >
               R
             </div>
@@ -77,115 +81,62 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               <span className="hidden sm:block text-xs sm:text-sm font-bold tracking-wide text-[#F5F3ED]">
                 Sri Ragav Surya A.
               </span>
-              <span className="hidden md:block text-[10px] font-mono text-[#B9A16A]">
+              <span className="hidden md:block text-[10px] font-mono text-[#ffd166]">
                 Cybersecurity Engineer
               </span>
             </div>
           </div>
 
-          {/* Right Controls — single clean row on mobile, full controls on desktop */}
-          <div className="pointer-events-auto flex items-center justify-end gap-1.5 sm:gap-2 relative shrink-0">
-            {/* Quick Navigation Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setNavOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-mono font-semibold transition-colors shadow-lg whitespace-nowrap"
-                style={{
-                  background: 'rgba(16, 17, 15, 0.9)',
-                  border: '1px solid rgba(185, 161, 106, 0.35)',
-                  color: '#F5F3ED',
-                  backdropFilter: 'blur(12px)',
-                }}
-              >
-                <Compass className="w-3.5 h-3.5 text-[#B9A16A] shrink-0" />
-                <span>Locations</span>
-                <ChevronDown className={`w-3 h-3 transition-transform ${navOpen ? 'rotate-180' : ''}`} />
-              </button>
+          {/* Right Controls — clean single row on mobile */}
+          <div className="pointer-events-auto flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenWorldMap}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-mono font-semibold shadow-lg whitespace-nowrap cursor-pointer"
+              style={{
+                background: 'rgba(16, 17, 15, 0.9)',
+                border: '1px solid rgba(244, 196, 48, 0.45)',
+                color: '#F5F3ED',
+                backdropFilter: 'blur(12px)',
+              }}
+              title="Open World Map & Navigation (ESC)"
+            >
+              <MapIcon className="w-3.5 h-3.5 text-[#ffd166] shrink-0" />
+              <span>Map</span>
+              <span className="hidden md:inline text-[10px] text-[#DDD9D0]">(ESC)</span>
+            </button>
 
-              {navOpen && (
-                <div
-                  className="absolute right-0 mt-2 w-64 rounded-2xl p-2 shadow-2xl z-50 space-y-1 max-h-[70vh] overflow-y-auto"
-                  style={{
-                    background: 'rgba(20, 21, 18, 0.97)',
-                    border: '1px solid rgba(185, 161, 106, 0.28)',
-                    backdropFilter: 'blur(16px)',
-                  }}
-                >
-                  <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-[#DDD9D0]">
-                    Fast Travel & Explore
-                  </div>
-                  {BUILDINGS.map((b) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => {
-                        setNavOpen(false);
-                        onNavigateBuilding(b);
-                        onOpenSection(b.section);
-                      }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition-colors hover:bg-[rgba(185,161,106,0.14)]"
-                      style={{ color: '#F5F3ED' }}
-                    >
-                      <span className="flex items-center gap-2 font-medium">
-                        <span>{b.icon}</span>
-                        <span>{b.label}</span>
-                      </span>
-                      <span className="text-[10px] font-mono text-[#DDD9D0]">{b.sublabel}</span>
-                    </button>
-                  ))}
+            <button
+              type="button"
+              onClick={onReturnToJunction}
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-mono font-semibold shadow-lg whitespace-nowrap cursor-pointer"
+              style={{
+                background: 'rgba(16, 17, 15, 0.9)',
+                border: '1px solid rgba(245, 243, 237, 0.16)',
+                color: '#EAE7E0',
+                backdropFilter: 'blur(12px)',
+              }}
+              title="Return to Red Team / Blue Team Junction"
+            >
+              <GitFork className="w-3.5 h-3.5 text-[#ffd166] shrink-0" />
+              <span>Junction</span>
+            </button>
 
-                  {/* Mobile-accessible Sound & Reduced Motion toggles inside menu */}
-                  <div
-                    className="flex lg:hidden items-center justify-between gap-2 pt-2 mt-1 px-2"
-                    style={{ borderTop: '1px solid rgba(245, 243, 237, 0.1)' }}
-                  >
-                    <button
-                      type="button"
-                      onClick={onToggleSound}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-mono"
-                      style={{
-                        background: 'rgba(245,243,237,0.06)',
-                        color: soundEnabled ? '#B9A16A' : '#DDD9D0',
-                      }}
-                    >
-                      {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                      <span>{soundEnabled ? 'Sound On' : 'Muted'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onToggleReducedMotion}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-mono"
-                      style={{
-                        background: 'rgba(245,243,237,0.06)',
-                        color: reducedMotion ? '#B9A16A' : '#DDD9D0',
-                      }}
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>{reducedMotion ? 'Motion Off' : 'Motion On'}</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Direct Resume Button */}
             <button
               type="button"
               onClick={onOpenResumeModal}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-transform hover:scale-105 shadow-lg whitespace-nowrap"
-              style={{ background: '#B9A16A', color: '#10110F' }}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-transform hover:scale-105 shadow-lg whitespace-nowrap cursor-pointer"
+              style={{ background: '#f4c430', color: '#10110F' }}
               title="View & Download Resume"
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
               <span>Resume</span>
             </button>
 
-            {/* 2D Classic View Switch */}
             <button
               type="button"
               onClick={onSwitchTo2D}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-mono font-bold transition-transform hover:scale-105 shadow-lg whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-mono font-bold transition-transform hover:scale-105 shadow-lg whitespace-nowrap cursor-pointer"
               style={{
                 background: '#F5F3ED',
                 border: '1.5px solid #B9A16A',
@@ -197,16 +148,14 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               <span>2D View</span>
             </button>
 
-            {/* Desktop-only utility icons (kept in Locations menu on mobile/tablet) */}
             <button
               type="button"
               onClick={onToggleReducedMotion}
-              className="hidden lg:inline-flex p-2 rounded-full transition-colors shadow-lg"
+              className="hidden lg:inline-flex p-2 rounded-full transition-colors shadow-lg cursor-pointer"
               style={{
                 background: 'rgba(16, 17, 15, 0.88)',
                 border: `1px solid ${reducedMotion ? '#B9A16A' : 'rgba(245, 243, 237, 0.14)'}`,
-                color: reducedMotion ? '#B9A16A' : '#DDD9D0',
-                backdropFilter: 'blur(12px)',
+                color: reducedMotion ? '#ffd166' : '#DDD9D0',
               }}
               title={reducedMotion ? 'Reduced Motion: ON' : 'Reduced Motion: OFF'}
               aria-label="Toggle reduced motion"
@@ -217,100 +166,84 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             <button
               type="button"
               onClick={onToggleSound}
-              className="hidden lg:inline-flex p-2 rounded-full transition-colors shadow-lg"
+              className="hidden lg:inline-flex p-2 rounded-full transition-colors shadow-lg cursor-pointer"
               style={{
                 background: 'rgba(16, 17, 15, 0.88)',
                 border: '1px solid rgba(245, 243, 237, 0.14)',
-                color: soundEnabled ? '#B9A16A' : '#DDD9D0',
-                backdropFilter: 'blur(12px)',
+                color: soundEnabled ? '#ffd166' : '#DDD9D0',
               }}
               title={soundEnabled ? 'Mute Audio' : 'Enable Audio'}
               aria-label="Toggle sound"
             >
               {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
             </button>
-
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="hidden lg:inline-flex p-2 rounded-full transition-colors shadow-lg"
-              style={{
-                background: 'rgba(16, 17, 15, 0.88)',
-                border: '1px solid rgba(245, 243, 237, 0.14)',
-                color: '#DDD9D0',
-                backdropFilter: 'blur(12px)',
-              }}
-              title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-              aria-label="Toggle fullscreen"
-            >
-              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-            </button>
           </div>
         </div>
 
-        {/* Clean single-line Location Status Pill */}
+        {/* Route / Proximity Indicator */}
         <div
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full self-start text-[11px] font-mono max-w-[85vw] truncate"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full self-start text-[11px] font-mono max-w-[90vw] truncate"
           style={{
-            background: 'rgba(16, 17, 15, 0.78)',
-            border: '1px solid rgba(245, 243, 237, 0.12)',
+            background: 'rgba(16, 17, 15, 0.82)',
+            border: `1px solid ${nearestBuilding ? 'rgba(244,196,48,0.55)' : 'rgba(245,243,237,0.14)'}`,
             backdropFilter: 'blur(10px)',
-            color: nearestBuilding ? '#B9A16A' : '#E2E8F0',
+            color: nearestBuilding ? '#ffd166' : '#F5F3ED',
           }}
         >
-          <MapPin className="w-3 h-3 shrink-0 text-[#B9A16A]" />
+          <MapPin className="w-3 h-3 shrink-0 text-[#ffd166]" />
           <span className="truncate">
             {nearestBuilding
-              ? `${nearestBuilding.icon} ${nearestBuilding.label} (${nearestBuilding.sublabel})`
-              : 'Sunset Boulevard · Ride Forward'}
+              ? `${nearestBuilding.icon} ${nearestBuilding.label} — Press E / Tap Enter`
+              : routeLabel}
           </span>
         </div>
       </div>
 
       {/* Bottom Bar */}
       <div className="flex items-end justify-between gap-4">
-        {/* Controls Hint (Desktop) */}
         <div
           className="hidden md:flex items-center gap-3 px-4 py-2.5 rounded-2xl text-[11px] font-mono pointer-events-auto shadow-xl"
           style={{
-            background: 'rgba(16, 17, 15, 0.82)',
-            border: '1px solid rgba(245, 243, 237, 0.1)',
+            background: 'rgba(16, 17, 15, 0.84)',
+            border: '1px solid rgba(245, 243, 237, 0.12)',
             backdropFilter: 'blur(12px)',
             color: '#DDD9D0',
           }}
         >
           <span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#F5F3ED] border border-[rgba(245,243,237,0.12)]">
-              WASD
+            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#F5F3ED] border border-white/15">
+              W A S D
             </kbd>{' '}
-            / Arrows Move
+            / Arrows Ride
           </span>
           <span>·</span>
           <span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#F5F3ED] border border-[rgba(245,243,237,0.12)]">
-              Shift
+            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#F5F3ED] border border-white/15">
+              Space
             </kbd>{' '}
-            Run
+            Brake
           </span>
           <span>·</span>
           <span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#B9A16A] border border-[rgba(185,161,106,0.3)]">
+            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#ffd166] border border-[#B9A16A]/40">
               E
             </kbd>{' '}
-            or Click Building
+            Explore Building
           </span>
           <span>·</span>
-          <span>Drag to Orbit</span>
+          <span>
+            <kbd className="px-1.5 py-0.5 rounded bg-[#222420] text-[#F5F3ED] border border-white/15">
+              ESC
+            </kbd>{' '}
+            World Map
+          </span>
         </div>
 
-        {/* Minimap (hidden on small mobile so it never overlaps touch controls; use Locations menu on mobile) */}
         <div className="hidden sm:block pointer-events-auto ml-auto">
           <Minimap
             playerPos={playerPos}
-            onSelectBuilding={(b) => {
-              onNavigateBuilding(b);
-              onOpenSection(b.section);
-            }}
+            onSelectBuilding={(b) => onNavigateBuilding(b, false)}
+            onOpenWorldMap={onOpenWorldMap}
           />
         </div>
       </div>

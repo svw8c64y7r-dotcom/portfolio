@@ -1,6 +1,5 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useRef } from 'react';
 
-// ── Reusable virtual joystick ─────────────────────────────────────────────────
 interface JoystickProps {
   onMove: (dx: number, dy: number) => void;
   onStop: () => void;
@@ -48,7 +47,7 @@ export function TouchJoystick({ onMove, onStop, label }: JoystickProps) {
       {label && (
         <span
           style={{
-            background: 'rgba(43, 33, 53, 0.82)',
+            background: 'rgba(43, 33, 53, 0.86)',
             color: '#fff3b0',
             padding: '2px 8px',
             borderRadius: 999,
@@ -70,11 +69,11 @@ export function TouchJoystick({ onMove, onStop, label }: JoystickProps) {
         data-no-cam
         style={{
           position: 'relative',
-          width: 100,
-          height: 100,
+          width: 96,
+          height: 96,
           borderRadius: '50%',
-          background: 'rgba(185,161,106,0.12)',
-          border: '2px solid rgba(185,161,106,0.35)',
+          background: 'rgba(43, 33, 53, 0.42)',
+          border: '2px solid rgba(244, 196, 48, 0.65)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -85,10 +84,10 @@ export function TouchJoystick({ onMove, onStop, label }: JoystickProps) {
         <div
           ref={knobRef}
           style={{
-            width: 42,
-            height: 42,
+            width: 40,
+            height: 40,
             borderRadius: '50%',
-            background: 'rgba(185,161,106,0.75)',
+            background: '#f4c430',
             transition: 'transform 0.05s',
             pointerEvents: 'none',
           }}
@@ -98,18 +97,21 @@ export function TouchJoystick({ onMove, onStop, label }: JoystickProps) {
   );
 }
 
-// ── Main mobile overlay ───────────────────────────────────────────────────────
 interface MobileControlsProps {
   onMove: (dx: number, dy: number) => void;
   onStop: () => void;
+  onBrakeStart: () => void;
+  onBrakeEnd: () => void;
   onInteract: () => void;
   visible: boolean;
-  nearBuilding?: boolean; // pulse ENTER when near
+  nearBuilding?: boolean;
 }
 
 export function MobileControls({
   onMove,
   onStop,
+  onBrakeStart,
+  onBrakeEnd,
   onInteract,
   visible,
   nearBuilding = false,
@@ -120,68 +122,89 @@ export function MobileControls({
     <div
       style={{
         position: 'fixed',
-        bottom: 28,
+        bottom: 24,
         left: 0,
         right: 0,
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'flex-end',
-        padding: '0 24px',
+        padding: '0 18px',
         zIndex: 200,
         pointerEvents: 'none',
       }}
     >
-      {/* LEFT: Movement joystick */}
+      {/* LEFT: Bicycle Ride & Steer Joystick */}
       <div style={{ pointerEvents: 'all' }}>
-        <TouchJoystick onMove={onMove} onStop={onStop} label="MOVE" />
+        <TouchJoystick onMove={onMove} onStop={onStop} label="PEDAL" />
       </div>
 
-      {/* CENTER: ENTER / interact button */}
-      <button
-        onClick={onInteract}
-        data-no-cam
-        style={{
-          pointerEvents: 'all',
-          width: 82,
-          height: 82,
-          borderRadius: '50%',
-          background: nearBuilding ? '#B9A16A' : 'rgba(185,161,106,0.75)',
-          border: `2px solid ${nearBuilding ? '#fff5c0' : '#B9A16A'}`,
-          color: '#10110F',
-          fontFamily: 'monospace',
-          fontSize: 11,
-          fontWeight: 'bold',
-          cursor: 'pointer',
-          letterSpacing: '0.08em',
-          boxShadow: nearBuilding ? '0 0 18px rgba(185,161,106,0.6)' : 'none',
-          transition: 'all 0.25s',
-          alignSelf: 'center',
-        }}
-      >
-        ENTER
-      </button>
+      {/* CENTER: Brake + Enter */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, pointerEvents: 'all' }}>
+        <button
+          type="button"
+          onTouchStart={onBrakeStart}
+          onTouchEnd={onBrakeEnd}
+          onTouchCancel={onBrakeEnd}
+          data-no-cam
+          style={{
+            width: 56,
+            height: 56,
+            borderRadius: '50%',
+            background: 'rgba(239, 68, 68, 0.85)',
+            border: '2px solid #fecdd3',
+            color: '#ffffff',
+            fontFamily: 'monospace',
+            fontSize: 10,
+            fontWeight: 'bold',
+            cursor: 'pointer',
+          }}
+        >
+          BRAKE
+        </button>
 
-      {/* RIGHT: Swipe-to-turn camera visual guide (actual touch-drag logic in Player.tsx) */}
+        <button
+          type="button"
+          onClick={onInteract}
+          data-no-cam
+          style={{
+            width: 72,
+            height: 72,
+            borderRadius: '50%',
+            background: nearBuilding ? '#f4c430' : 'rgba(244, 196, 48, 0.75)',
+            border: `2px solid ${nearBuilding ? '#ffffff' : '#f4c430'}`,
+            color: '#1b1424',
+            fontFamily: 'monospace',
+            fontSize: 11,
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            letterSpacing: '0.06em',
+            boxShadow: nearBuilding ? '0 0 18px rgba(244,196,48,0.65)' : 'none',
+          }}
+        >
+          ENTER
+        </button>
+      </div>
+
+      {/* RIGHT: Swipe-to-turn hint */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         <span
           style={{
-            background: 'rgba(43, 33, 53, 0.82)',
+            background: 'rgba(43, 33, 53, 0.86)',
             color: '#fff3b0',
             padding: '2px 8px',
             borderRadius: 999,
-            fontSize: 10,
+            fontSize: 9.5,
             fontFamily: 'monospace',
             fontWeight: 700,
-            letterSpacing: '0.06em',
           }}
         >
-          SWIPE TO TURN
+          SWIPE VIEW
         </span>
         <div
           data-no-cam
           style={{
-            width: 96,
-            height: 96,
+            width: 76,
+            height: 76,
             borderRadius: '50%',
             background: 'rgba(43, 33, 53, 0.35)',
             border: '2px dashed rgba(244, 196, 48, 0.65)',
@@ -189,12 +212,11 @@ export function MobileControls({
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 2,
-            pointerEvents: 'none', // touch drag handled seamlessly anywhere on canvas in Player.tsx
+            pointerEvents: 'none',
           }}
         >
-          <span style={{ fontSize: 20 }}>👆</span>
-          <span style={{ fontSize: 11, color: '#fff8ee', fontFamily: 'monospace', fontWeight: 700 }}>
+          <span style={{ fontSize: 16 }}>👆</span>
+          <span style={{ fontSize: 10, color: '#fff8ee', fontFamily: 'monospace', fontWeight: 700 }}>
             ◀ ▶
           </span>
         </div>
